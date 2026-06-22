@@ -1,0 +1,10 @@
+Our     jaccard: 0.258917
+Our     F_measure: 0.411288
+Our     Mutual Information: 0.710163
+Our     NMI: 0.384135
+Our     AMI: 0.380086
+Our     V-measure: 0.384186
+Our     Homogeneity: 0.406913
+Our     Completeness: 0.337862
+Our     (ARI): 0.270123
+Our     (FMI): 0.416195

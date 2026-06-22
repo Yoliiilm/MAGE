@@ -1,0 +1,28 @@
+Spatial Consistency Analysis
+============================
+Label file: results/MB.txt
+H5AD file: data/Mouse_Brain/adata_RNA.h5ad
+Number of spots: 9196
+K neighbors: 6
+
+Overall Spatial Consistency
+Mean: 0.3423
+Std: 0.3002
+Min: 0.0000
+Max: 1.0000
+
+Cluster-wise Spatial Consistency
+Cluster 1: 0.5328 | n=137
+Cluster 2: 0.2726 | n=576
+Cluster 3: 0.0498 | n=288
+Cluster 4: 0.3888 | n=1055
+Cluster 5: 0.5990 | n=1645
+Cluster 6: 0.1589 | n=840
+Cluster 7: 0.2618 | n=1607
+Cluster 8: 0.1152 | n=502
+Cluster 9: 0.5428 | n=417
+Cluster 10: 0.0551 | n=399
+Cluster 11: 0.4506 | n=941
+Cluster 12: 0.1776 | n=167
+Cluster 13: 0.0254 | n=243
+Cluster 14: 0.4956 | n=379
