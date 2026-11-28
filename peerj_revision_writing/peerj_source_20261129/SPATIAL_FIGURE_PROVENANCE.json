@@ -1,0 +1,29 @@
+[
+  {
+    "dataset": "HLN",
+    "seed": 2024,
+    "ari": 0.2241076938118974,
+    "nmi": 0.34380548250120446,
+    "labels_sha256": "e6567af62f73c7b70458bf2906aa69c464856d9e287a4b092b9318d2219f03b9",
+    "prediction_verified": true,
+    "umap": "15 neighbors, min_dist=.5, Euclidean, random_state=2024; display only"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2024,
+    "ari": 0.34516837786975224,
+    "nmi": 0.39970368253503014,
+    "labels_sha256": "d76df1111b86eb167e4c190419990de0cc73b3aa50860a948bb6fbe2e37a2c98",
+    "prediction_verified": true,
+    "umap": "15 neighbors, min_dist=.5, Euclidean, random_state=2024; display only"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2024,
+    "ari": 0.8731036377574096,
+    "nmi": 0.8721892004622915,
+    "labels_sha256": "69c1b1e9844f1433b4da0fcf5cce7748e4241d0e2f5e67e3cbad34b3c6005e1d",
+    "prediction_verified": true,
+    "umap": "15 neighbors, min_dist=.5, Euclidean, random_state=2024; display only"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "seed": 2024,
+  "dataset": "HLN",
+  "preprocessing": "exact formal entry AST before model creation",
+  "epochs": 200,
+  "metrics": {
+    "ari": 0.25870797216587166,
+    "nmi": 0.3887277920820631,
+    "ami": 0.38473268745470046,
+    "fmi": 0.40301158486890726,
+    "v_measure": 0.38872779208206304,
+    "homogeneity": 0.43105348364238877,
+    "completeness": 0.3539709343864407,
+    "jaccard": 0.2466574917844074,
+    "f1": 0.3957101183122132
+  },
+  "vendor_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472"
+}

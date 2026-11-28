@@ -1,0 +1,58 @@
+{
+  "figures": 18,
+  "missing_figures": [],
+  "duplicate_labels": [],
+  "main_retrains": 30,
+  "repaired_fusion_controls": "completion_summary.json: 64 newly completed plus one prior completed, no failures",
+  "author_declarations": "User confirmed no funding and no competing interests; contribution metadata remains a submission-system check",
+  "encoder_pairs": [
+    {
+      "dataset": "HLN",
+      "metric": "ari",
+      "n": 10,
+      "mean_difference": -0.019552242636191867,
+      "p_raw": 0.009765625,
+      "holm_p": 0.01953125
+    },
+    {
+      "dataset": "HLN",
+      "metric": "nmi",
+      "n": 10,
+      "mean_difference": -0.016871803720320783,
+      "p_raw": 0.01953125,
+      "holm_p": 0.01953125
+    },
+    {
+      "dataset": "MB",
+      "metric": "ari",
+      "n": 10,
+      "mean_difference": 0.07542600750086823,
+      "p_raw": 0.013671875,
+      "holm_p": 0.013671875
+    },
+    {
+      "dataset": "MB",
+      "metric": "nmi",
+      "n": 10,
+      "mean_difference": 0.06817684850015523,
+      "p_raw": 0.001953125,
+      "holm_p": 0.00390625
+    },
+    {
+      "dataset": "SIM",
+      "metric": "ari",
+      "n": 10,
+      "mean_difference": 0.04302645893620013,
+      "p_raw": 0.00390625,
+      "holm_p": 0.00390625
+    },
+    {
+      "dataset": "SIM",
+      "metric": "nmi",
+      "n": 10,
+      "mean_difference": 0.035809108718270345,
+      "p_raw": 0.001953125,
+      "holm_p": 0.00390625
+    }
+  ]
+}

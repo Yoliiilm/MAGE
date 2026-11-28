@@ -1,0 +1,127 @@
+{
+  "dataset": "SIM",
+  "data_type": "Simulation",
+  "family": "mage",
+  "encoder": "gat",
+  "fusion": "moe",
+  "num_experts": 1,
+  "contrastive_weight": 0.5,
+  "diversity_weight": 0.0,
+  "seed": 2024,
+  "patience": 0,
+  "n_cells": 1296,
+  "stopped_epoch": 199,
+  "train_seconds": 18.79326105117798,
+  "peak_gpu_mb": 531.3017578125,
+  "fusion_params": 92547,
+  "total_params": 209676,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "epochs_max": 200,
+  "ari": 0.8464973916358333,
+  "nmi": 0.8498585814418251,
+  "ami": 0.8492459666185243,
+  "fmi": 0.8832282519940368,
+  "v_measure": 0.849858581441825,
+  "homogeneity": 0.8389762966895409,
+  "completeness": 0.8610268823220432,
+  "jaccard": 0.7897551505474867,
+  "f1": 0.8825287082491706,
+  "spatial_purity": 0.7946566358024691,
+  "silhouette_pred": 0.1704837578382541,
+  "calinski_harabasz_pred": 147.6457350089915,
+  "davies_bouldin_pred": 2.4135652690994953,
+  "silhouette_ref": 0.17405449270420695,
+  "reference_file": "C:\\Users\\lagom\\Desktop\\MAGE\uff081\uff09\\Data\\Simulation\\GT.txt",
+  "reference_role": "Synthetic five-class labels shipped with the SpatialGlue simulation (GT.txt).",
+  "per_class": [
+    {
+      "reference_class": 1,
+      "n": 288,
+      "matched_cluster": 3,
+      "recall": 0.9652777777777778,
+      "jaccard": 0.9586206896551724
+    },
+    {
+      "reference_class": 2,
+      "n": 180,
+      "matched_cluster": 2,
+      "recall": 0.9,
+      "jaccard": 0.8852459016393442
+    },
+    {
+      "reference_class": 3,
+      "n": 218,
+      "matched_cluster": 4,
+      "recall": 0.9036697247706422,
+      "jaccard": 0.8954545454545455
+    },
+    {
+      "reference_class": 4,
+      "n": 180,
+      "matched_cluster": 5,
+      "recall": 0.9,
+      "jaccard": 0.9
+    },
+    {
+      "reference_class": 5,
+      "n": 430,
+      "matched_cluster": 1,
+      "recall": 0.986046511627907,
+      "jaccard": 0.8548387096774194
+    }
+  ],
+  "analysis": {
+    "fusion": "moe",
+    "use_attention": true,
+    "attention": {
+      "modality1": {
+        "mean_entropy": 0.273303359746933,
+        "mean_uniform_entropy": 5.332919597625732,
+        "entropy_over_uniform": 0.039028700441122055,
+        "mean_attention_within_domain_spatial_neighbor": 0.0009422779065249477,
+        "mean_attention_across_boundary_spatial_neighbor": 6.6036433567407844e-06,
+        "mean_attention_mass_on_spatial_neighbors": 0.006645145269820698,
+        "fraction_top20_attention_across_reference_boundary": 0.7993827160493827,
+        "chance_fraction_across_reference_boundary": 0.7736577884468832,
+        "n_boundary_pairs": 1237,
+        "n_interior_pairs": 9131
+      },
+      "modality2": {
+        "mean_entropy": 7.167037487030029,
+        "mean_uniform_entropy": 7.1670379638671875,
+        "entropy_over_uniform": 0.9999998807907104,
+        "mean_attention_within_domain_spatial_neighbor": 0.0007716049440205097,
+        "mean_attention_across_boundary_spatial_neighbor": 0.0007716049440205097,
+        "mean_attention_mass_on_spatial_neighbors": 0.006172839552164078,
+        "fraction_top20_attention_across_reference_boundary": 0.7904320987654322,
+        "chance_fraction_across_reference_boundary": 0.7736577884468832,
+        "n_boundary_pairs": 1237,
+        "n_interior_pairs": 9131
+      },
+      "modality3": {
+        "mean_entropy": 7.167037487030029,
+        "mean_uniform_entropy": 7.1670379638671875,
+        "entropy_over_uniform": 0.9999998807907104,
+        "mean_attention_within_domain_spatial_neighbor": 0.0007716049440205097,
+        "mean_attention_across_boundary_spatial_neighbor": 0.0007716049440205097,
+        "mean_attention_mass_on_spatial_neighbors": 0.006172839552164078,
+        "fraction_top20_attention_across_reference_boundary": 0.7904320987654322,
+        "chance_fraction_across_reference_boundary": 0.7736577884468832,
+        "n_boundary_pairs": 1237,
+        "n_interior_pairs": 9131
+      }
+    },
+    "modality_perturbation": [
+      {
+        "expert": 0,
+        "relative_l2_drop_modality1": 0.947954535484314,
+        "relative_l2_drop_modality2": 0.6601981520652771,
+        "relative_l2_drop_modality3": 0.7992035746574402
+      }
+    ],
+    "routing_nmi_vs_reference": 0.0,
+    "routing_ari_vs_reference": 0.0,
+    "mean_gate_entropy": 0.0
+  }
+}

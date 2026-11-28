@@ -1,0 +1,102 @@
+[
+  {
+    "comment": "R1 1",
+    "target": "Introduction",
+    "compiled_location": "Introduction"
+  },
+  {
+    "comment": "R1 2",
+    "target": "Experimental Settings",
+    "compiled_location": "Experimental Settings"
+  },
+  {
+    "comment": "R1 3",
+    "target": "fig:repaired_MB",
+    "compiled_location": "Figure 6, page 24"
+  },
+  {
+    "comment": "R1 4",
+    "target": "fig:expert_grid",
+    "compiled_location": "Figure 9, page 28"
+  },
+  {
+    "comment": "R1 5",
+    "target": "Discussion",
+    "compiled_location": "Discussion"
+  },
+  {
+    "comment": "R1 6",
+    "target": "tab:comparison",
+    "compiled_location": "Table 4, page 22"
+  },
+  {
+    "comment": "R2 1",
+    "target": "Expert-Guided Multi-Modal Integration",
+    "compiled_location": "Expert-Guided Multi-Modal Integration"
+  },
+  {
+    "comment": "R2 2",
+    "target": "Related Work",
+    "compiled_location": "Related Work"
+  },
+  {
+    "comment": "R2 3",
+    "target": "tab:comparison",
+    "compiled_location": "Table 4, page 22"
+  },
+  {
+    "comment": "R2 4",
+    "target": "Implementation Details",
+    "compiled_location": "Implementation Details"
+  },
+  {
+    "comment": "R2 5",
+    "target": "tab:paired",
+    "compiled_location": "Table 7, page 26"
+  },
+  {
+    "comment": "R2 6",
+    "target": "tab:ablation",
+    "compiled_location": "Table 5, page 25"
+  },
+  {
+    "comment": "R2 7",
+    "target": "tab:encoder_ablation",
+    "compiled_location": "Table 6, page 26"
+  },
+  {
+    "comment": "R2 8",
+    "target": "tab:ablation",
+    "compiled_location": "Table 5, page 25"
+  },
+  {
+    "comment": "R2 9",
+    "target": "fig:runtime_graph",
+    "compiled_location": "Figure 11, page 30"
+  },
+  {
+    "comment": "R2 10",
+    "target": "fig:repaired_HLN",
+    "compiled_location": "Figure 5, page 23"
+  },
+  {
+    "comment": "R2 11",
+    "target": "fig:repaired_MB",
+    "compiled_location": "Figure 6, page 24"
+  },
+  {
+    "comment": "R2 12",
+    "target": "fig:expert_sensitivity",
+    "compiled_location": "Figure 15, page 34"
+  },
+  {
+    "comment": "R2 13",
+    "target": "fig:attention_entropy",
+    "compiled_location": "Figure 12, page 31"
+  },
+  {
+    "comment": "R2 14",
+    "target": "fig:marker_comparison",
+    "compiled_location": "Figure 17, page 36"
+  }
+]

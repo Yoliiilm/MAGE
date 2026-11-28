@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": [
+    "empty-row spatial fallback",
+    "isolated self-only support",
+    "nonempty support preserved",
+    "finite row sums",
+    "zero nonedge mass",
+    "full/chunk output and gradient equivalence",
+    "signed cancellation block",
+    "legacy dense valid-row equivalence",
+    "single node"
+  ]
+}

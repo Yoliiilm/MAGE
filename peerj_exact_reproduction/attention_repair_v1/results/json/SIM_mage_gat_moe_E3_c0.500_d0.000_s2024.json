@@ -1,0 +1,152 @@
+{
+  "dataset": "SIM",
+  "model_revision": "attention_repair_v1",
+  "data_type": "Simulation",
+  "family": "mage",
+  "encoder": "gat",
+  "fusion": "moe",
+  "num_experts": 3,
+  "contrastive_weight": 0.5,
+  "diversity_weight": 0.0,
+  "seed": 2024,
+  "patience": 0,
+  "n_cells": 1296,
+  "stopped_epoch": 199,
+  "train_seconds": 13.357237815856934,
+  "peak_gpu_mb": 659.68115234375,
+  "fusion_params": 273543,
+  "total_params": 390672,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "epochs_max": 200,
+  "ari": 0.8398000060296572,
+  "nmi": 0.8462060583141233,
+  "ami": 0.8455781126525151,
+  "fmi": 0.8782215562015921,
+  "v_measure": 0.8462060583141232,
+  "homogeneity": 0.834828805450136,
+  "completeness": 0.8578976997595019,
+  "jaccard": 0.7816817290572672,
+  "f1": 0.8774650559736893,
+  "spatial_purity": 0.7940779320987654,
+  "silhouette_pred": 0.16042165883983184,
+  "calinski_harabasz_pred": 139.29105120188456,
+  "davies_bouldin_pred": 2.4909882131251835,
+  "silhouette_ref": 0.1641806225675797,
+  "reference_file": "C:\\Users\\lagom\\Desktop\\MAGE\uff081\uff09\\Data\\Simulation\\GT.txt",
+  "reference_role": "Synthetic five-class labels shipped with the SpatialGlue simulation (GT.txt).",
+  "per_class": [
+    {
+      "reference_class": 1,
+      "n": 288,
+      "matched_cluster": 1,
+      "recall": 0.9618055555555556,
+      "jaccard": 0.9551724137931035
+    },
+    {
+      "reference_class": 2,
+      "n": 180,
+      "matched_cluster": 2,
+      "recall": 0.9,
+      "jaccard": 0.8901098901098901
+    },
+    {
+      "reference_class": 3,
+      "n": 218,
+      "matched_cluster": 4,
+      "recall": 0.9174311926605505,
+      "jaccard": 0.9049773755656109
+    },
+    {
+      "reference_class": 4,
+      "n": 180,
+      "matched_cluster": 5,
+      "recall": 0.8777777777777778,
+      "jaccard": 0.8777777777777778
+    },
+    {
+      "reference_class": 5,
+      "n": 430,
+      "matched_cluster": 3,
+      "recall": 0.9837209302325581,
+      "jaccard": 0.8476953907815631
+    }
+  ],
+  "analysis": {
+    "fusion": "moe",
+    "use_attention": true,
+    "attention": {
+      "modality1": {
+        "mean_entropy": 3.6793532371520996,
+        "mean_normalized_entropy": 0.5133715620485201,
+        "normalized_defined_rows": 1296,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 3.503213882446289,
+        "interior_entropy": 3.756854772567749,
+        "mean_attention_across_boundary_spatial_neighbor": 0.0005355445318855345,
+        "mean_attention_within_domain_spatial_neighbor": 0.0008048532763496041,
+        "n_boundary_pairs": 1126,
+        "n_interior_pairs": 9242,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 0,
+        "isolated_self_only_rows": 0
+      },
+      "modality2": {
+        "mean_entropy": 1.3797626495361328,
+        "mean_normalized_entropy": 0.9266909298883896,
+        "normalized_defined_rows": 1296,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 1.3728790283203125,
+        "interior_entropy": 1.3827913999557495,
+        "mean_attention_across_boundary_spatial_neighbor": 0.051490407437086105,
+        "mean_attention_within_domain_spatial_neighbor": 0.10225731134414673,
+        "n_boundary_pairs": 1126,
+        "n_interior_pairs": 9242,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 1296,
+        "isolated_self_only_rows": 0
+      },
+      "modality3": {
+        "mean_entropy": 1.4657487869262695,
+        "mean_normalized_entropy": 0.984710725549527,
+        "normalized_defined_rows": 1296,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 1.4587488174438477,
+        "interior_entropy": 1.4688286781311035,
+        "mean_attention_across_boundary_spatial_neighbor": 0.05254519730806351,
+        "mean_attention_within_domain_spatial_neighbor": 0.1029031053185463,
+        "n_boundary_pairs": 1126,
+        "n_interior_pairs": 9242,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 1296,
+        "isolated_self_only_rows": 0
+      }
+    },
+    "modality_perturbation": [
+      {
+        "expert": 0,
+        "relative_l2_drop_modality1": 0.5138739347457886,
+        "relative_l2_drop_modality2": 0.5206793546676636,
+        "relative_l2_drop_modality3": 0.5485998392105103
+      },
+      {
+        "expert": 1,
+        "relative_l2_drop_modality1": 0.5892020463943481,
+        "relative_l2_drop_modality2": 0.4935823082923889,
+        "relative_l2_drop_modality3": 0.5364417433738708
+      },
+      {
+        "expert": 2,
+        "relative_l2_drop_modality1": 0.5451179146766663,
+        "relative_l2_drop_modality2": 0.5286787748336792,
+        "relative_l2_drop_modality3": 0.5443927645683289
+      }
+    ],
+    "routing_nmi_vs_reference": 0.031036556648880474,
+    "routing_ari_vs_reference": 0.0005745279656093615,
+    "mean_gate_entropy": 0.1751091182231903
+  }
+}

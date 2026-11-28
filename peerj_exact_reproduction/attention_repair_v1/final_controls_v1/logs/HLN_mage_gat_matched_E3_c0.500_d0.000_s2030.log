@@ -1,0 +1,45 @@
+使用设备: cuda:0
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+🚀 使用增强版多专家PRAGA模型
+✨ 新技术: 图注意力 + 对比学习 + 温度缩放
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\attention_repair_v1\source\PRAGA\preprocess.py:156: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_new.cpp:643.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+✅ 使用完整图注意力模式
+融合模块: matched
+开始训练增强版多专家PRAGA模型，专家数量：3
+新技术：图注意力 + 对比学习 + 温度缩放
+  0%|          | 0/30 [00:00<?, ?it/s]Epoch 0: recon=39.7230, cluster=0.0000, fro=27.6506, contrastive=0.4731, diversity=0.0000
+门控: E0: 1.000, 温度: 1.00
+  3%|▎         | 1/30 [00:00<00:21,  1.34it/s]  7%|▋         | 2/30 [00:01<00:14,  1.91it/s] 10%|█         | 3/30 [00:01<00:12,  2.23it/s] 13%|█▎        | 4/30 [00:01<00:11,  2.36it/s] 17%|█▋        | 5/30 [00:02<00:09,  2.56it/s] 20%|██        | 6/30 [00:02<00:09,  2.64it/s] 23%|██▎       | 7/30 [00:02<00:08,  2.80it/s] 27%|██▋       | 8/30 [00:03<00:07,  2.82it/s] 30%|███       | 9/30 [00:03<00:07,  2.83it/s] 33%|███▎      | 10/30 [00:03<00:07,  2.82it/s]Epoch 10: recon=27.2438, cluster=0.0000, fro=1.0532, contrastive=1.8741, diversity=0.0000
+门控: E0: 1.000, 温度: 1.00
+ 37%|███▋      | 11/30 [00:04<00:06,  2.85it/s] 40%|████      | 12/30 [00:04<00:06,  2.88it/s] 43%|████▎     | 13/30 [00:04<00:05,  3.01it/s] 47%|████▋     | 14/30 [00:05<00:05,  2.98it/s] 50%|█████     | 15/30 [00:05<00:05,  2.89it/s] 53%|█████▎    | 16/30 [00:05<00:04,  2.91it/s] 57%|█████▋    | 17/30 [00:06<00:04,  2.89it/s] 60%|██████    | 18/30 [00:06<00:04,  2.89it/s] 63%|██████▎   | 19/30 [00:06<00:03,  3.02it/s] 67%|██████▋   | 20/30 [00:07<00:03,  2.85it/s]Epoch 20: recon=23.4177, cluster=0.0000, fro=0.6368, contrastive=3.2402, diversity=0.0000
+门控: E0: 1.000, 温度: 1.00
+ 70%|███████   | 21/30 [00:07<00:03,  2.82it/s] 73%|███████▎  | 22/30 [00:08<00:02,  2.79it/s] 77%|███████▋  | 23/30 [00:08<00:02,  2.94it/s] 80%|████████  | 24/30 [00:08<00:02,  2.88it/s] 83%|████████▎ | 25/30 [00:09<00:01,  2.90it/s] 87%|████████▋ | 26/30 [00:09<00:01,  2.83it/s] 90%|█████████ | 27/30 [00:09<00:01,  2.74it/s] 93%|█████████▎| 28/30 [00:10<00:00,  2.78it/s] 97%|█████████▋| 29/30 [00:10<00:00,  2.81it/s]100%|██████████| 30/30 [00:10<00:00,  2.82it/s]100%|██████████| 30/30 [00:10<00:00,  2.76it/s]
+增强版多专家模型训练完成!
+
+推理时间:  0.10754084587097168
+训练时间:  11.938166856765747
+R[write to console]:                    __           __ 
+   ____ ___  _____/ /_  _______/ /_
+  / __ `__ \/ ___/ / / / / ___/ __/
+ / / / / / / /__/ / /_/ (__  ) /_  
+/_/ /_/ /_/\___/_/\__,_/____/\__/   version 6.1.2
+Type 'citation("mclust")' for citing this R package in publications.
+
+fitting ...
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\numpy\core\fromnumeric.py:3474: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\numpy\core\_methods.py:189: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+=== 增强版专家分析结果 ===
+专家多样性分数: nan
+温度参数: 1.0000
+有效多样性: 1.0000
+专家使用频率 (均值±标准差):
+  Expert 0: 1.0000±0.0000
+专家间相似度:
+METRICS C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\attention_repair_v1\final_controls_v1\json\HLN_mage_gat_matched_E3_c0.500_d0.000_s2030.json ARI=0.2333 NMI=0.3690 purity=0.3785

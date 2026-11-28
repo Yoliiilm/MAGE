@@ -1,0 +1,110 @@
+{
+  "dataset": "HLN",
+  "data_type": "10x",
+  "family": "mage",
+  "encoder": "gat",
+  "fusion": "moe",
+  "num_experts": 3,
+  "contrastive_weight": 0.5,
+  "diversity_weight": 0.0,
+  "seed": 2024,
+  "patience": 0,
+  "n_cells": 3484,
+  "stopped_epoch": 29,
+  "train_seconds": 6.83329439163208,
+  "peak_gpu_mb": 2487.603515625,
+  "fusion_params": 55975,
+  "total_params": 68141,
+  "optimizer": "AdamW",
+  "learning_rate": 0.01,
+  "epochs_max": 30,
+  "ari": 0.2612892442005512,
+  "nmi": 0.3656891785584273,
+  "ami": 0.3614762858871437,
+  "fmi": 0.4110534766650272,
+  "v_measure": 0.36568917855842725,
+  "homogeneity": 0.39858742163833794,
+  "completeness": 0.33780753040271466,
+  "jaccard": 0.2558370208195213,
+  "f1": 0.40743666029620595,
+  "spatial_purity": 0.48755022962112515,
+  "silhouette_pred": 0.17458549850134172,
+  "calinski_harabasz_pred": 879.5984393260222,
+  "davies_bouldin_pred": 1.7147229413659044,
+  "silhouette_ref": -0.05093222905521986,
+  "reference_file": "C:\\Users\\lagom\\Desktop\\MAGE\uff081\uff09\\Data\\HLN\\GT_labels.txt",
+  "reference_role": "Manual spatial-domain annotation distributed with the SpatialGlue human lymph-node dataset (Long et al. 2024). The h5ad file has no obs columns; GT_labels.txt is aligned to the 3484 spots in that file.",
+  "per_class": [
+    {
+      "reference_class": 0,
+      "n": 204,
+      "matched_cluster": 7,
+      "recall": 0.3088235294117647,
+      "jaccard": 0.20388349514563106
+    },
+    {
+      "reference_class": 1,
+      "n": 753,
+      "matched_cluster": 3,
+      "recall": 0.39707835325365204,
+      "jaccard": 0.364190012180268
+    },
+    {
+      "reference_class": 2,
+      "n": 60,
+      "matched_cluster": 10,
+      "recall": 0.95,
+      "jaccard": 0.3413173652694611
+    },
+    {
+      "reference_class": 3,
+      "n": 23,
+      "matched_cluster": 5,
+      "recall": 0.391304347826087,
+      "jaccard": 0.04891304347826087
+    },
+    {
+      "reference_class": 4,
+      "n": 1188,
+      "matched_cluster": 6,
+      "recall": 0.4048821548821549,
+      "jaccard": 0.31812169312169314
+    },
+    {
+      "reference_class": 5,
+      "n": 797,
+      "matched_cluster": 2,
+      "recall": 0.7929736511919699,
+      "jaccard": 0.5244813278008299
+    },
+    {
+      "reference_class": 6,
+      "n": 57,
+      "matched_cluster": 2,
+      "recall": 0.24561403508771928,
+      "jaccard": 0.012927054478301015
+    },
+    {
+      "reference_class": 7,
+      "n": 320,
+      "matched_cluster": 9,
+      "recall": 0.56875,
+      "jaccard": 0.56
+    },
+    {
+      "reference_class": 8,
+      "n": 74,
+      "matched_cluster": 2,
+      "recall": 0.40540540540540543,
+      "jaccard": 0.027675276752767528
+    },
+    {
+      "reference_class": 9,
+      "n": 8,
+      "matched_cluster": 7,
+      "recall": 0.5,
+      "jaccard": 0.023255813953488372
+    }
+  ],
+  "analysis_error": "FileNotFoundError(2, 'No such file or directory')"
+}

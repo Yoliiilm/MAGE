@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "n": 30,
+  "n_pairs_per_dataset": 10,
+  "comparison": "Supplementary fixed shared-feature MISO with native KMeans versus formal MAGE with mclust; not isolated architecture comparison"
+}

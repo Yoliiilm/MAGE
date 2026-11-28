@@ -1,0 +1,114 @@
+{
+  "created": "2025-01-03T09:09:15.703592+00:00",
+  "modified": "2025-01-03T09:09:15.895876+00:00",
+  "id": 14591305,
+  "conceptrecid": "14439974",
+  "doi": "10.5281/zenodo.14591305",
+  "conceptdoi": "10.5281/zenodo.14439974",
+  "doi_url": "https://doi.org/10.5281/zenodo.14591305",
+  "metadata": {
+    "title": "Dataset for PRAGA",
+    "doi": "10.5281/zenodo.14591305",
+    "publication_date": "2024-12-13",
+    "description": "<pre>Human Lymph Node dataset [1], Spatial multi-modal omics simulation datasets [1] and spatial epigenome&ndash;transcriptome mouse brain dataset [2] used in PRAGA: Prototype-aware Graph Adaptive Aggregation for Spatial Multi-modal Omics Analysis<br><br></pre>\n<div>\n<pre>[1] Long, Y.; Ang, K. S.; Sethi, R.; Liao, S.; Heng, Y.; van Olst, L.; Ye, S.; Zhong, C.; Xu, H.; Zhang, D.; et al. 2024. Deciphering spatial domains from spatial multi-omics with SpatialGlue. Nature Methods, 1&ndash;10.<br><br>[2] Liao, S.; Heng, Y.; Liu, W.; Xiang, J.; Ma, Y.; Chen, L.; Feng, X.; Jia, D.; Liang, D.; Huang, C.; et al. 2023. Integrated spatial transcriptomic and proteomic analysis of fresh frozen tissue based on stereo-seq. bioRxiv, 2023&ndash;04</pre>\n</div>\n<pre><br><br></pre>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Huang",
+        "affiliation": null
+      }
+    ],
+    "dates": [
+      {
+        "type": "accepted",
+        "description": "AAAI2025"
+      }
+    ],
+    "resource_type": {
+      "title": "Conference paper",
+      "type": "publication",
+      "subtype": "conferencepaper"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 1,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "14439974"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Dataset for PRAGA",
+  "links": {
+    "self": "https://zenodo.org/api/records/14591305",
+    "self_html": "https://zenodo.org/records/14591305",
+    "preview_html": "https://zenodo.org/records/14591305?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.14591305",
+    "self_doi": "https://doi.org/10.5281/zenodo.14591305",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14591305",
+    "reserve_doi": "https://zenodo.org/api/records/14591305/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/14439974",
+    "parent_html": "https://zenodo.org/records/14439974",
+    "parent_doi": "https://doi.org/10.5281/zenodo.14439974",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14439974",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14591305/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14591305/sequence/default",
+    "files": "https://zenodo.org/api/records/14591305/files",
+    "media_files": "https://zenodo.org/api/records/14591305/media-files",
+    "latest": "https://zenodo.org/api/records/14591305/versions/latest",
+    "latest_html": "https://zenodo.org/records/14591305/latest",
+    "versions": "https://zenodo.org/api/records/14591305/versions",
+    "draft": "https://zenodo.org/api/records/14591305/draft",
+    "access_links": "https://zenodo.org/api/records/14591305/access/links",
+    "access_grants": "https://zenodo.org/api/records/14591305/access/grants",
+    "access_users": "https://zenodo.org/api/records/14591305/access/users",
+    "access_request": "https://zenodo.org/api/records/14591305/access/request",
+    "access": "https://zenodo.org/api/records/14591305/access",
+    "communities": "https://zenodo.org/api/records/14591305/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/14591305/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/14591305/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/14591305/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/14591305/quota-increase",
+    "requests": "https://zenodo.org/api/records/14591305/requests"
+  },
+  "updated": "2025-01-03T09:09:15.895876+00:00",
+  "recid": "14591305",
+  "revision": 4,
+  "files": [
+    {
+      "id": "149e2f86-abfc-4aba-9e9e-7d42e8606fa0",
+      "key": "Data.zip",
+      "size": 247556014,
+      "checksum": "md5:25cdaef517bd2760ddbd406b2fab0afc",
+      "links": {
+        "self": "https://zenodo.org/api/records/14591305/files/Data.zip/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "1234720"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 656,
+    "unique_downloads": 467,
+    "views": 927,
+    "unique_views": 840,
+    "version_downloads": 617,
+    "version_unique_downloads": 429,
+    "version_unique_views": 716,
+    "version_views": 797
+  },
+  "state": "done",
+  "submitted": true
+}
