@@ -1,0 +1,25 @@
+{
+  "method": "MISO",
+  "datasets": [
+    "HLN",
+    "MB",
+    "SIM"
+  ],
+  "seeds": [
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033
+  ],
+  "input": "Shared formal per-seed modality PCA/LSI features and exact retained spot order; this replaces the native raw-count preprocessing, with no tissue image input.",
+  "model": "Unmodified official kpcoleman/miso commit 1252c6f4b280a0fd303c2a3e131e68b379acb3a6",
+  "settings": "All views, all pairwise interactions, official sparse=True with neighbors=100 for every dataset, 1000 epochs/modality, native KMeans with fixed random_state=100.",
+  "selection": "No reference-based hyperparameter selection; do not replace formal MAGE settings.",
+  "scope": "Shared-feature baseline, not an exact reproduction of the publication environment or a separate hyperparameter search."
+}

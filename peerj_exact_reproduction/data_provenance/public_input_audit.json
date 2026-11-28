@@ -1,0 +1,123 @@
+{
+  "public_record": "https://zenodo.org/records/14591305",
+  "record_version": null,
+  "archive_checksum": "md5:25cdaef517bd2760ddbd406b2fab0afc",
+  "archive_verified": true,
+  "inputs": [
+    {
+      "path": "Data\\HLN\\adata_ADT.h5ad",
+      "archive_entry": "HLN/adata_ADT.h5ad",
+      "local_sha256": "396aaf1466f522bfbe8dd14308aeb6033990252b77749e48977d3127c0c23af5",
+      "archive_sha256": "396aaf1466f522bfbe8dd14308aeb6033990252b77749e48977d3127c0c23af5",
+      "byte_identical": true,
+      "nonzero_min": 35.0,
+      "nonzero_max": 1110000.0,
+      "negative_values": 0,
+      "noninteger_values": 0,
+      "stored_values": 105474,
+      "layers": [],
+      "uns": []
+    },
+    {
+      "path": "Data\\HLN\\adata_RNA.h5ad",
+      "archive_entry": "HLN/adata_RNA.h5ad",
+      "local_sha256": "d9eab0cdf8cdefe6ed60943e178bf38ce43b0b09dade6e5da268be2db0308360",
+      "archive_sha256": "d9eab0cdf8cdefe6ed60943e178bf38ce43b0b09dade6e5da268be2db0308360",
+      "byte_identical": true,
+      "nonzero_min": 1.0,
+      "nonzero_max": 1377.0,
+      "negative_values": 0,
+      "noninteger_values": 0,
+      "stored_values": 6824486,
+      "layers": [],
+      "uns": []
+    },
+    {
+      "path": "Data\\Mouse_Brain\\adata_peaks_normalized.h5ad",
+      "archive_entry": "Mouse_Brain/adata_peaks_normalized.h5ad",
+      "local_sha256": "1ee1b8a60ced6cd16c66f02ee77b8038878fec7c221d375c4b99c0e1aae9c34c",
+      "archive_sha256": "1ee1b8a60ced6cd16c66f02ee77b8038878fec7c221d375c4b99c0e1aae9c34c",
+      "byte_identical": true,
+      "nonzero_min": 0.04599001258611679,
+      "nonzero_max": 9.194828987121582,
+      "negative_values": 0,
+      "noninteger_values": 35867608,
+      "stored_values": 35867690,
+      "layers": [],
+      "uns": [
+        "ATAC",
+        "ATAC_clusters_colors",
+        "umap"
+      ]
+    },
+    {
+      "path": "Data\\Mouse_Brain\\adata_RNA.h5ad",
+      "archive_entry": "Mouse_Brain/adata_RNA.h5ad",
+      "local_sha256": "7478de043b784a1e1947064c6b3b9413c7c947b02adf6417f573203fa4e78d36",
+      "archive_sha256": "7478de043b784a1e1947064c6b3b9413c7c947b02adf6417f573203fa4e78d36",
+      "byte_identical": true,
+      "nonzero_min": 1.0,
+      "nonzero_max": 850.0,
+      "negative_values": 0,
+      "noninteger_values": 0,
+      "stored_values": 9887966,
+      "layers": [],
+      "uns": []
+    },
+    {
+      "path": "Data\\Simulation\\adata_ADT.h5ad",
+      "archive_entry": "Simulation/adata_ADT.h5ad",
+      "local_sha256": "c893412a01ae1e3cce2435028eaf0d50229ac24902d1d35a7fd3706500d435fb",
+      "archive_sha256": "c893412a01ae1e3cce2435028eaf0d50229ac24902d1d35a7fd3706500d435fb",
+      "byte_identical": true,
+      "nonzero_min": 0.0,
+      "nonzero_max": 623.0,
+      "negative_values": 0,
+      "noninteger_values": 0,
+      "stored_values": 129600,
+      "layers": [
+        "counts"
+      ],
+      "uns": [
+        "log1p"
+      ]
+    },
+    {
+      "path": "Data\\Simulation\\adata_ATAC.h5ad",
+      "archive_entry": "Simulation/adata_ATAC.h5ad",
+      "local_sha256": "8c1b54043b1bcb5c483a708d93514d2cea3df3d7c3db570b8d5137de7a25e8ab",
+      "archive_sha256": "8c1b54043b1bcb5c483a708d93514d2cea3df3d7c3db570b8d5137de7a25e8ab",
+      "byte_identical": true,
+      "nonzero_min": 0.0,
+      "nonzero_max": 78.0,
+      "negative_values": 0,
+      "noninteger_values": 0,
+      "stored_values": 1296000,
+      "layers": [
+        "counts"
+      ],
+      "uns": [
+        "log1p"
+      ]
+    },
+    {
+      "path": "Data\\Simulation\\adata_RNA.h5ad",
+      "archive_entry": "Simulation/adata_RNA.h5ad",
+      "local_sha256": "074a6cd61782faf5b04dd863389fce810d63b9906b8e97245c8256004ce4d245",
+      "archive_sha256": "074a6cd61782faf5b04dd863389fce810d63b9906b8e97245c8256004ce4d245",
+      "byte_identical": true,
+      "nonzero_min": 0.0,
+      "nonzero_max": 68.0,
+      "negative_values": 0,
+      "noninteger_values": 0,
+      "stored_values": 1296000,
+      "layers": [
+        "counts"
+      ],
+      "uns": [
+        "log1p"
+      ]
+    }
+  ],
+  "marker_conclusion": "HLN RNA stored entries are nonnegative integers and match the public archive if byte_identical=true. Treat X as the public supplied count matrix, without claiming access to original instrument-level data or unrecorded upstream processing."
+}

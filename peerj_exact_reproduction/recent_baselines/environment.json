@@ -1,0 +1,20 @@
+{
+  "python": "3.8.20",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "anndata": "0.8.0",
+    "numpy": "1.22.3",
+    "pandas": "1.4.2",
+    "scanpy": "1.9.1",
+    "scikit-learn": "1.1.1",
+    "scikit-misc": "0.2.0",
+    "scipy": "1.8.1",
+    "torch": "2.4.0+cu118",
+    "rpy2": "3.4.1",
+    "matplotlib": "3.6.3",
+    "h5py": "3.11.0",
+    "Pillow": "10.4.0",
+    "tqdm": "4.68.2",
+    "umap-learn": "0.5.7"
+  }
+}

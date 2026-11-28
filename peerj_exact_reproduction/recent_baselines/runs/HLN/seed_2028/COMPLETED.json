@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "method": "MISO_shared_features",
+  "dataset": "HLN",
+  "seed": 2028,
+  "commit": "1252c6f4b280a0fd303c2a3e131e68b379acb3a6",
+  "protocol": "Shared formal modality PCA/LSI features; official MISO standardization, sparse 100-NN affinity, all views and pairwise interactions, 1000 epochs per modality; native KMeans random_state=100",
+  "preprocessing_seconds": 2.36865496635437,
+  "fit_seconds": 17.7279109954834,
+  "peak_gpu_mb": 235.82568359375,
+  "n_spots": 3484,
+  "feature_shapes": [
+    [
+      3484,
+      30
+    ],
+    [
+      3484,
+      30
+    ]
+  ],
+  "feature_sha256": [
+    "d746cd5d8cffb08f181dcf7486f2b9208848a704e11d933f4676c1ac75d99e9a",
+    "3c3b8bd4a2bdeaba8f431a99a460469f3f439c1bf809eb250f5fe0565069cf4d"
+  ],
+  "python": "3.8.20",
+  "torch": "2.4.0+cu118",
+  "numpy": "1.22.3",
+  "sklearn": "1.1.1",
+  "scipy": "1.8.1",
+  "metrics": {
+    "ari": 0.1491803651574073,
+    "nmi": 0.23500193795432467,
+    "ami": 0.23044896218808295,
+    "fmi": 0.3182839666415739,
+    "v_measure": 0.23500193795432467,
+    "homogeneity": 0.24914753688525146,
+    "completeness": 0.22237630245498796,
+    "jaccard": 0.18685699708576617,
+    "f1": 0.3148770198003278
+  }
+}

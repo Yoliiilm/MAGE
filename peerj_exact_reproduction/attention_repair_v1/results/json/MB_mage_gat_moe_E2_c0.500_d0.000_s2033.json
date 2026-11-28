@@ -1,0 +1,195 @@
+{
+  "dataset": "MB",
+  "model_revision": "attention_repair_v1",
+  "data_type": "Spatial-epigenome-transcriptome",
+  "family": "mage",
+  "encoder": "gat",
+  "fusion": "moe",
+  "num_experts": 2,
+  "contrastive_weight": 0.5,
+  "diversity_weight": 0.0,
+  "seed": 2033,
+  "patience": 0,
+  "n_cells": 9196,
+  "stopped_epoch": 299,
+  "train_seconds": 1560.6138668060303,
+  "peak_gpu_mb": 14842.1630859375,
+  "fusion_params": 43493,
+  "total_params": 63339,
+  "optimizer": "AdamW",
+  "learning_rate": 0.01,
+  "epochs_max": 300,
+  "ari": 0.381069218188762,
+  "nmi": 0.4601628030387695,
+  "ami": 0.4579766319454943,
+  "fmi": 0.4522845436324909,
+  "v_measure": 0.46016280303876955,
+  "homogeneity": 0.4615145500113003,
+  "completeness": 0.4588189513046247,
+  "jaccard": 0.29222711464962065,
+  "f1": 0.45228444959360914,
+  "spatial_purity": 0.46465854719443234,
+  "silhouette_pred": 0.16254162377719786,
+  "calinski_harabasz_pred": 1004.1653877395058,
+  "davies_bouldin_pred": 2.276322539320886,
+  "silhouette_ref": 0.024299877828537965,
+  "ari_rna_clusters": 0.2647107773422073,
+  "nmi_rna_clusters": 0.35978793159733796,
+  "ari_atac_clusters": 0.381069218188762,
+  "nmi_atac_clusters": 0.46016280303876944,
+  "reference_file": "C:\\Users\\lagom\\Desktop\\MAGE\uff081\uff09\\Data\\Mouse_Brain\\MB_cluster.txt",
+  "reference_role": "MB_cluster.txt matches adata_RNA.obs['ATAC_clusters'] exactly (C0-C13 mapped to 0-13) on the 9196 spots kept by filter_cells(min_genes=200). Those labels are the ATAC partition from Zhang et al. 2023, not a manual anatomical annotation. RNA_clusters (11 classes in the same object) is scored separately and is not the reference file.",
+  "per_class": [
+    {
+      "reference_class": 0,
+      "n": 1763,
+      "matched_cluster": 9,
+      "recall": 0.39251276233692567,
+      "jaccard": 0.3596673596673597
+    },
+    {
+      "reference_class": 1,
+      "n": 1607,
+      "matched_cluster": 1,
+      "recall": 0.8406969508400747,
+      "jaccard": 0.6985522233712513
+    },
+    {
+      "reference_class": 2,
+      "n": 1089,
+      "matched_cluster": 3,
+      "recall": 0.6584022038567493,
+      "jaccard": 0.3468795355587808
+    },
+    {
+      "reference_class": 3,
+      "n": 800,
+      "matched_cluster": 6,
+      "recall": 0.8325,
+      "jaccard": 0.5577889447236181
+    },
+    {
+      "reference_class": 4,
+      "n": 799,
+      "matched_cluster": 2,
+      "recall": 0.6821026282853567,
+      "jaccard": 0.447822514379622
+    },
+    {
+      "reference_class": 5,
+      "n": 776,
+      "matched_cluster": 3,
+      "recall": 0.4007731958762887,
+      "jaccard": 0.1439814814814815
+    },
+    {
+      "reference_class": 6,
+      "n": 601,
+      "matched_cluster": 3,
+      "recall": 0.28618968386023297,
+      "jaccard": 0.08097928436911488
+    },
+    {
+      "reference_class": 7,
+      "n": 531,
+      "matched_cluster": 3,
+      "recall": 0.3766478342749529,
+      "jaccard": 0.09871668311944719
+    },
+    {
+      "reference_class": 8,
+      "n": 371,
+      "matched_cluster": 7,
+      "recall": 0.8032345013477089,
+      "jaccard": 0.6819221967963387
+    },
+    {
+      "reference_class": 9,
+      "n": 318,
+      "matched_cluster": 8,
+      "recall": 0.9150943396226415,
+      "jaccard": 0.5439252336448598
+    },
+    {
+      "reference_class": 10,
+      "n": 277,
+      "matched_cluster": 13,
+      "recall": 0.45126353790613716,
+      "jaccard": 0.38461538461538464
+    },
+    {
+      "reference_class": 11,
+      "n": 150,
+      "matched_cluster": 14,
+      "recall": 0.8266666666666667,
+      "jaccard": 0.7898089171974523
+    },
+    {
+      "reference_class": 12,
+      "n": 58,
+      "matched_cluster": 10,
+      "recall": 0.7931034482758621,
+      "jaccard": 0.4423076923076923
+    },
+    {
+      "reference_class": 13,
+      "n": 56,
+      "matched_cluster": 5,
+      "recall": 0.39285714285714285,
+      "jaccard": 0.031654676258992806
+    }
+  ],
+  "analysis": {
+    "fusion": "moe",
+    "use_attention": true,
+    "attention": {
+      "modality1": {
+        "mean_entropy": 2.7993147181510063e-16,
+        "mean_normalized_entropy": 3.0672303168407896e-17,
+        "normalized_defined_rows": 9196,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 2.7993345704857076e-16,
+        "interior_entropy": 2.798484890560493e-16,
+        "mean_attention_across_boundary_spatial_neighbor": 4.40926814917475e-05,
+        "mean_attention_within_domain_spatial_neighbor": 0.0002126980689354241,
+        "n_boundary_pairs": 45359,
+        "n_interior_pairs": 28209,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 0,
+        "isolated_self_only_rows": 0
+      },
+      "modality2": {
+        "mean_entropy": 0.0002005397982429713,
+        "mean_normalized_entropy": 2.1973294945620015e-05,
+        "normalized_defined_rows": 9196,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 0.00020527203741949052,
+        "interior_entropy": 4.869639847610019e-13,
+        "mean_attention_across_boundary_spatial_neighbor": 6.613962614210322e-05,
+        "mean_attention_within_domain_spatial_neighbor": 0.0001772520918166265,
+        "n_boundary_pairs": 45359,
+        "n_interior_pairs": 28209,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 0,
+        "isolated_self_only_rows": 0
+      }
+    },
+    "modality_perturbation": [
+      {
+        "expert": 0,
+        "relative_l2_drop_modality1": 0.5615243911743164,
+        "relative_l2_drop_modality2": 0.6725630164146423
+      },
+      {
+        "expert": 1,
+        "relative_l2_drop_modality1": 0.5280871391296387,
+        "relative_l2_drop_modality2": 0.780265748500824
+      }
+    ],
+    "routing_nmi_vs_reference": 0.06969717659195047,
+    "routing_ari_vs_reference": 0.010881882635821707,
+    "mean_gate_entropy": 0.44785812497138977
+  }
+}

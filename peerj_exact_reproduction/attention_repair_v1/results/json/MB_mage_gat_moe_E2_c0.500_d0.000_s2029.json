@@ -1,0 +1,195 @@
+{
+  "dataset": "MB",
+  "model_revision": "attention_repair_v1",
+  "data_type": "Spatial-epigenome-transcriptome",
+  "family": "mage",
+  "encoder": "gat",
+  "fusion": "moe",
+  "num_experts": 2,
+  "contrastive_weight": 0.5,
+  "diversity_weight": 0.0,
+  "seed": 2029,
+  "patience": 0,
+  "n_cells": 9196,
+  "stopped_epoch": 299,
+  "train_seconds": 1078.8243916034698,
+  "peak_gpu_mb": 14557.3349609375,
+  "fusion_params": 43493,
+  "total_params": 63339,
+  "optimizer": "AdamW",
+  "learning_rate": 0.01,
+  "epochs_max": 300,
+  "ari": 0.35284995682136144,
+  "nmi": 0.4125264518319117,
+  "ami": 0.41008962199143334,
+  "fmi": 0.4342870524853143,
+  "v_measure": 0.4125264518319118,
+  "homogeneity": 0.4047711417661363,
+  "completeness": 0.42058474646109234,
+  "jaccard": 0.27634743253722444,
+  "f1": 0.4330285398668905,
+  "spatial_purity": 0.6074108307959982,
+  "silhouette_pred": 0.15243136135576096,
+  "calinski_harabasz_pred": 883.2346733087699,
+  "davies_bouldin_pred": 2.167806472010616,
+  "silhouette_ref": 0.028087117946867683,
+  "ari_rna_clusters": 0.30776230545914046,
+  "nmi_rna_clusters": 0.3962177925118205,
+  "ari_atac_clusters": 0.35284995682136144,
+  "nmi_atac_clusters": 0.4125264518319117,
+  "reference_file": "C:\\Users\\lagom\\Desktop\\MAGE\uff081\uff09\\Data\\Mouse_Brain\\MB_cluster.txt",
+  "reference_role": "MB_cluster.txt matches adata_RNA.obs['ATAC_clusters'] exactly (C0-C13 mapped to 0-13) on the 9196 spots kept by filter_cells(min_genes=200). Those labels are the ATAC partition from Zhang et al. 2023, not a manual anatomical annotation. RNA_clusters (11 classes in the same object) is scored separately and is not the reference file.",
+  "per_class": [
+    {
+      "reference_class": 0,
+      "n": 1763,
+      "matched_cluster": 10,
+      "recall": 0.5422575155984118,
+      "jaccard": 0.4602792489167068
+    },
+    {
+      "reference_class": 1,
+      "n": 1607,
+      "matched_cluster": 3,
+      "recall": 0.8855009334163036,
+      "jaccard": 0.7194135490394338
+    },
+    {
+      "reference_class": 2,
+      "n": 1089,
+      "matched_cluster": 2,
+      "recall": 0.5720844811753902,
+      "jaccard": 0.24460149195131528
+    },
+    {
+      "reference_class": 3,
+      "n": 800,
+      "matched_cluster": 8,
+      "recall": 0.67,
+      "jaccard": 0.4288
+    },
+    {
+      "reference_class": 4,
+      "n": 799,
+      "matched_cluster": 9,
+      "recall": 0.37296620775969963,
+      "jaccard": 0.3207750269106566
+    },
+    {
+      "reference_class": 5,
+      "n": 776,
+      "matched_cluster": 2,
+      "recall": 0.38788659793814434,
+      "jaccard": 0.11776212832550861
+    },
+    {
+      "reference_class": 6,
+      "n": 601,
+      "matched_cluster": 2,
+      "recall": 0.36605657237936773,
+      "jaccard": 0.08935824532900082
+    },
+    {
+      "reference_class": 7,
+      "n": 531,
+      "matched_cluster": 2,
+      "recall": 0.3747645951035782,
+      "jaccard": 0.08246995441359303
+    },
+    {
+      "reference_class": 8,
+      "n": 371,
+      "matched_cluster": 11,
+      "recall": 0.9272237196765498,
+      "jaccard": 0.589041095890411
+    },
+    {
+      "reference_class": 9,
+      "n": 318,
+      "matched_cluster": 6,
+      "recall": 0.9371069182389937,
+      "jaccard": 0.602020202020202
+    },
+    {
+      "reference_class": 10,
+      "n": 277,
+      "matched_cluster": 2,
+      "recall": 0.34296028880866425,
+      "jaccard": 0.04197967300044189
+    },
+    {
+      "reference_class": 11,
+      "n": 150,
+      "matched_cluster": 13,
+      "recall": 0.4066666666666667,
+      "jaccard": 0.40397350993377484
+    },
+    {
+      "reference_class": 12,
+      "n": 58,
+      "matched_cluster": 11,
+      "recall": 0.7758620689655172,
+      "jaccard": 0.07894736842105263
+    },
+    {
+      "reference_class": 13,
+      "n": 56,
+      "matched_cluster": 1,
+      "recall": 0.4642857142857143,
+      "jaccard": 0.06175771971496437
+    }
+  ],
+  "analysis": {
+    "fusion": "moe",
+    "use_attention": true,
+    "attention": {
+      "modality1": {
+        "mean_entropy": 0.0,
+        "mean_normalized_entropy": 0.0,
+        "normalized_defined_rows": 9196,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 0.0,
+        "interior_entropy": 0.0,
+        "mean_attention_across_boundary_spatial_neighbor": 0.0001322780444752425,
+        "mean_attention_within_domain_spatial_neighbor": 7.089936116244644e-05,
+        "n_boundary_pairs": 45359,
+        "n_interior_pairs": 28209,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 0,
+        "isolated_self_only_rows": 0
+      },
+      "modality2": {
+        "mean_entropy": 2.072554588317871,
+        "mean_normalized_entropy": 0.9988804901159639,
+        "normalized_defined_rows": 9196,
+        "zero_support_rows": 0,
+        "single_support_rows": 0,
+        "boundary_entropy": 2.072528123855591,
+        "interior_entropy": 2.0736725330352783,
+        "mean_attention_across_boundary_spatial_neighbor": 0.10887409001588821,
+        "mean_attention_within_domain_spatial_neighbor": 0.1093047633767128,
+        "n_boundary_pairs": 45359,
+        "n_interior_pairs": 28209,
+        "convention": "positive mixed support; empty rows use original spatial support, spatial isolates use self only; no empty support; self excluded from boundary neighbors",
+        "repaired_empty_rows": 9196,
+        "isolated_self_only_rows": 0
+      }
+    },
+    "modality_perturbation": [
+      {
+        "expert": 0,
+        "relative_l2_drop_modality1": 0.5569945573806763,
+        "relative_l2_drop_modality2": 0.7010284066200256
+      },
+      {
+        "expert": 1,
+        "relative_l2_drop_modality1": 0.4268435835838318,
+        "relative_l2_drop_modality2": 0.8864495754241943
+      }
+    ],
+    "routing_nmi_vs_reference": 0.0384619716960778,
+    "routing_ari_vs_reference": 0.005357233695193022,
+    "mean_gate_entropy": 0.22743305563926697
+  }
+}

@@ -1,0 +1,39 @@
+使用设备: cuda:0
+WARNING: adata.X seems to be already log-transformed.
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\sklearn\utils\extmath.py:369: FutureWarning: If 'random_state' is not supplied, the current default is to use 0 as a fixed seed. This will change to  None in version 1.2 leading to non-deterministic results that better reflect nature of the randomized_svd solver. If you want to silence this warning, set 'random_state' to an integer seed or to None explicitly depending if you want your code to be deterministic or not.
+  warnings.warn(
+使用三模态 MAGE
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\preprocess_3M.py:153: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_new.cpp:643.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+Epoch 0: recon=17.0558 cluster=0.0000 adj=17.8750 cross=8.1578 div=0.0000
+Epoch 20: recon=12.7371 cluster=0.0000 adj=0.6258 cross=8.0731 div=0.0000
+Epoch 40: recon=11.2506 cluster=0.0000 adj=0.0640 cross=7.7677 div=0.0000
+Epoch 60: recon=10.3409 cluster=0.0000 adj=0.0068 cross=7.5973 div=0.0000
+Epoch 80: recon=9.9040 cluster=0.0000 adj=0.0056 cross=7.5168 div=0.0000
+updating clustring...
+tensor([0, 1, 2, 3, 4])
+tensor([154, 338, 294, 262, 248])
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\clustering_utils.py:179: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return log_Hastings_ratio_split(1.0, torch.tensor(N_k_1), torch.tensor(N_k_2), log_ll_k1, log_ll_k2, log_ll_k, split_prob=0.1)
+[[0, False], [1, False], [2, False], [3, False], [4, False]]
+0it [00:00, ?it/s]5it [00:00, 182.59it/s]
+[[0, False, 1], [1, False, 2], [3, False, 4], [4, False, 1]]
+not_updated_idx: [0, 1, 2, 3, 4]
+after merge torch.Size([5, 128])
+after delete torch.Size([5, 128])
+Epoch 100: recon=9.6121 cluster=-1.6309 adj=0.0061 cross=7.4686 div=0.0000
+Epoch 120: recon=9.3899 cluster=-1.6338 adj=0.0054 cross=7.4352 div=0.0000
+Epoch 140: recon=9.2101 cluster=-1.6327 adj=0.0055 cross=7.4143 div=0.0000
+Epoch 160: recon=9.0730 cluster=-1.6357 adj=0.0057 cross=7.3978 div=0.0000
+Epoch 180: recon=8.9341 cluster=-1.6387 adj=0.0049 cross=7.3819 div=0.0000
+训练时间:  15.539844751358032
+R[write to console]:                    __           __ 
+   ____ ___  _____/ /_  _______/ /_
+  / __ `__ \/ ___/ / / / / ___/ __/
+ / / / / / / /__/ / /_/ (__  ) /_  
+/_/ /_/ /_/\___/_/\__,_/____/\__/   version 6.1.2
+Type 'citation("mclust")' for citing this R package in publications.
+
+fitting ...
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+METRICS C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\revision_results\json\SIM_mage_gcn_moe_E1_c0.500_d0.000_s2033.json ARI=0.8569 NMI=0.8584 purity=0.8054

@@ -1,0 +1,186 @@
+{
+  "dataset": "MB",
+  "data_type": "Spatial-epigenome-transcriptome",
+  "family": "mage",
+  "encoder": "gat",
+  "fusion": "moe",
+  "num_experts": 2,
+  "contrastive_weight": 0.5,
+  "diversity_weight": 0.0,
+  "seed": 2024,
+  "patience": 0,
+  "n_cells": 9196,
+  "stopped_epoch": 299,
+  "train_seconds": 927.4358897209167,
+  "peak_gpu_mb": 14034.802734375,
+  "fusion_params": 43493,
+  "total_params": 63339,
+  "optimizer": "AdamW",
+  "learning_rate": 0.01,
+  "epochs_max": 300,
+  "ari": 0.3518984342066421,
+  "nmi": 0.46411442679488946,
+  "ami": 0.46197969871581246,
+  "fmi": 0.4236609479790514,
+  "v_measure": 0.46411442679488946,
+  "homogeneity": 0.4720099784033348,
+  "completeness": 0.45647867521500424,
+  "jaccard": 0.26843661146535963,
+  "f1": 0.4232558553402974,
+  "spatial_purity": 0.36261689865158764,
+  "silhouette_pred": 0.10492299135280811,
+  "calinski_harabasz_pred": 843.2264611893154,
+  "davies_bouldin_pred": 2.250092668355904,
+  "silhouette_ref": -0.01770986309604277,
+  "ari_rna_clusters": 0.2108423917077286,
+  "nmi_rna_clusters": 0.3190011374743221,
+  "ari_atac_clusters": 0.3518984342066421,
+  "nmi_atac_clusters": 0.46411442679488946,
+  "reference_file": "C:\\Users\\lagom\\Desktop\\MAGE\uff081\uff09\\Data\\Mouse_Brain\\MB_cluster.txt",
+  "reference_role": "MB_cluster.txt matches adata_RNA.obs['ATAC_clusters'] exactly (C0-C13 mapped to 0-13) on the 9196 spots kept by filter_cells(min_genes=200). Those labels are the ATAC partition from Zhang et al. 2023, not a manual anatomical annotation. RNA_clusters (11 classes in the same object) is scored separately and is not the reference file.",
+  "per_class": [
+    {
+      "reference_class": 0,
+      "n": 1763,
+      "matched_cluster": 6,
+      "recall": 0.3539421440726035,
+      "jaccard": 0.2750110180696342
+    },
+    {
+      "reference_class": 1,
+      "n": 1607,
+      "matched_cluster": 9,
+      "recall": 0.70130678282514,
+      "jaccard": 0.6158469945355192
+    },
+    {
+      "reference_class": 2,
+      "n": 1089,
+      "matched_cluster": 4,
+      "recall": 0.7327823691460055,
+      "jaccard": 0.39002932551319647
+    },
+    {
+      "reference_class": 3,
+      "n": 800,
+      "matched_cluster": 12,
+      "recall": 0.69125,
+      "jaccard": 0.5827186512118019
+    },
+    {
+      "reference_class": 4,
+      "n": 799,
+      "matched_cluster": 13,
+      "recall": 0.541927409261577,
+      "jaccard": 0.46963123644251625
+    },
+    {
+      "reference_class": 5,
+      "n": 776,
+      "matched_cluster": 4,
+      "recall": 0.32216494845360827,
+      "jaccard": 0.10960105217010083
+    },
+    {
+      "reference_class": 6,
+      "n": 601,
+      "matched_cluster": 10,
+      "recall": 0.7071547420965059,
+      "jaccard": 0.6036931818181818
+    },
+    {
+      "reference_class": 7,
+      "n": 531,
+      "matched_cluster": 4,
+      "recall": 0.4293785310734463,
+      "jaccard": 0.11078717201166181
+    },
+    {
+      "reference_class": 8,
+      "n": 371,
+      "matched_cluster": 1,
+      "recall": 0.8301886792452831,
+      "jaccard": 0.6784140969162996
+    },
+    {
+      "reference_class": 9,
+      "n": 318,
+      "matched_cluster": 3,
+      "recall": 0.7169811320754716,
+      "jaccard": 0.5265588914549654
+    },
+    {
+      "reference_class": 10,
+      "n": 277,
+      "matched_cluster": 4,
+      "recall": 0.24187725631768953,
+      "jaccard": 0.03409669211195929
+    },
+    {
+      "reference_class": 11,
+      "n": 150,
+      "matched_cluster": 2,
+      "recall": 0.7666666666666667,
+      "jaccard": 0.7371794871794872
+    },
+    {
+      "reference_class": 12,
+      "n": 58,
+      "matched_cluster": 3,
+      "recall": 0.8448275862068966,
+      "jaccard": 0.13920454545454544
+    },
+    {
+      "reference_class": 13,
+      "n": 56,
+      "matched_cluster": 8,
+      "recall": 0.5178571428571429,
+      "jaccard": 0.046849757673667204
+    }
+  ],
+  "analysis": {
+    "fusion": "moe",
+    "use_attention": true,
+    "attention": {
+      "modality1": {
+        "mean_entropy": 0.23666206002235413,
+        "mean_uniform_entropy": 6.096851825714111,
+        "entropy_over_uniform": 0.03365591913461685,
+        "mean_attention_within_domain_spatial_neighbor": 0.000109185119492235,
+        "mean_attention_across_boundary_spatial_neighbor": 0.00011070562712392957,
+        "mean_attention_mass_on_spatial_neighbors": 0.0008810195050688206,
+        "fraction_top20_attention_across_reference_boundary": 0.9265930839495432,
+        "chance_fraction_across_reference_boundary": 0.8847678255632827,
+        "n_boundary_pairs": 45593,
+        "n_interior_pairs": 27975
+      },
+      "modality2": {
+        "mean_entropy": 9.126523971557617,
+        "mean_uniform_entropy": 9.126523971557617,
+        "entropy_over_uniform": 1.0000001192092896,
+        "mean_attention_within_domain_spatial_neighbor": 0.0001087429336621426,
+        "mean_attention_across_boundary_spatial_neighbor": 0.0001087429336621426,
+        "mean_attention_mass_on_spatial_neighbors": 0.0008699434692971408,
+        "fraction_top20_attention_across_reference_boundary": 0.8918497172683776,
+        "chance_fraction_across_reference_boundary": 0.8847678255632827,
+        "n_boundary_pairs": 45593,
+        "n_interior_pairs": 27975
+      }
+    },
+    "modality_perturbation": [
+      {
+        "expert": 0,
+        "relative_l2_drop_modality1": 0.5036011338233948,
+        "relative_l2_drop_modality2": 0.7712804675102234
+      },
+      {
+        "expert": 1,
+        "relative_l2_drop_modality1": 0.3741097152233124,
+        "relative_l2_drop_modality2": 0.8822101950645447
+      }
+    ],
+    "routing_nmi_vs_reference": 0.017955529527461864,
+    "routing_ari_vs_reference": 0.002404751861682665,
+    "mean_gate_entropy": 0.15472856163978577
+  }
+}

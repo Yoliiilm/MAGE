@@ -1,0 +1,2691 @@
+%% Submissions for peer-review must enable line-numbering 
+%% using the lineno option in the \documentclass command.
+%%
+%% Camera-ready submissions do not need line numbers, and
+%% should have this option removed.
+%%
+%% Please note that the line numbering option requires
+%% version 1.1 or newer of the wlpeerj.cls file, and
+%% the corresponding author info requires v1.2
+
+\documentclass[fleqn,10pt,lineno]{wlpeerj}
+
+\title{MAGE: Expert-Guided Attention Framework for Spatial Multi-modal Omics Integration}
+
+\author[1]{Youlimei Wang}
+\author[1]{Yuxuan Wang}
+\author[1]{Tao Liu}
+
+\corrauthor[1]{Omar Dib}{odib@kean.edu}
+
+\affil[1]{Wenzhou-Kean University, Wenzhou, China}
+
+\begin{abstract}
+Spatial multi-modal omics integration requires representations that preserve complementary molecular information and spatial organization despite heterogeneous neighborhood relationships.
+We propose MAGE, a PRAGA-derived framework combining feature-dependent graph attention with temperature-scaled expert fusion.
+The framework retains adaptive graph learning, reconstruction and prototype-based objectives, and incorporates cross-modal contrastive learning.
+Across ten random seeds, MAGE achieved mean adjusted Rand indices of $0.2528\pm0.0149$, $0.3398\pm0.0480$, and $0.8849\pm0.0278$ on human lymph node, mouse brain, and simulated datasets, respectively.
+The mouse brain scores quantify agreement with an ATAC-derived computational partition, rather than anatomical accuracy.
+MAGE achieved higher mean ARI than its approximately capacity-matched fusion controls, although comparisons with a conventional fusion network and other baselines were dataset-dependent.
+The synthetic configuration used one expert and therefore does not establish a benefit of multi-expert routing.
+Attention, perturbation and marker-expression analyses provide descriptive evidence of model behavior while revealing limitations in the stability and biological interpretation of the learned representations.
+These findings characterize the potential and limitations of adaptive graph aggregation and expert-guided fusion for spatial multi-modal omics integration.
+\end{abstract}
+
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{bm}  
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{algorithm}  
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\flushbottom
+\maketitle
+\noindent \textbf{Keywords:} Spatial Multi-Omics, Graph Attention Networks, Mixture-of-Experts, Representation Learning, Spatial Domain Identification
+\thispagestyle{empty}
+
+\section*{Introduction}
+
+Spatially resolved transcriptomics technologies have greatly advanced the study of biological systems by enabling the simultaneous measurement of gene expression profiles and spatial coordinates for thousands of cells or sequencing spots within intact tissue sections~\cite{marx2021method, defard2024point, xu2024detecting, long2024deciphering}.
+Building on this foundation, spatial omics has rapidly evolved toward spatial multi-modal omics, which integrates transcriptomics with additional molecular layers, such as proteomics and chromatin accessibility, to provide a more comprehensive characterization of tissue organization and cellular heterogeneity~\cite{lee2021variational, singhal2024banksy, yinghua2025deep, huang2025praga}.
+
+Despite these technological advances, the effective integration of spatial multi-modal omics data remains a fundamental computational challenge.
+Different molecular modalities often exhibit substantial differences in feature dimensionality, measurement distributions, sparsity, and noise characteristics, making direct integration of heterogeneous molecular measurements difficult.
+Furthermore, the molecular characteristics of spatial observations and the relationships among different modalities may vary considerably across tissue regions.
+An effective spatial multi-omics integration framework should therefore preserve informative modality-specific features while capturing complementary cross-modal relationships and spatial dependencies within a unified latent representation.
+
+Graph-based representation learning has emerged as an important computational approach for spatial omics analysis because of its ability to incorporate spatial topology and molecular relationships into the representation learning process.
+Existing approaches commonly construct graphs in which nodes represent spatial observation spots and edges characterize spatial proximity or molecular feature similarity~\cite{athaya2023multimodal, long2024deciphering, huang2025praga}.
+For example, SpatialGlue constructs spatial and modality-specific feature graphs and employs attention-based integration to learn unified representations of heterogeneous molecular measurements~\cite{long2024deciphering}.
+PRAGA further introduces adaptive graph learning and dynamic prototype-based contrastive learning to capture latent molecular relationships and improve robustness against data perturbations~\cite{huang2025praga}.
+
+Although these approaches have demonstrated promising performance in spatial multi-omics analysis, two methodological challenges remain regarding neighborhood aggregation and cross-modal integration.
+First, conventional graph convolutional networks (GCNs)~\cite{kipf2016semi} aggregate neighboring information primarily according to graph connectivity and normalized adjacency weights.
+Although this aggregation strategy effectively incorporates local graph topology, it does not explicitly estimate the relative contribution of individual neighboring observations through feature-dependent attention coefficients.
+Consequently, neighborhood aggregation may be insufficiently adaptive to local molecular heterogeneity, particularly when neighboring observations exhibit substantially different molecular characteristics.
+
+Second, cross-modal integration frequently relies on a globally shared fusion function that applies a common transformation to all spatial observations.
+Although such a fusion strategy can capture general relationships among molecular modalities, its ability to accommodate heterogeneous integration patterns across individual spots and tissue regions may be limited.
+For instance, transcriptomic and chromatin accessibility measurements may provide different degrees of complementary information across distinct molecular contexts.
+These observations motivate the development of a more flexible integration mechanism capable of adapting its fusion behavior to the molecular representations of individual spatial observations.
+
+To address these challenges, we propose MAGE, a \textbf{M}ixture-of-Experts \textbf{A}ttention \textbf{G}raph fram\textbf{E}work for spatial multi-modal omics integration.
+MAGE extends PRAGA by replacing its neighborhood encoder and conventional fusion module with feature-dependent attention and dense expert fusion, respectively.
+The adaptive feature graphs, spatial--feature adjacency mixing, reconstruction framework, and dynamic prototype-based learning are inherited components rather than independent methodological contributions.
+The proposed framework is designed to capture heterogeneous neighborhood relationships and accommodate context-dependent cross-modal integration patterns.
+
+Specifically, MAGE first constructs spatial and modality-specific feature graphs to characterize complementary relationships among observation spots.
+Inspired by Graph Attention Networks (GATs)~\cite{velickovic2017graph}, MAGE employs an attention-based aggregation mechanism that adaptively estimates the relative importance of neighboring observations according to their molecular representations.
+By introducing feature-dependent attention coefficients into neighborhood aggregation, the framework provides a flexible mechanism for learning context-aware modality-specific representations.
+
+Subsequently, MAGE integrates the modality-specific embeddings through a Mixture-of-Experts (MoE) fusion module inspired by adaptive expert architectures~\cite{jacobs1991adaptive}.
+Instead of applying a single fusion network uniformly to all observations, the proposed module combines multiple expert transformations using spot-specific routing weights.
+A learnable gating network with temperature-scaled softmax normalization determines the relative contribution of each expert based on the concatenated modality-specific representations.
+This dense soft-routing mechanism enables input-dependent integration without requiring predefined assignments of experts to molecular modalities, cell types, or anatomical regions.
+
+In addition to the attention-based aggregation and expert-guided fusion mechanisms, MAGE retains reconstruction and incorporates cross-modal contrastive learning objectives to preserve informative molecular features and encourage consistent latent representations.
+The framework also supports optional expert diversity regularization, whose contribution is investigated through controlled sensitivity experiments rather than assumed to improve performance under all configurations.
+
+The main contributions of this work are summarized as follows:
+
+\begin{itemize}
+
+    \item We propose MAGE, a unified framework for spatial multi-modal omics integration that combines attention-driven intra-modality aggregation with expert-guided inter-modality fusion to address heterogeneous neighborhood relationships and cross-modal dependencies.
+
+    \item We introduce a feature-dependent graph attention mechanism operating on hybrid spatial and molecular graphs, enabling adaptive neighborhood aggregation while maintaining valid attention support for spatial observations.
+
+    \item We develop a mixture-of-experts fusion module with temperature-scaled soft routing, allowing the integration function to adapt to individual spatial observations through learnable combinations of expert transformations.
+
+    \item We establish a systematic evaluation protocol involving multiple random seeds, architecture-specific ablation experiments, parameter-capacity controls, and hyperparameter sensitivity analyses to investigate the individual contributions and limitations of the proposed framework.
+
+\end{itemize}
+
+We evaluate MAGE on two real-world spatial multi-omics datasets and one synthetic benchmark covering different combinations of molecular modalities and spatial structures.
+The evaluation incorporates quantitative clustering metrics, spatial consistency analyses, qualitative visualizations, and repeated experiments to characterize the effectiveness and stability of the learned representations.
+Furthermore, expert-routing distributions and attention patterns are examined to provide additional insights into the computational behavior of the proposed framework.
+Together, these analyses provide a systematic assessment of MAGE for spatial multi-modal representation learning and downstream spatial domain identification.
+
+
+
+
+Multi-omics integration also supports cancer-driver characterization~\cite{ubaid2025oncogenic}. This application background motivates complementary molecular measurements, rather than validating any specific spatial graph architecture.
+\section*{Related Work}
+
+\subsection*{Spatial Multi-Omics Integration}
+
+Spatial multi-omics aims to jointly characterize multiple molecular modalities while preserving their native spatial context.
+By integrating transcriptomic, proteomic, epigenomic, and other molecular measurements, spatial multi-omics provides complementary perspectives on cellular states, molecular regulation, and tissue organization~\cite{vandereyken2023methods, li2023scbridge, zhang2024semi, long2024deciphering}.
+The increasing availability of spatially resolved multi-modal datasets has motivated the development of computational approaches capable of learning unified representations from heterogeneous molecular measurements.
+
+Early computational approaches for multi-omics integration primarily relied on matrix factorization and probabilistic latent variable models.
+For example, MOFA+~\cite{argelaguet2020mofa+} decomposes heterogeneous molecular measurements into shared and modality-specific latent factors, facilitating the identification and interpretation of major sources of biological variation.
+Although these approaches provide informative and interpretable representations, their underlying modeling assumptions may limit their ability to capture complex nonlinear relationships among molecular modalities.
+
+With the development of deep learning, probabilistic generative models and neural network-based approaches have increasingly been applied to multi-omics integration.
+TotalVI~\cite{gayoso2021joint} jointly models transcriptomic and protein expression measurements within a probabilistic generative framework, whereas MultiVI~\cite{ashuach2023multivi} integrates transcriptomic and chromatin accessibility measurements, including settings involving partially observed molecular modalities.
+CiteFuse~\cite{kim2020citefuse} provides an alternative computational framework for integrating transcriptomic and protein expression information.
+Although these approaches effectively capture cross-modal relationships, they were not originally designed to explicitly incorporate spatial tissue topology into the integration process.
+
+Spatially aware representation learning methods have subsequently attracted increasing attention due to their ability to exploit spatial dependencies among molecular observations.
+STAGATE~\cite{dong2022deciphering} employs graph attention-based representation learning to characterize spatial neighborhood relationships and identify spatial domains from transcriptomic measurements.
+PAST~\cite{li2023latent} provides a complementary approach to spatial transcriptomic representation learning.
+However, adapting spatial transcriptomics methods to heterogeneous multi-omics measurements generally requires additional mechanisms for modeling cross-modal relationships and integrating complementary molecular information.
+
+SpatialGlue~\cite{long2024deciphering} addresses this challenge by constructing spatial and modality-specific feature graphs and employing attention-mediated integration to learn shared spatial multi-omics representations.
+PRAGA~\cite{huang2025praga} further extends graph-based multi-omics integration through adaptive graph learning and dynamic prototype-based contrastive objectives, providing a more flexible mechanism for modeling molecular relationships under data perturbations.
+
+Despite these advances, spatial multi-omics integration remains challenging because neighborhood relationships and cross-modal dependencies may vary across spatial observations.
+Graph construction, neighborhood aggregation, and cross-modal fusion constitute distinct computational components, each influencing the quality of the learned representation.
+These considerations motivate the investigation of frameworks that jointly incorporate adaptive neighborhood aggregation and spot-dependent fusion functions.
+
+\subsection*{Graph-Based Spatial Representation Learning}
+
+Graph Neural Networks (GNNs) provide a natural computational framework for spatial omics analysis by representing spatial observations as nodes and their spatial or molecular relationships as edges.
+By propagating information across graph connections, GNNs can incorporate local contextual information into the representation learning process.
+
+Graph Convolutional Networks (GCNs)~\cite{kipf2016semi} aggregate neighboring information through normalized graph connectivity, allowing node representations to incorporate both molecular features and local graph topology.
+Their aggregation mechanism has been widely adopted in graph-based biological data analysis because of its ability to capture structural dependencies among high-dimensional molecular observations.
+
+Graph Attention Networks (GATs)~\cite{velickovic2017graph} extend conventional graph aggregation by introducing learnable attention coefficients that depend on the representations of neighboring nodes.
+Instead of relying exclusively on predefined adjacency weights, the attention mechanism estimates the relative contributions of neighboring observations within the specified graph support.
+Such feature-dependent aggregation provides additional flexibility when modeling heterogeneous spatial and molecular relationships.
+
+In spatial transcriptomics, STAGATE~\cite{dong2022deciphering} demonstrates the applicability of graph attention mechanisms to spatial representation learning and domain identification.
+Nevertheless, attention-based neighborhood aggregation and cross-modal integration represent different computational operations.
+The former determines how information is propagated among spatial observations within a modality, whereas the latter determines how complementary molecular representations are combined across modalities.
+
+MAGE builds upon this distinction by employing feature-dependent attention for intra-modality neighborhood aggregation and a separate expert-guided mechanism for inter-modality fusion.
+Rather than replacing adaptive graph construction, the proposed attention mechanism complements the underlying spatial and molecular graph representations by learning context-dependent neighborhood contributions within valid graph support.
+
+\subsection*{Mixture of Experts}
+
+The Mixture-of-Experts (MoE) framework was introduced to model heterogeneous input distributions through multiple expert networks and an input-dependent gating mechanism~\cite{jacobs1991adaptive, jordan1994hierarchical, chen1999improved, yuksel2012twenty}.
+Unlike a conventional neural network that applies a globally shared transformation to all observations, MoE architectures combine multiple learnable transformations according to the characteristics of individual inputs.
+
+In dense MoE architectures, all expert networks are evaluated, and their outputs are combined using continuous gating weights.
+This formulation enables different observations to receive different combinations of expert transformations, thereby increasing the flexibility of the overall representation learning function.
+However, evaluating all experts may introduce additional computational costs relative to a single fusion network~\cite{eigen2013learning}.
+
+Sparse MoE architectures address computational scalability by activating only a subset of experts for each input.
+Such routing mechanisms have been investigated in large-scale representation learning and computer vision to increase model capacity while controlling computational expenditure~\cite{lepikhingshard, riquelme2021scaling, wu2025samoyeds, zhu2025exploring}.
+Other studies have explored expert-guided learning for heterogeneous visual and multi-modal representations, highlighting the potential of input-dependent expert weighting for modeling complex data distributions~\cite{wang2020deep, teo2024momentumsmoe, zhu2024moe, xing2025dual}.
+
+The flexibility of expert-based architectures is particularly relevant to biological data analysis, where molecular measurements often exhibit heterogeneous distributions and context-dependent relationships.
+Recent work such as GASTON-Mix~\cite{chitra2025gaston} further demonstrates the potential of spatial expert models for characterizing spatially structured gene expression patterns and tissue organization.
+
+Unlike spatial expert models primarily designed to characterize gene expression patterns across spatial regions, MAGE focuses on the adaptive integration of modality-specific latent representations.
+The gating network operates on concatenated molecular embeddings and generates spot-specific routing weights for multiple expert transformations.
+These experts are not associated with predefined molecular modalities or biological identities but are learned jointly with the remaining components of the integration framework.
+
+Importantly, MAGE adopts dense soft routing rather than sparse top-$k$ expert selection.
+The primary objective is to investigate the representational flexibility of expert-guided fusion, rather than to achieve computational acceleration through sparse expert activation.
+The learned expert-routing distributions can additionally be examined as descriptive indicators of the model's integration behavior, complementing quantitative clustering evaluation and spatial representation analysis.
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{MOE-01.png}
+    \caption{Overview of the MAGE framework for spatial multi-modal omics integration. Spatial and modality-specific feature graphs characterize complementary relationships among spatial observations. Attention-based encoders generate modality-specific representations, which are subsequently integrated through a mixture-of-experts module with temperature-scaled soft routing. The resulting shared representation is used for downstream spatial domain identification.}
+    \label{fig:method}
+\end{figure*}
+
+
+
+\section*{Methods}
+
+\subsection*{Preliminaries}
+
+\noindent \textbf{Problem Formulation.}
+
+The central objective of spatial multi-omics analysis is to integrate heterogeneous molecular measurements and their corresponding spatial information into a unified latent representation that preserves informative molecular characteristics and spatial dependencies~\cite{defard2024point, huang2025praga}.
+
+Given a tissue section containing $K$ spatial observation spots, their spatial coordinates are represented as $\boldsymbol{P}=\{\boldsymbol{p}_k\}_{k=1}^{K}$, where $\boldsymbol{p}_k\in\mathbb{R}^{2}$ denotes the spatial coordinates of observation spot $k$.
+For each observation spot, measurements from $L$ molecular modalities are available, such as transcriptomic, proteomic, or chromatin accessibility measurements.
+The feature matrix associated with modality $l$ is denoted by
+
+\begin{equation}
+    \boldsymbol{X}^{l}\in\mathbb{R}^{K\times d_l},
+    \qquad l=1,\ldots,L,
+\end{equation}
+
+where $d_l$ denotes the dimensionality of the preprocessed molecular features associated with modality $l$.
+Accordingly, the complete collection of multi-modal molecular measurements is represented as
+
+\begin{equation}
+    \mathcal{X}=\{\boldsymbol{X}^{1},\boldsymbol{X}^{2},\ldots,\boldsymbol{X}^{L}\}.
+\end{equation}
+
+In practice, modality-specific feature matrices are obtained through appropriate preprocessing procedures, including normalization, feature selection, and dimensionality reduction when applicable.
+These procedures accommodate differences in molecular feature distributions and provide computationally manageable representations for subsequent graph-based learning.
+
+The objective of MAGE is to learn a parameterized mapping function $\mathcal{E}_{\theta}$ that integrates multi-modal molecular features and spatial information into a shared low-dimensional representation:
+
+\begin{equation}
+    \boldsymbol{H}=\mathcal{E}_{\theta}(\mathcal{X},\boldsymbol{P}),
+\end{equation}
+
+where $\theta$ denotes the trainable parameters of the framework and $\boldsymbol{H}\in\mathbb{R}^{K\times d_h}$ represents the integrated latent embeddings of all observation spots.
+
+The resulting representation can subsequently be utilized for downstream spatial domain identification, unsupervised clustering, and exploratory analysis of spatial molecular organization.
+External reference annotations are used to evaluate agreement between inferred and reference partitions rather than to directly supervise representation learning.
+
+\noindent \textbf{Framework Overview.}
+
+As illustrated in Figure~\ref{fig:method}, MAGE consists of three principal components: hybrid graph construction, attention-driven intra-modality aggregation, and expert-guided inter-modality integration.
+
+First, a spatial graph is constructed from the spatial coordinates of observation spots, while modality-specific feature graphs are constructed from the corresponding molecular representations.
+These graph structures characterize complementary spatial and molecular relationships.
+
+Second, modality-specific graph attention encoders adaptively aggregate neighboring information within the hybrid graph support.
+The attention coefficients estimate the relative contributions of neighboring observations and generate context-aware modality-specific embeddings.
+
+Third, the resulting modality-specific embeddings are concatenated and integrated through a Mixture-of-Experts (MoE) fusion module.
+A learnable gating network with temperature-scaled softmax normalization generates spot-specific routing weights, which determine the relative contribution of each expert to the integrated representation.
+
+The complete framework incorporates reconstruction, graph-related regularization, and contrastive learning objectives to preserve informative molecular features and encourage consistent latent representations.
+After optimization, the integrated embeddings are extracted for spatial clustering and quantitative evaluation.
+
+
+\subsection*{Attention-driven Intra-Modality Aggregation}
+
+Spatial observations within intact biological tissues exhibit heterogeneous molecular characteristics and complex neighborhood relationships.
+Although neighboring observations may share similar molecular properties, spatial proximity alone does not necessarily imply equivalent molecular relationships.
+Consequently, an adaptive aggregation mechanism is desirable for estimating the relative contributions of neighboring observations during representation learning.
+
+To address this challenge, MAGE employs a graph attention mechanism inspired by Graph Attention Networks (GATs)~\cite{velickovic2017graph}, operating on hybrid graph structures that characterize complementary spatial and molecular relationships.
+
+\noindent \textbf{Hybrid Graph Construction.}
+
+Let $\mathcal{V}$ denote the set of $K$ spatial observation spots.
+The spatial graph is represented as $\mathcal{G}^{P}=(\mathcal{V},\boldsymbol{A}^{P})$, where $\boldsymbol{A}^{P}\in\mathbb{R}^{K\times K}$ denotes the spatial adjacency matrix constructed from the spatial coordinates using the $k$-nearest-neighbor (KNN) algorithm.
+
+For modality $l$, the corresponding feature graph is represented as $\mathcal{G}^{X_l}=(\mathcal{V},\boldsymbol{A}^{X_l})$, where $\boldsymbol{A}^{X_l}\in\mathbb{R}^{K\times K}$ characterizes relationships derived from the modality-specific molecular features.
+
+Following the adaptive graph learning principle of PRAGA~\cite{huang2025praga}, the spatial and modality-specific feature graphs are combined to construct a hybrid adjacency matrix:
+
+\begin{equation}
+    \widehat{\boldsymbol{A}}_l
+    =
+    w_l^{P}\boldsymbol{A}^{P}
+    +
+    w_l^{X}\boldsymbol{A}^{X_l}
+    +
+    b_l\boldsymbol{1}\boldsymbol{1}^{\top},
+    \label{eq:hybrid_graph}
+\end{equation}
+
+where $w_l^{P}$ and $w_l^{X}$ denote the coefficients controlling the contributions of spatial and molecular relationships, respectively.
+The coefficients and scalar bias $b_l$ are learned by a $1\times1$ convolution over the stacked adjacency matrices.
+
+The resulting hybrid graph combines spatial and molecular relationships, providing relational support for modality-specific neighborhood aggregation.
+
+\noindent \textbf{Effective Attention Support.}
+
+Adaptive graph learning may produce adjacency entries with different signs or rows without positive connections.
+Directly applying attention normalization to such rows may result in invalid attention neighborhoods.
+To address this issue, we construct an effective attention support based on the positive entries of the hybrid adjacency matrix.
+
+For observation spot $k$ in modality $l$, the positive hybrid neighborhood is defined as
+
+\begin{equation}
+    \mathcal{N}^{l,+}_k
+    =
+    \{j\mid\widehat{A}_{l,kj}>0\}.
+\end{equation}
+
+Similarly, the positive neighborhood associated with the original spatial adjacency matrix is defined as
+
+\begin{equation}
+    \mathcal{N}^{P,+}_k
+    =
+    \{j\mid A^{P}_{kj}>0\}.
+\end{equation}
+
+The effective neighborhood used for attention aggregation is determined as follows:
+
+\begin{equation}
+    \mathcal{N}^{l}_k
+    =
+    \begin{cases}
+        \mathcal{N}^{l,+}_k,
+        & \text{if }\mathcal{N}^{l,+}_k\neq\varnothing,\\[4pt]
+        \mathcal{N}^{P,+}_k,
+        & \text{if }\mathcal{N}^{l,+}_k=\varnothing
+        \text{ and }\mathcal{N}^{P,+}_k\neq\varnothing,\\[4pt]
+        \{k\},
+        & \text{otherwise}.
+    \end{cases}
+    \label{eq:effective_support}
+\end{equation}
+
+This construction preserves the positive hybrid neighborhood whenever valid connections are available.
+If an observation has no positive hybrid connections, its original spatial neighborhood is used instead.
+For observations without valid spatial connections, a self-connection is retained.
+
+Consequently, every observation spot has at least one valid attention target, ensuring that attention normalization remains well-defined.
+
+\noindent \textbf{Feature-Dependent Attention.}
+
+Given the effective neighborhood support, the modality-specific input features are first projected into a hidden representation space through a learnable linear transformation:
+
+\begin{equation}
+    \boldsymbol{Z}^{l}
+    =
+    \boldsymbol{X}^{l}\boldsymbol{W}^{l},
+\end{equation}
+
+where $\boldsymbol{W}^{l}\in\mathbb{R}^{d_l\times d'_h}$ denotes a learnable projection matrix and $\boldsymbol{Z}^{l}\in\mathbb{R}^{K\times d'_h}$ represents the transformed molecular features.
+
+For observation spot $k$ and its neighbor $j\in\mathcal{N}^{l}_k$, the unnormalized attention coefficient is calculated as
+
+\begin{equation}
+    e^{l}_{kj}
+    =
+    \operatorname{LeakyReLU}
+    \left(
+        (\boldsymbol{a}^{l})^{\top}
+        \left[
+            \boldsymbol{z}^{l}_{k}
+            \Vert
+            \boldsymbol{z}^{l}_{j}
+        \right]
+    \right),
+    \label{eq:attention_logits}
+\end{equation}
+
+where $\boldsymbol{z}^{l}_{k}$ and $\boldsymbol{z}^{l}_{j}$ denote the transformed representations of observation spots $k$ and $j$, respectively.
+The symbol $\Vert$ denotes vector concatenation, and $\boldsymbol{a}^{l}\in\mathbb{R}^{2d'_h}$ represents a learnable attention vector.
+
+The attention coefficients are subsequently normalized over the effective neighborhood using a masked softmax operation:
+
+\begin{equation}
+    \alpha^{l}_{kj}
+    =
+    \begin{cases}
+        \displaystyle
+        \frac{\exp(e^{l}_{kj})}
+        {\sum_{i\in\mathcal{N}^{l}_k}\exp(e^{l}_{ki})},
+        & j\in\mathcal{N}^{l}_k,\\[8pt]
+        0,
+        & \text{otherwise}.
+    \end{cases}
+    \label{eq:masked_attention}
+\end{equation}
+
+By construction, the normalized attention coefficients satisfy
+
+\begin{equation}
+    \alpha^{l}_{kj}\geq0,
+    \qquad
+    \sum_{j=1}^{K}\alpha^{l}_{kj}=1.
+\end{equation}
+
+The attention coefficient $\alpha^{l}_{kj}$ characterizes the relative contribution of neighboring observation $j$ to the representation of observation $k$ within modality $l$.
+
+The updated representation is obtained by aggregating the transformed neighboring features according to their attention coefficients:
+
+\begin{equation}
+    \widetilde{\boldsymbol{z}}^{l}_{k}
+    =
+    \sum_{j\in\mathcal{N}^{l}_k}
+    \alpha^{l}_{kj}\boldsymbol{z}^{l}_{j}.
+\end{equation}
+
+Compared with conventional graph aggregation based primarily on adjacency normalization, the attention mechanism allows neighborhood contributions to depend on the learned molecular representations.
+
+\noindent \textbf{Single-Head Attention Encoder.}
+
+The evaluated implementation uses a single graph attention head, a LeakyReLU slope of 0.2, and attention dropout of 0.1 during training.
+The encoder applies ELU and feature dropout to the aggregated representation, followed by a residual connection and layer normalization:
+
+\begin{equation}
+    \boldsymbol{H}^{l}
+    =
+    \operatorname{LayerNorm}
+    \left(
+        \operatorname{Dropout}
+        \left(
+            \operatorname{ELU}(\widetilde{\boldsymbol{Z}}^{l})
+        \right)
+        +
+        \operatorname{Res}_{l}(\boldsymbol{X}^{l})
+    \right).
+\end{equation}
+
+The residual transformation is an identity mapping when the input and output dimensions are equal and a learnable linear projection otherwise.
+
+The complete modality-specific encoding process is represented as
+
+\begin{equation}
+    \boldsymbol{H}^{l}
+    =
+    \operatorname{Enc}_{l}
+    \left(
+        \boldsymbol{X}^{l},
+        \widehat{\boldsymbol{A}}_l
+    \right).
+\end{equation}
+
+Repeating this process for all molecular modalities yields
+
+\begin{equation}
+    \mathcal{H}
+    =
+    \{\boldsymbol{H}^{1},\boldsymbol{H}^{2},\ldots,\boldsymbol{H}^{L}\}.
+\end{equation}
+
+For larger datasets, attention logits are computed in blocks to manage memory consumption.
+However, the implementation still allocates dense attention matrices and therefore retains quadratic memory complexity with respect to the number of spots.
+
+Attention probabilities used for interpretation are collected in evaluation mode before dropout.
+These probabilities describe the neighborhood aggregation behavior of the model rather than causal biological interactions.
+
+
+\subsection*{Expert-Guided Multi-Modal Integration}
+
+Spatial multi-modal omics measurements exhibit substantial heterogeneity across individual observation spots and tissue regions.
+The relationships among molecular modalities may vary depending on their underlying molecular characteristics, making a globally shared fusion function potentially insufficient for modeling diverse cross-modal integration patterns.
+
+To address this challenge, MAGE introduces a Mixture-of-Experts (MoE) fusion architecture~\cite{jacobs1991adaptive}, which combines multiple expert transformations through a learnable gating mechanism.
+Rather than applying a single fusion function to every observation, the proposed module generates an input-dependent combination of expert outputs.
+
+\noindent \textbf{Multi-Modal Feature Concatenation.}
+
+The modality-specific embeddings generated by the graph attention encoders are concatenated along the feature dimension to construct a joint multi-modal representation:
+
+\begin{equation}
+    \boldsymbol{H}^{\mathrm{concat}}
+    =
+    \operatorname{Concat}
+    \left(
+        \boldsymbol{H}^{1},
+        \boldsymbol{H}^{2},
+        \ldots,
+        \boldsymbol{H}^{L}
+    \right),
+    \label{eq:concatenation}
+\end{equation}
+
+where $\boldsymbol{H}^{\mathrm{concat}}\in\mathbb{R}^{K\times d_{\mathrm{concat}}}$ and
+
+\begin{equation}
+    d_{\mathrm{concat}}
+    =
+    \sum_{l=1}^{L}d_{h,l},
+\end{equation}
+
+with $d_{h,l}$ denoting the dimensionality of the modality-specific embedding associated with modality $l$.
+
+The concatenated representation provides a common input containing complementary molecular information from the available modalities.
+
+\noindent \textbf{Expert Networks.}
+
+The MoE fusion module contains $E$ expert networks, denoted by $\mathcal{F}=\{f_1,f_2,\ldots,f_E\}$.
+Each expert transforms the concatenated multi-modal representation into a common latent feature space:
+
+\begin{equation}
+    \boldsymbol{O}_{e}
+    =
+    f_e
+    \left(
+        \boldsymbol{H}^{\mathrm{concat}};\theta_e
+    \right),
+    \qquad e=1,\ldots,E,
+    \label{eq:expert_output}
+\end{equation}
+
+where $\theta_e$ denotes the trainable parameters of expert $e$ and $\boldsymbol{O}_{e}\in\mathbb{R}^{K\times d_h}$ represents its output.
+
+Let $D=d_{\mathrm{concat}}$ and $h=d_h$ denote the input and output dimensions of the fusion network.
+
+The first expert consists of two affine layers with dimensions $D\rightarrow h\rightarrow h$ without an intermediate nonlinear activation.
+The second expert consists of two affine layers with an intermediate ReLU activation and an independent residual projection from $D$ to $h$.
+Additional experts consist of three affine layers with dimensions $D\rightarrow h\rightarrow\lfloor h/2\rfloor\rightarrow h$, with ReLU activation after the first two layers.
+
+The expert networks do not share trainable parameters.
+Their architectures are summarized in Table~\ref{tab:expert_architecture}.
+
+\begin{table*}[!htbp]
+    \centering
+    \caption{Architecture of the expert networks and gating network.}
+    \label{tab:expert_architecture}
+    \renewcommand{\arraystretch}{1.15}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{llll}
+        \toprule
+        Network & Layer dimensions & Activation & Additional component \\
+        \midrule
+        Expert 1
+        & $D\rightarrow h\rightarrow h$
+        & None
+        & None \\
+
+        Expert 2
+        & $D\rightarrow h\rightarrow h$
+        & ReLU
+        & Residual projection \\
+
+        Expert 3 and above
+        & $D\rightarrow h\rightarrow\lfloor h/2\rfloor\rightarrow h$
+        & ReLU
+        & None \\
+
+        Gating network
+        & $D\rightarrow64\rightarrow32\rightarrow E$
+        & ReLU
+        & Dropout and temperature scaling \\
+        \bottomrule
+    \end{tabular}}
+\end{table*}
+
+Although the expert networks receive the same concatenated multi-modal input, their different architectures and independently learned parameters allow them to produce different representations.
+
+Importantly, the experts are not explicitly assigned to predefined molecular modalities, cell types, or anatomical regions.
+Their relative contributions are determined by the gating network.
+
+\noindent \textbf{Temperature-Scaled Gating Network.}
+
+A learnable gating network is employed to determine the relative contribution of each expert for individual spatial observations.
+Given the concatenated multi-modal representation $\boldsymbol{H}^{\mathrm{concat}}$, the gating network produces routing logits through three affine layers with dimensions $D\rightarrow64\rightarrow32\rightarrow E$.
+
+ReLU activation is applied after the first two layers, and dropout with a probability of 0.1 is applied after the first activation.
+The resulting logits are multiplied by learnable expert importance coefficients initialized to one.
+
+The adjusted routing logits are represented as
+
+\begin{equation}
+    \boldsymbol{Q}
+    =
+    g_{\phi}
+    \left(
+        \boldsymbol{H}^{\mathrm{concat}}
+    \right),
+\end{equation}
+
+where $g_{\phi}(\cdot)$ denotes the gating function and $\boldsymbol{Q}\in\mathbb{R}^{K\times E}$.
+
+The gating function includes learned expert-importance multipliers initialized to one. The temperature is initialized to five and clamped to $[0.1,10]$ during routing. The adjusted logits are normalized through temperature-scaled softmax:
+
+\begin{equation}
+    \boldsymbol{G}
+    =
+    \operatorname{softmax}
+    \left(
+        \frac{\boldsymbol{Q}}{\tau}
+    \right),
+    \label{eq:temperature_gating}
+\end{equation}
+
+where $\tau>0$ denotes the temperature parameter and $\boldsymbol{G}\in\mathbb{R}^{K\times E}$ represents the expert-routing weight matrix.
+
+For observation spot $k$, the routing weight assigned to expert $e$ is defined as
+
+\begin{equation}
+    g_{ke}
+    =
+    \frac{\exp(q_{ke}/\tau)}
+    {\sum_{r=1}^{E}\exp(q_{kr}/\tau)}.
+\end{equation}
+
+The routing weights satisfy
+
+\begin{equation}
+    g_{ke}\geq0,
+    \qquad
+    \sum_{e=1}^{E}g_{ke}=1.
+\end{equation}
+
+The temperature parameter is initialized to 5.0 and restricted to the interval $[0.1,10]$ during the forward computation.
+Lower temperature values produce more concentrated routing weights, whereas higher temperature values generate smoother distributions across experts.
+
+\noindent \textbf{Dense Expert Fusion.}
+
+The final integrated representation of observation spot $k$ is obtained through a weighted combination of the corresponding expert outputs:
+
+\begin{equation}
+    \boldsymbol{h}_{k}
+    =
+    \sum_{e=1}^{E}
+    g_{ke}\boldsymbol{o}_{ke},
+    \label{eq:expert_fusion}
+\end{equation}
+
+where $\boldsymbol{o}_{ke}$ denotes the $k$-th row of the expert output matrix $\boldsymbol{O}_{e}$.
+
+The complete integrated representation is expressed as
+
+\begin{equation}
+    \boldsymbol{H}
+    =
+    \left[
+        \boldsymbol{h}_{1},
+        \boldsymbol{h}_{2},
+        \ldots,
+        \boldsymbol{h}_{K}
+    \right]^{\top}
+    \in\mathbb{R}^{K\times d_h}.
+\end{equation}
+
+Unlike sparse MoE architectures that activate only a subset of experts, MAGE evaluates all expert networks and combines their outputs using continuous routing weights.
+The purpose of this design is to improve the flexibility of multi-modal fusion rather than reduce computational costs through sparse expert activation.
+
+When $E=1$, the routing weight is equal to one, and the fusion module reduces to a single expert transformation.
+
+\noindent \textbf{Expert Routing Analysis.}
+
+To characterize the integration behavior of the fusion module, we examine the learned routing matrix $\boldsymbol{G}$.
+
+The mean routing weight associated with expert $e$ is defined as
+
+\begin{equation}
+    \overline{g}_{e}
+    =
+    \frac{1}{K}
+    \sum_{k=1}^{K}g_{ke}.
+\end{equation}
+
+For spatial visualization, the dominant expert associated with observation spot $k$ is defined as
+
+\begin{equation}
+    e_k^{*}
+    =
+    \underset{e\in\{1,\ldots,E\}}{\arg\max}
+    \;g_{ke}.
+\end{equation}
+
+The dominant expert assignment identifies the expert receiving the largest routing weight but does not imply that the remaining experts are inactive.
+
+Expert indices across independent random-seed experiments are not assumed to represent equivalent functions.
+Therefore, comparisons of expert behavior across runs are performed using within-run summary statistics rather than directly matching expert indices.
+
+
+\subsection*{Overall Objective}
+
+The proposed framework is optimized through a composite training objective that incorporates modality-specific reconstruction, graph-related regularization, contrastive learning, and optional expert-related regularization.
+
+The objective retains the underlying graph and prototype-based learning components of PRAGA~\cite{huang2025praga}, while introducing additional objectives associated with cross-modal representation learning and expert fusion.
+
+\noindent \textbf{Reconstruction Loss.}
+
+To preserve informative modality-specific features during multi-modal integration, reconstruction objectives are employed to encourage the learned representations to retain information associated with the corresponding molecular inputs.
+
+Let $\widehat{\boldsymbol{X}}^{l}$ denote the reconstructed molecular feature matrix for modality $l$.
+The weighted reconstruction objective is expressed as
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{rec}}
+    =
+    \sum_{l=1}^{L}
+    \lambda_l
+    \ell_{\mathrm{rec}}
+    \left(
+        \boldsymbol{X}^{l},
+        \widehat{\boldsymbol{X}}^{l}
+    \right),
+    \label{eq:reconstruction_loss}
+\end{equation}
+
+where $\ell_{\mathrm{rec}}(\cdot)$ denotes the mean squared reconstruction error and $\lambda_l$ controls the contribution of modality $l$.
+
+The reconstruction objective preserves molecular information and reduces excessive information loss during representation learning.
+
+\noindent \textbf{Graph and Prototype-Based Learning Objectives.}
+
+MAGE retains the graph-related and dynamic prototype-based learning components derived from PRAGA~\cite{huang2025praga}.
+
+The graph-related objective provides regularization for the learned feature graphs, whereas the prototype-based objective encourages the organization of latent representations according to their underlying molecular characteristics.
+
+We denote the graph-related objective by $\mathcal{L}_{\mathrm{graph}}$ and the prototype-based learning objective by $\mathcal{L}_{\mathrm{proto}}$.
+These retained objectives and their corresponding coefficients are collectively represented by $\mathcal{R}_{\mathrm{base}}$.
+
+The prototype assignments are generated internally from the data and learned representations rather than supplied as external reference annotations.
+
+\noindent \textbf{Cross-Modal Contrastive Learning.}
+
+To encourage consistency among modality-specific representations, MAGE incorporates a cross-modal contrastive learning objective.
+
+Given the set of modality-specific embeddings $\mathcal{H}=\{\boldsymbol{H}^{1},\ldots,\boldsymbol{H}^{L}\}$, the objective is represented as
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{cm}}
+    =
+    \mathcal{C}
+    \left(
+        \boldsymbol{H}^{1},
+        \ldots,
+        \boldsymbol{H}^{L}
+    \right),
+\end{equation}
+
+where $\mathcal{C}(\cdot)$ denotes the bidirectional contrastive learning function.
+
+For each modality pair, normalized representations from the same spatial observation form positive pairs, while representations from other observations form negative pairs.
+The within-modality self-comparison is excluded.
+The similarity temperature is set to 0.7.
+
+The contribution of the cross-modal contrastive objective is controlled by $\beta_{\mathrm{cm}}$, with effective coefficient $\beta_{\mathrm{cm}}[0.1+0.9t/T]$ in the two-modality trainer (zero-based epoch $t$) and a fixed coefficient in the three-modality trainer.
+
+\noindent \textbf{Expert Diversity Regularization.}
+
+Multiple expert networks may learn similar representations.
+To investigate whether excessive similarity affects the flexibility of the fusion module, MAGE supports an optional expert diversity penalty.
+
+Let $\boldsymbol{o}_{ke}$ denote the output of expert $e$ for observation spot $k$.
+The explicit diversity penalty used in the evaluated implementation is defined as
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{div}}
+    =
+    \sum_{e=2}^{E}
+    \max
+    \left(
+        0,
+        \frac{1}{K}
+        \sum_{k=1}^{K}
+        \cos(\boldsymbol{o}_{k1},\boldsymbol{o}_{ke})
+        -
+        0.85
+    \right).
+\end{equation}
+
+This penalty discourages excessive similarity between the first expert and the remaining experts.
+Its contribution is controlled by the coefficient $\lambda_{\mathrm{div}}$.
+
+The explicit diversity penalty is distinguished from the separate expert-level contrastive objective, denoted by $\mathcal{L}_{\mathrm{ec}}$.
+
+In the two-modality implementation, the expert-level contrastive objective uses same-spot expert outputs as positive pairs, with a similarity temperature of 0.5 and an objective weight of 0.1.
+For two experts, the objective compares the first two expert outputs.
+For three or more experts, it averages the three pairwise terms among the first three experts.
+
+For configurations containing only one expert, pairwise expert regularization is not applicable.
+
+\noindent \textbf{Composite Training Objective.}
+
+The component-level formulation of the overall training objective is expressed as
+
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}_{\mathrm{total}}
+    ={}&
+    \mathcal{L}_{\mathrm{rec}}
+    +
+    \mathcal{R}_{\mathrm{base}}
+    +
+    \beta_{\mathrm{cm}}\mathcal{L}_{\mathrm{cm}}\\
+    &+
+    \lambda_{\mathrm{div}}\mathcal{L}_{\mathrm{div}}
+    +
+    \lambda_{\mathrm{ec}}\mathcal{L}_{\mathrm{ec}},
+\end{aligned}
+\label{eq:total_loss}
+\end{equation}
+
+where $\mathcal{R}_{\mathrm{base}}$ represents the retained graph-related and prototype-based objectives, $\beta_{\mathrm{cm}}$ controls cross-modal contrastive learning, $\lambda_{\mathrm{div}}$ controls the explicit diversity penalty, and $\lambda_{\mathrm{ec}}$ controls the separate expert-level contrastive objective.
+
+Setting $\lambda_{\mathrm{div}}=0$ disables the explicit diversity penalty but does not necessarily disable other expert-related objectives.
+The effects of these components are investigated through architecture-specific control experiments and hyperparameter sensitivity analyses.
+
+
+\subsection*{Training and Spatial Domain Identification}
+
+MAGE is optimized through an iterative graph-based representation learning procedure.
+During each training iteration, hybrid graph structures provide relational support for modality-specific graph attention aggregation.
+
+The resulting modality-specific embeddings are concatenated and integrated through the expert-guided fusion module using temperature-scaled routing weights.
+The trainable model parameters are updated through backpropagation of the composite training objective defined in Equation~\ref{eq:total_loss}.
+
+After optimization, the integrated representation $\boldsymbol{H}$ is extracted for downstream spatial domain identification.
+
+Spatial domain assignments are obtained through Gaussian finite mixture clustering implemented using the R package \texttt{mclust}.
+The predicted cluster assignments are denoted by
+
+\begin{equation}
+    \widehat{\boldsymbol{y}}
+    =
+    \{\widehat{y}_1,\widehat{y}_2,\ldots,\widehat{y}_K\}.
+\end{equation}
+
+The predicted assignments are subsequently evaluated against the available reference partitions using external clustering agreement metrics.
+
+The overall training and spatial domain identification procedure of MAGE is summarized in Algorithm~\ref{alg:mage_app}.
+
+\begin{algorithm*}[htbp]
+\caption{MAGE: Training and Spatial Domain Identification}
+\label{alg:mage_app}
+\begin{algorithmic}[1]
+
+\STATE \textbf{Input:} Multi-modal molecular features $\{\mathbf{X}^{l}\}_{l=1}^{L}$, spatial coordinates $\mathbf{P}$, number of experts $E$, training epochs $T$, and target number of clusters $Q$.
+
+\STATE \textbf{Output:} Integrated representation $\mathbf{H}$ and predicted cluster assignments $\widehat{\mathbf{y}}$.
+
+\STATE Construct spatial and modality-specific feature adjacency matrices.
+
+\STATE Initialize graph encoders, expert networks, gating network, decoders, and trainable graph parameters.
+
+\FOR{$t=1$ \textbf{to} $T$}
+
+    \FOR{$l=1$ \textbf{to} $L$}
+
+        \STATE Construct the hybrid adjacency matrix:
+        $\widehat{\mathbf{A}}_l
+        \leftarrow
+        w_l^{P}\mathbf{A}^{P}
+        +
+        w_l^{X}\mathbf{A}^{X_l}
+        +
+        b_l\mathbf{1}\mathbf{1}^{\top}$.
+
+        \STATE Determine the effective attention neighborhood according to Equation~\ref{eq:effective_support}.
+
+        \STATE Compute modality-specific embeddings:
+        $\mathbf{H}^{l}\leftarrow\operatorname{Enc}_l(\mathbf{X}^{l},\widehat{\mathbf{A}}_l)$.
+
+    \ENDFOR
+
+    \STATE Concatenate modality-specific embeddings:
+    $\mathbf{H}^{\mathrm{concat}}\leftarrow\operatorname{Concat}(\mathbf{H}^{1},\ldots,\mathbf{H}^{L})$.
+
+    \FOR{$e=1$ \textbf{to} $E$}
+
+        \STATE Compute the expert output:
+        $\mathbf{O}_e\leftarrow f_e(\mathbf{H}^{\mathrm{concat}})$.
+
+    \ENDFOR
+
+    \STATE Calculate temperature-scaled routing weights:
+    $\mathbf{G}\leftarrow\operatorname{softmax}(g_{\phi}(\mathbf{H}^{\mathrm{concat}})/\tau)$.
+
+    \STATE Obtain integrated embeddings:
+    $\mathbf{h}_k\leftarrow\sum_{e=1}^{E}g_{ke}\mathbf{o}_{ke}$ for $k=1,\ldots,K$.
+
+    \STATE Compute reconstruction, graph-related, prototype-based, contrastive, and enabled expert-related objectives.
+
+    \STATE Calculate $\mathcal{L}_{\mathrm{total}}$ according to Equation~\ref{eq:total_loss}.
+
+    \STATE Update trainable model parameters through backpropagation.
+
+\ENDFOR
+
+\STATE Extract the integrated representation $\mathbf{H}$.
+
+\STATE Perform Gaussian mixture clustering:
+$\widehat{\mathbf{y}}\leftarrow\operatorname{Mclust}(\mathbf{H},Q)$.
+
+\STATE \textbf{return} $\mathbf{H}$ and $\widehat{\mathbf{y}}$.
+
+\end{algorithmic}
+\end{algorithm*}
+
+
+
+
+\section*{Experiments}
+
+\subsection*{Experimental Settings}
+
+\subsubsection*{Datasets}
+
+To evaluate the effectiveness of MAGE across different spatial multi-modal omics scenarios, we employ three publicly available benchmark datasets, including the Human Lymph Node (HLN) dataset, the Mouse Brain (MB) dataset, and a synthetic spatial multi-modal omics dataset (SIM).
+These datasets cover different combinations of molecular modalities, spatial structures, and reference annotation types.
+
+\noindent \textbf{Human Lymph Node (HLN).}
+
+The Human Lymph Node dataset was obtained from the SpatialGlue benchmark repository (\url{https://zenodo.org/records/14591305}) associated with the study reported by Long et al.~\cite{long2024deciphering}.
+The dataset contains paired spatial transcriptomic and protein expression measurements from human lymph node tissue, represented by RNA and antibody-derived tag (ADT) modalities, respectively.
+
+The processed dataset consists of 3,484 spatial observation spots, each associated with molecular measurements and corresponding spatial coordinates.
+The benchmark additionally provides manual spatial domain annotations covering 10 reference categories, which characterize the spatial organization of the lymph node tissue.
+
+These annotations are used as external references for quantitative evaluation of the inferred spatial domains rather than as direct supervision for representation learning.
+The availability of paired transcriptomic and protein expression measurements makes this dataset suitable for investigating heterogeneous molecular and spatial patterns.
+
+\noindent \textbf{Mouse Brain (MB).}
+
+The Mouse Brain dataset was obtained from the SpatialGlue benchmark repository (\url{https://zenodo.org/records/14591305}) and originates from the spatial epigenome--transcriptome co-profiling study reported by Zhang et al.~\cite{zhang2023spatial}.
+In this study, we employ paired spatial transcriptomic and chromatin accessibility measurements, represented by RNA and ATAC modalities, respectively.
+
+Following the corresponding preprocessing procedure, the selected dataset contains 9,196 spatial observation spots.
+The two molecular modalities provide complementary information regarding transcriptional activity and chromatin accessibility within mouse brain tissue.
+
+Unlike the HLN dataset, independently validated manual anatomical annotations are not available for the selected Mouse Brain benchmark.
+For quantitative evaluation, we use the ATAC-derived computational partition containing 14 clusters, represented by the reference label file \texttt{MB\_cluster.txt}.
+
+These reference assignments correspond to the ATAC clustering results stored in the processed dataset and are therefore regarded as computational reference labels rather than independently validated biological ground truth.
+
+Accordingly, evaluation metrics such as the Adjusted Rand Index (ARI) and Normalized Mutual Information (NMI) measure agreement between the integrated clustering results and the ATAC-derived reference partition.
+
+Because chromatin accessibility measurements are also included in the model inputs, higher agreement with this reference does not necessarily indicate more accurate identification of anatomical regions.
+The Mouse Brain results are therefore complemented by spatial consistency analysis and qualitative visualization.
+
+\noindent \textbf{Synthetic Spatial Multi-Modal Omics Dataset (SIM).}
+
+To complement real-world biological evaluation with a controlled benchmarking scenario, we employ the synthetic spatial multi-modal omics dataset provided by the SpatialGlue study~\cite{long2024deciphering}.
+The dataset contains simulated transcriptomic, protein expression, and chromatin accessibility measurements, represented by RNA, ADT, and ATAC modalities, respectively.
+
+The synthetic benchmark comprises 1,296 simulated spatial observation spots organized into five predefined reference categories.
+In addition to the simulated molecular measurements, the dataset provides spatial coordinates and reference labels determined by the data generation process.
+
+These annotations provide a controlled reference for evaluating the agreement between inferred clusters and predefined simulated spatial domains.
+
+The principal characteristics of the three benchmark datasets are summarized in Table~\ref{tab:dataset_summary}.
+
+\begin{table*}[!t]
+    \centering
+    \caption{Summary of the spatial multi-modal omics datasets used in this study.}
+    \label{tab:dataset_summary}
+    \renewcommand{\arraystretch}{1.15}
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{llrrl}
+        \toprule
+        \textbf{Dataset}
+        & \textbf{Available Modalities}
+        & \textbf{Spots}
+        & \textbf{Reference Categories}
+        & \textbf{Reference Type} \\
+        \midrule
+        Human Lymph Node (HLN)
+        & RNA + ADT
+        & 3,484
+        & 10
+        & Manual spatial annotations \\
+
+        Mouse Brain (MB)
+        & RNA + ATAC
+        & 9,196
+        & 14
+        & ATAC-derived computational partition \\
+
+        Simulation (SIM)
+        & RNA + ADT + ATAC
+        & 1,296
+        & 5
+        & Simulation-defined reference labels \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table*}
+
+
+\subsubsection*{Baselines}
+
+PRAGA~\cite{huang2025praga} serves as the direct architectural baseline of MAGE, while SpatialGlue~\cite{long2024deciphering} provides a relevant attention-based spatial multi-omics integration method.
+
+Other multi-modal integration methods include MOFA+~\cite{argelaguet2020mofa+}, MultiVI~\cite{ashuach2023multivi}, totalVI~\cite{gayoso2021joint}, and CiteFuse~\cite{kim2020citefuse}.
+Spatial transcriptomics methods include STAGATE~\cite{dong2022deciphering} and PAST~\cite{li2023latent}.
+These methods provide additional methodological context but are not included as newly verified ten-seed experiments in the revised main comparison.
+
+To further investigate the performance of MAGE against recent integration approaches, we additionally evaluate MISO using shared preprocessed molecular features.
+The MISO implementation employs feature standardization, sparse 100-nearest-neighbor affinity matrices, pairwise modality interactions, and 1,000 training epochs per modality.
+Clustering is performed using its native K-means procedure with a random state of 100.
+
+This configuration represents an evaluation of MISO using shared preprocessed features rather than an exact reproduction of its original raw-input protocol.
+
+The PRAGA results are obtained from the earlier reproduction experiments, with the number of successfully completed runs explicitly reported.
+SpatialGlue is additionally included in the comparative marker gene analysis on HLN.
+
+The MISO implementation corresponds to the spatial multi-omics integration method of Coleman and colleagues~\cite{coleman2025miso}.
+
+
+\subsection*{Implementation Details}
+\label{sec:implementation}
+
+\noindent \textbf{Data Preprocessing.}
+
+All datasets are preprocessed using modality-specific procedures following the spatial multi-omics benchmark protocols described in SpatialGlue and PRAGA~\cite{long2024deciphering, huang2025praga}.
+These procedures accommodate differences in molecular feature distributions, reduce measurement noise, and provide computationally manageable representations for graph-based learning.
+
+Spatial neighborhood relationships are constructed from the original coordinates of observation spots, whereas modality-specific feature relationships are derived from the corresponding preprocessed molecular representations.
+
+These complementary graph structures provide the relational support required for modality-specific graph aggregation and multi-modal representation learning.
+
+For architecture-specific ablation experiments, the same dataset inputs and preprocessing procedures are retained across the corresponding model variants to isolate the effects of different architectural components.
+
+
+\noindent \textbf{Model Configuration.}
+
+The principal MAGE configuration is specified separately for each dataset to accommodate differences in molecular modalities, dataset size, and spatial structure.
+
+For the Human Lymph Node dataset, the model is trained for 30 epochs using three expert networks.
+For the Mouse Brain dataset, the model is trained for 300 epochs using two expert networks.
+For the synthetic spatial multi-modal omics dataset, the model is trained for 200 epochs using one expert network.
+
+The cross-modal contrastive weight is set to $\beta_{\mathrm{cm}}=0.5$ in the principal experimental configurations.
+The explicit expert diversity coefficient is set to $\lambda_{\mathrm{div}}=0$, while its contribution is investigated separately through hyperparameter sensitivity experiments.
+
+The target numbers of clusters are set to 10, 14, and 5 for the HLN, MB, and synthetic datasets, respectively, according to the corresponding benchmark configurations.
+
+Consequently, MAGE performs unsupervised representation learning with predefined target cluster numbers rather than automatically determining the number of spatial domains.
+
+For the HLN dataset, the RNA and ADT reconstruction components are assigned equal modality weights of 5.
+For the Mouse Brain dataset, the modality weight parameters associated with RNA and ATAC are configured as 1 and 10, respectively, with the second parameter stored as \texttt{ADT\_weight} in the shared implementation.
+
+The reconstruction weighting follows the dataset-specific configuration of the underlying training framework.
+
+The principal dataset-specific configurations are summarized in Table~\ref{tab:training_settings}.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Dataset-specific configurations of the principal MAGE experiments.}
+    \label{tab:training_settings}
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{7pt}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Parameter}
+        & \textbf{HLN}
+        & \textbf{MB}
+        & \textbf{SIM} \\
+        \midrule
+        Training epochs
+        & 30 & 300 & 200 \\
+
+        Number of experts ($E$)
+        & 3 & 2 & 1 \\
+
+        Number of clusters ($Q$)
+        & 10 & 14 & 5 \\
+
+        Contrastive weight ($\beta_{\mathrm{cm}}$)
+        & 0.5 & 0.5 & 0.5 \\
+
+        Diversity weight ($\lambda_{\mathrm{div}}$)
+        & 0 & 0 & 0 \\
+
+        Number of random seeds
+        & 10 & 10 & 10 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\noindent \textbf{Hyperparameter Selection.}
+
+To reduce the risk of reference-label-dependent hyperparameter selection, the documented experimental protocol employs internal clustering criteria rather than reference-based clustering agreement metrics.
+
+The candidate contrastive coefficients are defined as
+
+\begin{equation}
+    \beta_{\mathrm{cm}}
+    \in
+    \{0,0.1,0.5\},
+\end{equation}
+
+while the candidate explicit diversity coefficients are defined as
+
+\begin{equation}
+    \lambda_{\mathrm{div}}
+    \in
+    \{0,0.005,0.05\}.
+\end{equation}
+
+The documented selection procedure first evaluates these coefficients on the HLN dataset with three experts and a fixed random seed of 2024.
+
+Configuration ranking is primarily based on the spatial consistency of predicted domains, with the embedding silhouette score used as a secondary criterion.
+Smaller hyperparameter values are preferred when the internal evaluation scores are tied.
+
+The candidate numbers of experts are defined as
+
+\begin{equation}
+    E\in\{1,2,3,4,6\}.
+\end{equation}
+
+For the revised experiments, the previously supplied contrastive and diversity coefficients of 0.5 and 0 are retained across all three datasets.
+The numbers of experts are fixed at three, two, and one for HLN, MB, and SIM, respectively.
+
+These configurations are retained without further reselection following the correction of the attention support mechanism.
+
+The preliminary spatial consistency calculation was subsequently found to contain a nearest-neighbor indexing issue.
+Therefore, the retained configurations are treated as fixed experimental settings rather than claimed to be optimal under the corrected spatial consistency criterion.
+
+External reference-based metrics, including ARI and NMI, are not included in the documented hyperparameter ranking function.
+
+Nevertheless, the complete historical tuning process cannot be independently reconstructed, and the target numbers of clusters remain specified according to the benchmark configurations.
+The evaluation follows a transductive clustering setting rather than an independent held-out evaluation protocol.
+
+
+\noindent \textbf{Multi-Seed Evaluation Protocol.}
+
+To investigate the sensitivity of MAGE to stochastic initialization and optimization, the principal experimental configurations are evaluated using ten predefined random seeds:
+
+\begin{equation}
+    \mathcal{S}
+    =
+    \{2024,2025,\ldots,2033\}.
+\end{equation}
+
+The same random seeds are employed for the corresponding architecture-specific control experiments.
+
+Each random-seed experiment is conducted independently, and its training configuration, clustering results, and evaluation metrics are retained.
+
+Quantitative performance is summarized using the arithmetic mean and sample standard deviation of the successfully completed runs.
+
+The number of valid experiments is explicitly reported whenever an experimental configuration fails to complete all predefined runs.
+Failed runs are not replaced with alternative random seeds.
+
+This protocol provides a more comprehensive evaluation of model performance and stability than reporting results from a single selected random seed.
+
+
+\noindent \textbf{Architecture-Specific Ablation Experiments.}
+
+To distinguish the individual contributions of attention-based neighborhood aggregation and expert-guided fusion, we establish architecture-specific control variants derived from MAGE.
+
+The following model variants are considered:
+
+\begin{itemize}
+
+    \item \textbf{MAGE-GCN.}
+    The graph attention aggregation mechanism is replaced by graph convolution while retaining the corresponding expert-guided fusion configuration.
+    This variant investigates the contribution of feature-dependent neighborhood attention.
+
+    \item \textbf{MAGE-SingleMLP.}
+    The mixture-of-experts fusion module is replaced by a single feed-forward fusion network while retaining the graph attention encoders.
+    This variant evaluates the contribution of expert-guided fusion relative to a conventional shared fusion function.
+
+    \item \textbf{MAGE-MatchedMLP.}
+    The mixture-of-experts fusion module is replaced by a feed-forward fusion network designed to approximate the parameter capacity of the corresponding expert-based fusion module.
+    This variant investigates whether differences in performance can be explained solely by increased model capacity.
+
+    \item \textbf{MAGE.}
+    The principal model configuration incorporates attention-driven intra-modality aggregation and the corresponding dataset-specific expert fusion module.
+
+\end{itemize}
+
+Within each experimental version, the corresponding control variants retain consistent dataset inputs, preprocessing procedures, training budgets, random seeds, and clustering protocols.
+
+The comparisons between the original GAT and GCN configurations are reported separately from the repaired attention and fusion experiments to avoid mixing different implementation versions.
+
+For the synthetic dataset, the principal MAGE configuration contains only one expert.
+Consequently, comparisons involving this configuration characterize the corresponding single-expert fusion architecture rather than the contribution of multi-expert routing.
+
+
+\noindent \textbf{Clustering Protocol.}
+
+After model optimization, the learned integrated representations are extracted for spatial domain identification.
+
+Clustering is performed using Gaussian finite mixture modeling implemented through the R package \texttt{mclust}.
+
+The same clustering implementation is retained across MAGE and the corresponding architecture-specific control variants to reduce the influence of differences in downstream clustering procedures.
+
+The resulting cluster assignments are evaluated using external clustering agreement metrics and internal spatial consistency measures.
+
+
+\noindent \textbf{Hardware and Software.}
+
+The revised MAGE experiments are conducted on a workstation equipped with an NVIDIA RTX A5000 GPU with 24 GB of GPU memory.
+
+The proposed framework is implemented in Python using PyTorch version 2.4.0 with CUDA 11.8 support for GPU-accelerated graph-based representation learning.
+
+Gaussian finite mixture clustering is performed using R version 4.6.0 and the \texttt{mclust} package version 6.1.2.
+
+Dataset-specific configurations, model architectures, random seeds, training logs, and quantitative evaluation results are retained to facilitate reproducibility.
+
+
+The final embedding is extracted after reloading the model submodule with the lowest training objective. This reload does not restore the learned adjacency and optimizer states to the same epoch; the final graph state is retained. This implementation behavior is disclosed rather than described as a fully synchronized best checkpoint.
+\subsection*{Metrics}
+
+To quantitatively evaluate the agreement between the inferred spatial clusters and the available reference partitions, we employ six external clustering evaluation metrics: Adjusted Rand Index (ARI), Normalized Mutual Information (NMI), Adjusted Mutual Information (AMI), Fowlkes--Mallows Index (FMI), pairwise F1-score, and pairwise Jaccard similarity.
+
+These metrics evaluate clustering performance from different perspectives, including information agreement, chance-adjusted partition similarity, and pairwise clustering consistency.
+
+Let $X=\{x_1,x_2,\ldots,x_N\}$ denote the predicted cluster assignments and $Y=\{y_1,y_2,\ldots,y_N\}$ denote the corresponding reference assignments for $N$ spatial observations.
+
+Let $n_{ij}$ represent the number of observations belonging to predicted cluster $i$ and reference category $j$.
+The corresponding marginal cluster sizes are defined as
+
+\begin{equation}
+    a_i=\sum_j n_{ij},
+    \qquad
+    b_j=\sum_i n_{ij}.
+\end{equation}
+
+For pairwise clustering evaluation, $TP$ denotes the number of observation pairs assigned to the same cluster in both partitions.
+$FP$ denotes the number of pairs assigned to the same predicted cluster but different reference categories.
+$FN$ denotes the number of pairs assigned to different predicted clusters but the same reference category.
+$TN$ denotes the number of pairs assigned to different clusters in both partitions.
+
+
+\noindent \textbf{Adjusted Rand Index (ARI).}
+
+The Adjusted Rand Index measures the agreement between two clustering partitions while correcting for agreement expected by chance.
+
+Using the contingency table notation, ARI is defined as
+
+\begin{equation}
+    \mathrm{ARI}
+    =
+    \frac{
+        \displaystyle
+        \sum_{i,j}\binom{n_{ij}}{2}
+        -
+        \frac{
+            \sum_i\binom{a_i}{2}
+            \sum_j\binom{b_j}{2}
+        }{
+            \binom{N}{2}
+        }
+    }{
+        \displaystyle
+        \frac{1}{2}
+        \left[
+            \sum_i\binom{a_i}{2}
+            +
+            \sum_j\binom{b_j}{2}
+        \right]
+        -
+        \frac{
+            \sum_i\binom{a_i}{2}
+            \sum_j\binom{b_j}{2}
+        }{
+            \binom{N}{2}
+        }
+    }.
+\end{equation}
+
+An ARI value of 1 indicates identical partitions up to a permutation of cluster labels.
+Values near zero indicate approximately chance-level agreement, while negative values indicate agreement lower than expected by chance.
+
+
+\noindent \textbf{Normalized Mutual Information (NMI).}
+
+Normalized Mutual Information measures the amount of shared information between the predicted and reference partitions relative to their marginal entropies.
+
+Let $p_{ij}$ denote the empirical joint probability of predicted cluster $i$ and reference category $j$, and let $p_i$ and $p_j$ denote the corresponding marginal probabilities.
+
+Mutual information is defined as
+
+\begin{equation}
+    I(X;Y)
+    =
+    \sum_{i,j}
+    p_{ij}
+    \log
+    \left(
+        \frac{p_{ij}}{p_i p_j}
+    \right),
+\end{equation}
+
+where terms with zero joint probability contribute zero.
+
+The marginal entropies are expressed as
+
+\begin{equation}
+    H(X)
+    =
+    -\sum_i p_i\log p_i,
+\end{equation}
+
+\begin{equation}
+    H(Y)
+    =
+    -\sum_j p_j\log p_j.
+\end{equation}
+
+Using arithmetic mean entropy normalization, NMI is calculated as
+
+\begin{equation}
+    \mathrm{NMI}(X,Y)
+    =
+    \frac{2I(X;Y)}
+    {H(X)+H(Y)}.
+    \label{eq:nmi}
+\end{equation}
+
+NMI ranges from zero to one, with higher values indicating greater information agreement between the predicted and reference partitions.
+
+
+\noindent \textbf{Adjusted Mutual Information (AMI).}
+
+Adjusted Mutual Information extends mutual information by accounting for agreement expected by chance.
+
+AMI is defined as
+
+\begin{equation}
+    \mathrm{AMI}(X,Y)
+    =
+    \frac{
+        I(X;Y)-\mathbb{E}[I(X;Y)]
+    }{
+        \frac{H(X)+H(Y)}{2}
+        -
+        \mathbb{E}[I(X;Y)]
+    },
+    \label{eq:ami}
+\end{equation}
+
+where $\mathbb{E}[I(X;Y)]$ denotes the expected mutual information under the corresponding random partition model.
+
+An AMI value of 1 indicates identical partitions, whereas values near zero indicate approximately chance-level information agreement.
+Negative values may occur when the observed agreement is lower than expected by chance.
+
+
+\noindent \textbf{Fowlkes--Mallows Index (FMI).}
+
+The Fowlkes--Mallows Index evaluates the similarity between two clustering partitions using the geometric mean of pairwise precision and recall.
+
+Pairwise precision and recall are defined as
+
+\begin{equation}
+    \mathrm{Precision}
+    =
+    \frac{TP}{TP+FP},
+    \qquad
+    \mathrm{Recall}
+    =
+    \frac{TP}{TP+FN}.
+\end{equation}
+
+Accordingly, FMI is calculated as
+
+\begin{equation}
+    \mathrm{FMI}
+    =
+    \sqrt{
+        \frac{TP}{TP+FP}
+        \cdot
+        \frac{TP}{TP+FN}
+    }.
+\end{equation}
+
+Higher FMI values indicate greater consistency between the predicted and reference clustering relationships.
+
+
+\noindent \textbf{Pairwise F1-Score.}
+
+The pairwise F1-score measures the harmonic mean of pairwise precision and recall.
+
+It is defined as
+
+\begin{equation}
+    \mathrm{F1}
+    =
+    \frac{
+        2\cdot\mathrm{Precision}\cdot\mathrm{Recall}
+    }{
+        \mathrm{Precision}+\mathrm{Recall}
+    }
+    =
+    \frac{2TP}{2TP+FP+FN}.
+\end{equation}
+
+Unlike classification-based F1-score, the pairwise formulation evaluates clustering relationships independently of the numerical identities of cluster labels.
+
+
+\noindent \textbf{Pairwise Jaccard Similarity.}
+
+Pairwise Jaccard similarity evaluates the overlap between observation pairs assigned to the same cluster in the predicted and reference partitions.
+
+Let $S_X$ and $S_Y$ denote the sets of co-clustered observation pairs associated with partitions $X$ and $Y$, respectively.
+
+The Jaccard similarity coefficient is defined as
+
+\begin{equation}
+    \mathrm{Jaccard}(X,Y)
+    =
+    \frac{|S_X\cap S_Y|}
+    {|S_X\cup S_Y|}
+    =
+    \frac{TP}{TP+FP+FN}.
+\end{equation}
+
+Higher Jaccard similarity values indicate greater agreement between the predicted and reference clustering relationships.
+
+
+\noindent \textbf{Internal Spatial Consistency.}
+
+In addition to external clustering evaluation metrics, we employ a spatial consistency measure to investigate the local spatial organization of the inferred clusters without requiring reference annotations.
+
+For observation spot $k$, let $\mathcal{N}^{\mathrm{eval}}_k$ denote the set of its eight nearest spatial neighbors, excluding the observation itself.
+
+The spatial consistency score is defined as
+
+\begin{equation}
+    S_{\mathrm{spatial}}
+    =
+    \frac{1}{N}
+    \sum_{k=1}^{N}
+    \frac{
+        \sum_{j\in\mathcal{N}^{\mathrm{eval}}_k}
+        \mathbb{I}
+        \left(
+            \widehat{y}_k=\widehat{y}_j
+        \right)
+    }{
+        |\mathcal{N}^{\mathrm{eval}}_k|
+    },
+    \label{eq:spatial_consistency}
+\end{equation}
+
+where $\widehat{y}_k$ denotes the predicted cluster assignment of observation spot $k$, and $\mathbb{I}(\cdot)$ represents the indicator function.
+
+This measure calculates the average proportion of neighboring observations assigned to the same predicted cluster.
+
+Higher spatial consistency indicates greater local agreement among spatially adjacent observations.
+However, excessively smoothed or imbalanced partitions may also obtain high spatial consistency scores.
+Therefore, spatial consistency is used as a complementary measure rather than an independent measure of biological accuracy.
+
+
+\noindent \textbf{Silhouette Score.}
+
+The silhouette score measures the compactness and separation of inferred clusters within the latent representation space.
+
+For observation $k$, let $a(k)$ denote the average distance between observation $k$ and other observations assigned to the same cluster.
+Let $b(k)$ denote the smallest average distance between observation $k$ and observations belonging to another cluster.
+
+The silhouette coefficient is defined as
+
+\begin{equation}
+    s(k)
+    =
+    \frac{b(k)-a(k)}
+    {\max\{a(k),b(k)\}}.
+\end{equation}
+
+The overall silhouette score is calculated as
+
+\begin{equation}
+    S_{\mathrm{sil}}
+    =
+    \frac{1}{N}
+    \sum_{k=1}^{N}s(k).
+\end{equation}
+
+Higher silhouette scores generally indicate more compact and better-separated clusters in the latent representation space.
+
+
+\noindent \textbf{Statistical Reporting Protocol.}
+
+To assess the stability of clustering performance across random-seed experiments, each evaluation metric is summarized using its arithmetic mean and sample standard deviation.
+
+For a metric $m$ obtained from $R$ successfully completed runs, the mean is defined as
+
+\begin{equation}
+    \overline{m}
+    =
+    \frac{1}{R}
+    \sum_{r=1}^{R}m_r.
+\end{equation}
+
+The corresponding sample standard deviation is calculated as
+
+\begin{equation}
+    s_m
+    =
+    \sqrt{
+        \frac{1}{R-1}
+        \sum_{r=1}^{R}
+        (m_r-\overline{m})^2
+    }.
+\end{equation}
+
+The experimental results are reported as $\overline{m}\pm s_m$, together with the number of successfully completed runs.
+
+For seed-matched architecture-specific comparisons, we employ two-sided Wilcoxon signed-rank tests to investigate differences between the corresponding model configurations.
+
+The Holm correction is applied to account for multiple statistical comparisons within each dataset.
+
+These statistical tests characterize variation across random seeds on the same benchmark datasets rather than variation across independent biological specimens.
+
+Unnormalized mutual information is not included as a percentage-based performance indicator because its upper bound depends on the entropies of the corresponding partitions.
+We also avoid combining heterogeneous clustering metrics into a single arithmetic average.
+
+
+
+
+
+\subsection*{Comparison Experiments}
+
+To evaluate the effectiveness and stability of MAGE, we compare its clustering performance with PRAGA and MISO across three benchmark datasets.
+
+The quantitative results are summarized in Table~\ref{tab:comparison}, where each metric is reported as the mean and standard deviation of successfully completed random-seed experiments.
+
+The MAGE results are obtained from the repaired attention implementation, while the PRAGA results are obtained from the earlier reproduction experiments.
+MISO is evaluated using shared preprocessed molecular features.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Quantitative comparison of spatial multi-modal omics integration methods across three benchmark datasets. Results are reported as mean $\pm$ standard deviation, and $n$ denotes the number of successfully completed experiments.}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllcccccc}
+\toprule
+Dataset & Method & $n$ & ARI & NMI & AMI & FMI & F1 & Jaccard \\
+\midrule
+
+\multirow{3}{*}{HLN}
+& MAGE & 10
+& $0.2528\pm0.0149$
+& $0.3659\pm0.0152$
+& $0.3618\pm0.0154$
+& $0.3980\pm0.0159$
+& $0.3900\pm0.0189$
+& $0.2424\pm0.0146$ \\
+
+& PRAGA & 9
+& $\mathbf{0.2575\pm0.0143}$
+& $\mathbf{0.3711\pm0.0099}$
+& $\mathbf{0.3670\pm0.0099}$
+& $\mathbf{0.4016\pm0.0142}$
+& $\mathbf{0.3938\pm0.0161}$
+& $\mathbf{0.2453\pm0.0124}$ \\
+
+& MISO & 10
+& $0.1319\pm0.0262$
+& $0.2275\pm0.0393$
+& $0.2228\pm0.0396$
+& $0.3020\pm0.0237$
+& $0.2980\pm0.0243$
+& $0.1753\pm0.0166$ \\
+
+\midrule
+
+\multirow{3}{*}{MB}
+& MAGE & 10
+& $\mathbf{0.3398\pm0.0480}$
+& $\mathbf{0.4186\pm0.0353}$
+& $\mathbf{0.4162\pm0.0355}$
+& $\mathbf{0.4153\pm0.0442}$
+& $\mathbf{0.4149\pm0.0444}$
+& $\mathbf{0.2626\pm0.0353}$ \\
+
+& PRAGA & 7
+& $0.3173\pm0.0128$
+& $0.4025\pm0.0075$
+& $0.4001\pm0.0076$
+& $0.3946\pm0.0116$
+& $0.3938\pm0.0119$
+& $0.2452\pm0.0092$ \\
+
+& MISO & 10
+& $0.1229\pm0.0583$
+& $0.2216\pm0.0766$
+& $0.2185\pm0.0769$
+& $0.2225\pm0.0544$
+& $0.2220\pm0.0544$
+& $0.1258\pm0.0345$ \\
+
+\midrule
+
+\multirow{3}{*}{SIM}
+& MAGE & 10
+& $0.8849\pm0.0278$
+& $0.8811\pm0.0226$
+& $0.8806\pm0.0227$
+& $0.9118\pm0.0210$
+& $0.9115\pm0.0211$
+& $0.8381\pm0.0358$ \\
+
+& PRAGA & 10
+& $\mathbf{0.9417\pm0.0900}$
+& $\mathbf{0.9520\pm0.0460}$
+& $\mathbf{0.9518\pm0.0462}$
+& $\mathbf{0.9548\pm0.0700}$
+& $\mathbf{0.9547\pm0.0700}$
+& $\mathbf{0.9201\pm0.1122}$ \\
+
+& MISO & 10
+& $0.0707\pm0.0798$
+& $0.1030\pm0.0937$
+& $0.0995\pm0.0941$
+& $0.2704\pm0.0631$
+& $0.2701\pm0.0630$
+& $0.1576\pm0.0459$ \\
+
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\noindent \textbf{Performance on the HLN Dataset.}
+
+On the HLN dataset, MAGE achieves an ARI of $0.2528\pm0.0149$ and an NMI of $0.3659\pm0.0152$.
+
+The results are comparable to those obtained by PRAGA, although PRAGA achieves slightly higher mean values across the reported clustering metrics.
+
+Compared with the evaluated MISO configuration, MAGE achieves higher clustering agreement across all six metrics.
+
+These results indicate that the proposed framework can integrate complementary transcriptomic and protein expression information, although the introduction of graph attention and expert fusion does not lead to consistent improvements over PRAGA on this dataset.
+
+
+\noindent \textbf{Performance on the MB Dataset.}
+
+On the MB dataset, MAGE achieves an ARI of $0.3398\pm0.0480$ and an NMI of $0.4186\pm0.0353$.
+
+Compared with the available PRAGA results, MAGE achieves higher mean values across all six evaluation metrics.
+
+The improvements suggest that attention-driven neighborhood aggregation and expert-guided fusion may be useful for integrating transcriptomic and chromatin accessibility measurements.
+
+However, the reference partition is derived from ATAC measurements rather than independent anatomical annotations.
+Moreover, only seven PRAGA runs were successfully completed.
+
+Therefore, the results should be interpreted as improved agreement with the available computational reference rather than definitive evidence of improved anatomical identification.
+
+
+\noindent \textbf{Performance on the Synthetic Dataset.}
+
+On the synthetic dataset, MAGE achieves an ARI of $0.8849\pm0.0278$ and an NMI of $0.8811\pm0.0226$.
+
+The results demonstrate that the framework can integrate three molecular modalities and recover a substantial proportion of the simulated spatial structure.
+
+Although PRAGA achieves higher mean clustering agreement, MAGE exhibits smaller standard deviations in both ARI and NMI.
+
+The principal synthetic configuration contains only one expert.
+Consequently, its performance reflects the behavior of the single-expert integration architecture rather than the benefits of multi-expert routing.
+
+Overall, the experimental results indicate that the effectiveness of the proposed architecture depends on the molecular characteristics and spatial structure of each dataset.
+
+
+
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig1_main_metrics.png}
+\caption{Reference agreement across the repaired MAGE and repaired fusion controls, with archived PRAGA and shared-feature MISO baselines. Error bars are sample standard deviations. Baseline protocol differences and missing PRAGA seeds are disclosed in the text.}
+\label{fig:final_metrics}
+\end{figure*}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig7_seed_ari.png}
+\caption{ARI for all prespecified seeds. Missing PRAGA runs remain gaps; they are not replaced by favorable seeds.}
+\label{fig:seed_variability}
+\end{figure*}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig5_per_class_recall.png}
+\caption{Descriptive per-reference-class majority-cluster recall for seed 2024. This many-to-one measure is not one-to-one classification accuracy or independent biological validation.}
+\label{fig:class_recall}
+\end{figure*}
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{HLN_repaired_spatial_umap.png}
+\caption{HLN reference partition and repaired MAGE spatial predictions and UMAP at seed 2024. UMAP uses 15 neighbors, minimum distance 0.5, Euclidean distance and random state 2024. Display colors use maximum-overlap reference matching only; predictions and scores are unchanged. Spatial y axes are plotted downward. MB reference groups are ATAC-derived, not anatomical ground truth. Visual compactness is not used as quantitative evidence.}
+\label{fig:repaired_HLN}
+\end{figure*}
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{MB_repaired_spatial_umap.png}
+\caption{MB reference partition and repaired MAGE spatial predictions and UMAP at seed 2024. UMAP uses 15 neighbors, minimum distance 0.5, Euclidean distance and random state 2024. Display colors use maximum-overlap reference matching only; predictions and scores are unchanged. Spatial y axes are plotted downward. MB reference groups are ATAC-derived, not anatomical ground truth. Visual compactness is not used as quantitative evidence.}
+\label{fig:repaired_MB}
+\end{figure*}
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{SIM_repaired_spatial_umap.png}
+\caption{SIM reference partition and repaired MAGE spatial predictions and UMAP at seed 2024. UMAP uses 15 neighbors, minimum distance 0.5, Euclidean distance and random state 2024. Display colors use maximum-overlap reference matching only; predictions and scores are unchanged. Spatial y axes are plotted downward. MB reference groups are ATAC-derived, not anatomical ground truth. Visual compactness is not used as quantitative evidence.}
+\label{fig:repaired_SIM}
+\end{figure*}
+
+\subsection*{Ablation Study}
+
+To investigate the individual contributions of attention-driven neighborhood aggregation and expert-guided multi-modal integration, we conduct architecture-specific ablation experiments on all three benchmark datasets.
+
+The experiments examine the effects of replacing the expert fusion module with conventional feed-forward networks and replacing graph attention with graph convolution.
+
+
+\noindent \textbf{Effect of Expert-Guided Fusion.}
+
+To evaluate the contribution of expert-guided fusion, we compare MAGE with two alternative fusion architectures, namely Single MLP and Capacity-matched MLP.
+
+Single MLP replaces the expert fusion module with a conventional shared feed-forward network.
+Capacity-matched MLP employs a wider nonlinear network with a parameter count approximately matching that of the corresponding expert fusion module.
+
+The results are presented in Table~\ref{tab:ablation}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Ablation results of different fusion architectures across ten random seeds. The parameter counts refer to the fusion module.}
+\label{tab:ablation}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccc}
+\toprule
+Dataset & Fusion Architecture & ARI & NMI & Parameters \\
+\midrule
+
+\multirow{3}{*}{HLN}
+& MAGE
+& $0.2528\pm0.0149$
+& $0.3659\pm0.0152$
+& 55,975 \\
+
+& Single MLP
+& $\mathbf{0.2607\pm0.0137}$
+& $\mathbf{0.3676\pm0.0101}$
+& 12,416 \\
+
+& Capacity-matched MLP
+& $0.2244\pm0.0118$
+& $0.3503\pm0.0121$
+& 61,328 \\
+
+\midrule
+
+\multirow{3}{*}{MB}
+& MAGE
+& $\mathbf{0.3398\pm0.0480}$
+& $0.4186\pm0.0353$
+& 43,493 \\
+
+& Single MLP
+& $0.3310\pm0.0483$
+& $\mathbf{0.4223\pm0.0280}$
+& 12,416 \\
+
+& Capacity-matched MLP
+& $0.2909\pm0.0306$
+& $0.3919\pm0.0210$
+& 43,976 \\
+
+\midrule
+
+\multirow{3}{*}{SIM}
+& MAGE
+& $\mathbf{0.8849\pm0.0278}$
+& $\mathbf{0.8811\pm0.0226}$
+& 92,547 \\
+
+& Single MLP
+& $0.8606\pm0.1002$
+& $0.8686\pm0.0613$
+& 65,792 \\
+
+& Capacity-matched MLP
+& $0.6514\pm0.1224$
+& $0.7442\pm0.0526$
+& 94,728 \\
+
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+As shown in Table~\ref{tab:ablation}, MAGE achieves higher mean ARI and NMI than the approximately capacity-matched MLP across all three datasets.
+
+On the HLN dataset, the Single MLP configuration achieves slightly higher ARI and NMI than MAGE.
+
+This observation indicates that the introduction of multiple experts does not necessarily improve clustering performance when a conventional fusion network is sufficient to capture the relationships between molecular modalities.
+
+On the MB dataset, MAGE improves ARI compared with both alternative fusion networks, while Single MLP achieves a slightly higher NMI.
+
+Compared with Capacity-matched MLP, the improvements indicate that the observed performance differences cannot be explained solely by increasing the number of fusion parameters.
+
+Nevertheless, the comparison also involves differences in network structure and applicable expert-related learning objectives.
+Therefore, the observed improvements cannot be attributed exclusively to the gating mechanism.
+
+On the synthetic dataset, the principal MAGE configuration achieves higher mean ARI and NMI than both alternative fusion networks.
+However, because only one expert is employed, these results do not establish an advantage of multi-expert routing.
+
+Overall, the results suggest that the choice of fusion architecture should account for the characteristics of the input molecular modalities and the complexity of their relationships.
+
+
+\noindent \textbf{Effect of Attention-driven Neighborhood Aggregation.}
+We compare repaired GAT with the fixed GCN+MoE control using the same prespecified seeds, expert counts and training settings. The GCN records are reused because the repaired GAT masking and fallback code is not executed by that encoder. This reuse is disclosed rather than described as new GCN training. Reference agreement is dataset-dependent and does not establish the biological validity of attention coefficients.
+\begin{table*}[htbp]\centering
+\caption{Repaired GAT and unchanged fixed GCN control. Means and sample standard deviations over ten seeds.}
+\label{tab:encoder_ablation}
+\begin{tabular}{llcc}\toprule Dataset & Encoder & ARI & NMI \\ \midrule
+HLN & Repaired GAT & $0.2528\pm0.0149$ & $0.3659\pm0.0152$ \\
+HLN & GCN & $0.2723\pm0.0070$ & $0.3828\pm0.0079$ \\
+MB & Repaired GAT & $0.3398\pm0.0480$ & $0.4186\pm0.0353$ \\
+MB & GCN & $0.2644\pm0.0344$ & $0.3504\pm0.0104$ \\
+SIM & Repaired GAT & $0.8849\pm0.0278$ & $0.8811\pm0.0226$ \\
+SIM & GCN & $0.8419\pm0.0273$ & $0.8453\pm0.0195$ \\
+\bottomrule\end{tabular}\end{table*}
+The paired ARI/NMI comparisons for this encoder question use a separate two-test Holm family per dataset; the fusion comparisons retain their disclosed six-test families. These are final-reporting analyses, not preregistered tests. Full signed effects, raw and adjusted probabilities are provided in the supplemental encoder comparison CSV. No uniform attention benefit is inferred.
+
+\subsection*{Statistical Significance Analysis}
+
+To further investigate the differences between MAGE and the corresponding fusion controls, we perform two-sided Wilcoxon signed-rank tests using seed-matched experimental results.
+
+The comparisons are conducted on ARI, NMI, and AMI.
+The Holm correction is applied to the six comparisons within each dataset to account for multiple statistical tests.
+
+The results are summarized in Table~\ref{tab:paired}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Paired statistical comparisons between MAGE and alternative fusion architectures. Mean differences are calculated as MAGE minus the corresponding control.}
+\label{tab:paired}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Control & Metric & Mean Difference & Raw $p$ & Adjusted $p$ \\
+\midrule
+
+HLN & Single MLP & ARI
+& -0.0079 & 0.27539 & 0.82617 \\
+
+HLN & Single MLP & NMI
+& -0.0017 & 0.84570 & 1.00000 \\
+
+HLN & Single MLP & AMI
+& -0.0018 & 0.84570 & 1.00000 \\
+
+HLN & Matched MLP & ARI
+& +0.0284 & 0.00391 & \textbf{0.02344} \\
+
+HLN & Matched MLP & NMI
+& +0.0156 & 0.08398 & 0.41992 \\
+
+HLN & Matched MLP & AMI
+& +0.0156 & 0.08398 & 0.41992 \\
+
+\midrule
+
+MB & Single MLP & ARI
+& +0.0088 & 0.62500 & 1.00000 \\
+
+MB & Single MLP & NMI
+& -0.0037 & 0.55664 & 1.00000 \\
+
+MB & Single MLP & AMI
+& -0.0037 & 0.55664 & 1.00000 \\
+
+MB & Matched MLP & ARI
+& +0.0489 & 0.03711 & 0.14844 \\
+
+MB & Matched MLP & NMI
+& +0.0266 & 0.00586 & \textbf{0.03516} \\
+
+MB & Matched MLP & AMI
+& +0.0267 & 0.00586 & \textbf{0.03516} \\
+
+\midrule
+
+SIM & Single MLP & ARI
+& +0.0243 & 0.76953 & 1.00000 \\
+
+SIM & Single MLP & NMI
+& +0.0125 & 0.84570 & 1.00000 \\
+
+SIM & Single MLP & AMI
+& +0.0126 & 0.84570 & 1.00000 \\
+
+SIM & Matched MLP & ARI
+& +0.2335 & 0.00195 & \textbf{0.01172} \\
+
+SIM & Matched MLP & NMI
+& +0.1369 & 0.00195 & \textbf{0.01172} \\
+
+SIM & Matched MLP & AMI
+& +0.1375 & 0.00195 & \textbf{0.01172} \\
+
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The statistical results provide additional evidence regarding the differences between the investigated fusion architectures.
+
+On the HLN dataset, MAGE achieves a statistically significant improvement in ARI over Capacity-matched MLP after Holm correction.
+
+On the MB dataset, the differences in NMI and AMI between MAGE and Capacity-matched MLP remain statistically significant after correction.
+
+On the synthetic dataset, MAGE achieves statistically significant improvements over Capacity-matched MLP in all three evaluated metrics.
+
+However, no statistically significant differences are observed between MAGE and Single MLP after multiple comparison correction.
+
+These results suggest that the proposed fusion architecture provides advantages over the evaluated capacity-matched controls, while its benefits over a conventional fusion network remain dataset-dependent.
+
+The statistical comparisons characterize performance variation across random seeds on the same datasets rather than variation across independent biological specimens.
+
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig3_paired_differences.png}
+\caption{Signed paired differences between repaired MAGE and repaired fusion controls. Error bars represent standard errors, not standard deviations. Each comparison uses matching seeds.}
+\label{fig:paired_repaired}
+\end{figure*}
+
+\subsection*{Parameter Sensitivity Analysis}
+
+The number of experts is an important parameter in the proposed framework because it determines the number of available integration functions.
+
+To investigate the influence of expert count, we conduct sensitivity experiments using
+
+\begin{equation}
+    E\in\{1,2,3,4,6\}.
+\end{equation}
+
+The contrastive and explicit diversity coefficients are fixed at 0.5 and 0, respectively.
+All sensitivity experiments are conducted using the same random seed of 2024.
+
+The results are summarized in Table~\ref{tab:sensitivity}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Sensitivity analysis of different expert numbers on three benchmark datasets using random seed 2024.}
+\label{tab:sensitivity}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccccccc}
+\toprule
+& \multicolumn{2}{c}{HLN}
+& \multicolumn{2}{c}{MB}
+& \multicolumn{2}{c}{SIM} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+
+Experts & ARI & NMI & ARI & NMI & ARI & NMI \\
+\midrule
+
+1
+& 0.2595 & 0.3756
+& \textbf{0.3695} & \textbf{0.4209}
+& \textbf{0.8731} & \textbf{0.8722} \\
+
+2
+& \textbf{0.2711} & 0.3804
+& 0.3452 & 0.3997
+& 0.8427 & 0.8494 \\
+
+3
+& 0.2241 & 0.3438
+& 0.2597 & 0.4027
+& 0.8398 & 0.8462 \\
+
+4
+& 0.2612 & \textbf{0.3933}
+& 0.3048 & 0.4100
+& 0.7955 & 0.8159 \\
+
+6
+& 0.2497 & 0.3662
+& 0.2920 & 0.3994
+& 0.7533 & 0.7934 \\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On the HLN dataset, the configuration containing two experts achieves the highest ARI, while four experts achieve the highest NMI in the single-seed comparison.
+
+On the MB dataset, the configuration containing one expert achieves the highest ARI and NMI.
+
+Increasing the number of experts beyond two does not consistently improve clustering performance.
+
+A similar observation is obtained on the synthetic dataset, where increasing the number of experts generally reduces ARI and NMI.
+
+These results indicate that increasing model capacity through additional expert networks does not necessarily lead to improved multi-modal integration.
+
+An appropriate number of experts may depend on the complexity of the molecular relationships and the characteristics of the corresponding dataset.
+
+Because these experiments are conducted using a single random seed, the results are interpreted as exploratory sensitivity analyses rather than evidence of an optimal expert configuration.
+
+The principal experimental configurations remain fixed throughout the repeated evaluations to avoid additional performance-driven hyperparameter selection.
+
+
+
+
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig2_expert_count.png}
+\caption{Expert-count sensitivity at seed 2024. The retained fixed setting is marked rather than a reference-score-selected optimum. Spatial consistency uses eight other nearest spots.}
+\label{fig:expert_grid}
+\end{figure*}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig6_weight_grid.png}
+\caption{Repaired HLN weight grid at seed 2024. The outline marks the retained setting, not the setting with the best reference agreement.}
+\label{fig:weight_grid}
+\end{figure*}
+
+\subsection*{Computational Cost}
+
+To investigate the computational requirements of the proposed framework, we record the training time and peak allocated GPU memory for MAGE and the corresponding fusion controls.
+
+All measurements are obtained from the repaired experimental configurations.
+
+The results are summarized in Table~\ref{tab:runtime}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Comparison of training time and peak allocated GPU memory across ten random seeds.}
+\label{tab:runtime}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcc}
+\toprule
+Dataset & Method & Training Time (s) & Peak GPU Memory (MiB) \\
+\midrule
+
+\multirow{3}{*}{HLN}
+& MAGE
+& $8.6519\pm0.1469$
+& $2605.9131\pm0.0000$ \\
+
+& Single MLP
+& $9.8724\pm1.9585$
+& $1993.6650\pm0.0000$ \\
+
+& Matched MLP
+& $11.6799\pm0.1289$
+& $1994.5977\pm0.0000$ \\
+
+\midrule
+
+\multirow{3}{*}{MB}
+& MAGE
+& $1138.8868\pm310.1244$
+& $14614.3006\pm180.1411$ \\
+
+& Single MLP
+& $1186.3886\pm289.6075$
+& $13206.1492\pm180.1411$ \\
+
+& Matched MLP
+& $1209.6734\pm286.1649$
+& $13208.6902\pm180.1411$ \\
+
+\midrule
+
+\multirow{3}{*}{SIM}
+& MAGE
+& $25.3827\pm4.5986$
+& $564.5898\pm0.0650$ \\
+
+& Single MLP
+& $25.4360\pm0.2275$
+& $564.2976\pm0.6850$ \\
+
+& Matched MLP
+& $26.3376\pm0.3283$
+& $565.4133\pm0.6850$ \\
+
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+As shown in Table~\ref{tab:runtime}, the computational requirements increase substantially with the number of spatial observations.
+
+The MB dataset requires considerably more training time and GPU memory than the HLN and synthetic datasets.
+
+Although attention logits are computed in blocks, the current implementation retains dense graph and attention matrices, resulting in substantial memory consumption for larger datasets.
+
+Compared with the alternative fusion architectures, MAGE requires additional GPU memory on the HLN and MB datasets due to the computation of multiple expert outputs and related learning objectives.
+
+Nevertheless, the recorded training times indicate that the additional expert transformations do not necessarily lead to longer training times under the evaluated configurations.
+
+The reported measurements describe model training and peak allocated GPU memory rather than the complete end-to-end computational cost.
+
+Future improvements may investigate sparse graph representations and more memory-efficient attention operations to support larger spatial multi-omics datasets.
+
+
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig4_runtime_memory.png}
+\caption{Training-call time and peak allocated GPU memory across seeds. Logarithmic axes are used. These measurements do not establish asymptotic scalability.}
+\label{fig:runtime_graph}
+\end{figure*}
+
+\subsection*{Attention Analysis}
+
+To investigate the neighborhood aggregation behavior of MAGE, we analyze the learned attention distributions across different molecular modalities and spatial regions.
+
+Specifically, we examine normalized attention entropy and the differences between attention weights assigned to within-domain and across-domain spatial neighbors.
+
+
+\noindent \textbf{Attention Entropy.}
+
+For observation spot $k$ in modality $l$, the attention entropy is defined as
+
+\begin{equation}
+    H_k^{l}
+    =
+    -
+    \sum_{j\in\mathcal{N}_k^{l}}
+    \alpha_{kj}^{l}
+    \log\alpha_{kj}^{l}.
+\end{equation}
+
+Because different observation spots may contain different numbers of valid attention neighbors, we normalize the entropy by the maximum possible entropy associated with the corresponding neighborhood:
+
+\begin{equation}
+    \widetilde{H}_k^{l}
+    =
+    \frac{H_k^{l}}
+    {\log|\mathcal{N}_k^{l}|},
+    \qquad
+    |\mathcal{N}_k^{l}|>1.
+\end{equation}
+
+A normalized entropy close to one indicates that the attention weights are distributed approximately uniformly among valid neighbors.
+A smaller entropy indicates that the attention distribution is concentrated on a smaller subset of neighbors.
+
+The normalized attention entropy across different molecular modalities is illustrated in Figure~\ref{fig:attention_entropy}.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{fig8_attention_entropy.png}
+    \caption{Normalized attention entropy across different molecular modalities and benchmark datasets. Error bars represent the standard deviation across ten random seeds.}
+    \label{fig:attention_entropy}
+\end{figure*}
+
+On the HLN and MB datasets, the attention entropy differs considerably between the two molecular modalities.
+
+These differences indicate that the model learns different neighborhood weighting patterns across modalities.
+
+However, the relatively large standard deviations suggest that the concentration of attention distributions is sensitive to random initialization.
+
+On the synthetic dataset, the second and third modalities exhibit attention entropy values close to one, indicating approximately uniform attention distributions.
+
+These observations suggest that feature-dependent attention does not necessarily produce highly concentrated attention distributions for every molecular modality.
+
+
+\noindent \textbf{Spatial Boundary Attention.}
+
+To further investigate whether attention distributions reflect spatial domain structures, we compare attention weights assigned to spatial neighbors within the same reference domain and those belonging to different reference domains.
+
+The analysis excludes self-connections and uses the corresponding reference partitions only for post-training interpretation.
+
+The results are summarized in Table~\ref{tab:attention}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Comparison of normalized attention entropy and spatial neighbor attention weights across ten random seeds.}
+\label{tab:attention}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccc}
+\toprule
+Dataset & Modality & Normalized Entropy & Within-domain & Across-domain & Within $>$ Across \\
+\midrule
+
+HLN & Modality 1
+& $0.1523\pm0.2610$
+& 0.0211 & 0.0184 & 9/10 \\
+
+HLN & Modality 2
+& $0.6320\pm0.4371$
+& 0.0623 & 0.0541 & 9/10 \\
+
+\midrule
+
+MB & Modality 1
+& $0.2497\pm0.4217$
+& 0.0220 & 0.0218 & 7/10 \\
+
+MB & Modality 2
+& $0.5994\pm0.5159$
+& 0.0654 & 0.0655 & 3/10 \\
+
+\midrule
+
+SIM & Modality 1
+& $0.6451\pm0.2625$
+& 0.0141 & 0.0074 & 4/10 \\
+
+SIM & Modality 2
+& $0.9427\pm0.0227$
+& 0.0620 & 0.0322 & 7/10 \\
+
+SIM & Modality 3
+& $0.9703\pm0.0079$
+& 0.0519 & 0.0269 & 8/10 \\
+
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{fig9_boundary_attention.png}
+    \caption{Comparison of attention weights assigned to within-domain and across-domain spatial neighbors across ten random seeds.}
+    \label{fig:boundary_attention}
+\end{figure*}
+
+On the HLN dataset, both molecular modalities exhibit higher within-domain attention weights in nine out of ten experiments.
+
+This observation suggests that the learned neighborhood weighting mechanism may reflect certain spatial domain relationships.
+
+However, the corresponding differences are less consistent on the MB dataset.
+
+On the synthetic dataset, the second and third modalities generally exhibit higher attention weights for within-domain neighbors.
+
+It is important to note that the attention distributions are influenced by the effective neighborhood support and the spatial fallback mechanism.
+
+Therefore, the observed attention patterns describe the computational behavior of the model rather than independently validated biological interactions.
+
+
+
+
+\subsection*{Expert Routing and Modality Contribution Analysis}
+
+To investigate the integration behavior of the proposed mixture-of-experts architecture, we analyze expert routing distributions and the sensitivity of expert outputs to individual molecular modalities.
+
+
+\noindent \textbf{Expert Routing Distribution.}
+
+The learned routing weights describe the relative contributions of different expert networks to the integrated representation of individual spatial observations.
+
+To characterize the concentration of expert routing, we calculate the mean routing entropy as
+
+\begin{equation}
+    H_{\mathrm{gate}}
+    =
+    -
+    \frac{1}{K}
+    \sum_{k=1}^{K}
+    \sum_{e=1}^{E}
+    g_{ke}\log g_{ke}.
+\end{equation}
+
+Higher routing entropy indicates a more uniform distribution of expert contributions, whereas lower routing entropy indicates that the integration process relies more strongly on a smaller subset of experts.
+
+In addition, the dominant expert assignments are compared with the reference partitions using ARI and NMI.
+
+The routing statistics are summarized in Table~\ref{tab:routing}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Expert routing statistics across ten random seeds.}
+\label{tab:routing}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+Dataset & Routing ARI & Routing NMI & Gate Entropy \\
+\midrule
+
+HLN
+& $0.0896\pm0.0801$
+& $0.1278\pm0.0992$
+& $1.0337\pm0.0635$ \\
+
+MB
+& $0.0086\pm0.0039$
+& $0.0492\pm0.0147$
+& $0.3134\pm0.1028$ \\
+
+SIM
+& 0
+& 0
+& 0 \\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On the HLN dataset, the expert routing distributions exhibit a certain degree of association with the reference spatial domains.
+
+However, the relatively large variation across random seeds indicates that these associations are not consistently reproduced across independent model initializations.
+
+On the MB dataset, the agreement between dominant expert assignments and the ATAC-derived reference partition is relatively weak.
+
+The synthetic configuration contains only one expert.
+Consequently, its routing weights are equal to one, and the corresponding routing entropy is zero.
+
+These results indicate that dominant expert assignments should not be interpreted directly as biological domain or cell-type assignments.
+
+
+\noindent \textbf{Modality Perturbation Analysis.}
+
+To further investigate whether different experts respond differently to molecular modalities, we conduct a modality perturbation analysis.
+
+For each modality, its corresponding latent representation is replaced with a zero vector while the remaining modality representations are retained.
+
+Let $\boldsymbol{O}_e$ denote the original output of expert $e$, and let $\boldsymbol{O}_e^{(-l)}$ denote its output after removing the latent representation associated with modality $l$.
+
+The relative output change is defined as
+
+\begin{equation}
+    R_{e,l}
+    =
+    \frac{
+        \left\|
+            \boldsymbol{O}_e
+            -
+            \boldsymbol{O}_e^{(-l)}
+        \right\|_F
+    }{
+        \left\|
+            \boldsymbol{O}_e
+        \right\|_F+\epsilon
+    },
+\end{equation}
+
+where $\|\cdot\|_F$ denotes the Frobenius norm and $\epsilon$ is a small constant used for numerical stability.
+
+A larger relative output change indicates greater sensitivity of the corresponding expert to the removed modality representation.
+
+The modality sensitivity results are illustrated in Figure~\ref{fig:modality_sensitivity}.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{fig10_modality_sensitivity.png}
+    \caption{Relative changes in expert outputs following individual modality perturbations. Results are averaged across experts within each run and subsequently across ten random seeds.}
+    \label{fig:modality_sensitivity}
+\end{figure*}
+
+\begin{table*}[!htbp]
+\centering
+\caption{Relative expert-output changes following individual modality perturbations.}
+\label{tab:modality_sensitivity}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+Dataset & Modality 1 & Modality 2 & Modality 3 \\
+\midrule
+
+HLN
+& $0.7705\pm0.1759$
+& $0.5793\pm0.1655$
+& -- \\
+
+MB
+& $0.5500\pm0.0577$
+& $0.7334\pm0.0332$
+& -- \\
+
+SIM
+& $0.6867\pm0.0699$
+& $0.5388\pm0.0825$
+& $0.5628\pm0.1328$ \\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+As shown in Table~\ref{tab:modality_sensitivity}, the relative sensitivity to different molecular modalities varies across datasets.
+
+On the HLN dataset, the expert outputs exhibit greater average sensitivity to the first modality.
+
+In contrast, the expert outputs on the MB dataset exhibit greater sensitivity to the second modality.
+
+These observations suggest that the integration networks respond differently to molecular representations depending on the characteristics of the corresponding dataset.
+
+
+\noindent \textbf{Inter-Expert Sensitivity Differences.}
+
+To investigate differences between individual expert networks, we normalize each expert's modality sensitivity profile and calculate the average pairwise distance between expert profiles within each experiment.
+
+For expert $e$, its normalized modality sensitivity is expressed as
+
+\begin{equation}
+    \widetilde{R}_{e,l}
+    =
+    \frac{R_{e,l}}
+    {\sum_{m=1}^{L}R_{e,m}+\epsilon}.
+\end{equation}
+
+The average distance between expert sensitivity profiles is defined as
+
+\begin{equation}
+    D_{\mathrm{expert}}
+    =
+    \frac{2}{E(E-1)}
+    \sum_{e=1}^{E-1}
+    \sum_{r=e+1}^{E}
+    \left\|
+        \widetilde{\boldsymbol{R}}_e
+        -
+        \widetilde{\boldsymbol{R}}_r
+    \right\|_2,
+    \qquad E>1.
+\end{equation}
+
+This measure does not require matching the numerical identities of experts across independent random-seed experiments.
+
+The corresponding results are illustrated in Figure~\ref{fig:expert_sensitivity}.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.90\linewidth]{fig11_expert_sensitivity.png}
+    \caption{Average pairwise differences between normalized expert modality sensitivity profiles across random-seed experiments. The measure is not applicable to the single-expert synthetic configuration.}
+    \label{fig:expert_sensitivity}
+\end{figure*}
+
+The average inter-expert sensitivity distance is $0.0854\pm0.0467$ on the HLN dataset and $0.1548\pm0.0894$ on the MB dataset.
+
+These results indicate that different expert networks exhibit different degrees of sensitivity to individual molecular representations.
+
+The larger average distance on the MB dataset suggests greater differences between its expert sensitivity profiles under the evaluated configurations.
+
+Nevertheless, modality perturbation measures changes in expert outputs rather than direct modality contribution weights.
+
+Therefore, the observed differences provide evidence of differential modality sensitivity but do not establish fixed modality-specific or biologically specialized expert functions.
+
+
+
+\subsection*{Marker Gene Analysis}
+
+To investigate the biological characteristics of the inferred spatial domains, we conduct marker gene analysis on the HLN dataset.
+
+The analysis uses the clustering results obtained from the repaired MAGE configuration with random seed 2024.
+
+Before differential expression analysis, the gene expression matrix and predicted clustering assignments are aligned using their spatial observation identifiers.
+
+Genes detected in fewer than three spatial observations are removed.
+The remaining expression profiles are normalized to a total count of 10,000 per observation and subsequently transformed using the logarithmic function.
+
+Differential expression analysis is performed using the Wilcoxon rank-sum test with tie correction and Benjamini--Hochberg adjustment.
+
+Genes satisfying an adjusted $p$-value below 0.05 and a log fold change greater than 0.5 are identified as candidate marker genes.
+
+The analysis identifies 25,825 significant gene--cluster records across the ten predicted clusters.
+
+Representative marker genes are visualized in Figure~\ref{fig:marker_gene}.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig12_marker_dotplot.png}
+    \caption{Representative marker genes identified from the spatial domains inferred by MAGE on the HLN dataset. Dot size represents the fraction of observations expressing each gene, while color represents scaled mean gene expression.}
+    \label{fig:marker_gene}
+\end{figure*}
+
+Several predicted clusters exhibit distinct molecular expression patterns.
+
+For example, CXCL13, CR2, and CD22 are associated with B-cell-related expression patterns, whereas CCL21, TRBC2, and TRAC are associated with immune-related and T-cell-related expression patterns.
+
+Other predicted clusters exhibit elevated expression of ADIPOQ, PLIN1, and FABP4, suggesting adipocyte-associated molecular characteristics.
+
+CNN1, MYH11, and DES are observed in another cluster and are associated with smooth-muscle-related expression patterns.
+
+These observations indicate that the inferred spatial domains capture heterogeneous molecular characteristics within the human lymph node tissue.
+
+However, the observed gene expression patterns alone are insufficient to establish independently validated cell-type identities.
+
+
+\noindent \textbf{Comparative Marker Gene Analysis.}
+
+To further investigate the biological characteristics captured by different integration methods, we compare marker gene expression patterns across MAGE, PRAGA, and SpatialGlue.
+
+A common set of 20 marker genes is selected to represent five molecular expression groups.
+
+These groups are summarized in Table~\ref{tab:marker_panel}.
+
+\begin{table*}[!htbp]
+    \centering
+    \caption{Marker gene groups used for comparative biological interpretation on the HLN dataset.}
+    \label{tab:marker_panel}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{ll}
+        \toprule
+        Expression Group & Representative Genes \\
+        \midrule
+
+        B-cell-associated
+        & CXCL13, CR2, CD22, CLU \\
+
+        T-cell/immune-associated
+        & CCL21, TRBC1, TRBC2, TRAC \\
+
+        Endothelial-associated
+        & CLEC4G, CCL14, STAB2, CLEC4M \\
+
+        Adipocyte-associated
+        & ADIPOQ, PLIN1, FABP4, LPL \\
+
+        Smooth-muscle-associated
+        & CNN1, MYH11, DES, MYL9 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table*}
+
+To facilitate comparisons between different clustering results, the predicted clusters are matched to reference categories using the Hungarian algorithm based on maximum cluster overlap.
+
+The gene expression values are visualized using a shared gene-wise normalization scale across all three methods.
+
+The comparative marker gene expression patterns are presented in Figure~\ref{fig:marker_comparison}.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig13_marker_comparison_heatmap.png}
+    \caption{Comparison of marker gene expression patterns across reference-matched spatial domains inferred by MAGE, PRAGA, and SpatialGlue on the HLN dataset. A shared gene-wise expression scale is used for all methods.}
+    \label{fig:marker_comparison}
+\end{figure*}
+
+The comparison reveals several shared molecular expression patterns across the three integration methods.
+
+For example, B-cell-associated, immune-associated, endothelial-associated, and adipocyte-associated marker groups exhibit comparable expression patterns in certain reference-matched spatial domains.
+
+Differences are also observed among the predicted partitions, particularly in the spatial organization of some smooth-muscle-associated expression patterns.
+
+The corresponding spatial domain distributions are illustrated in Figure~\ref{fig:spatial_domains}.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{fig14_spatial_domain_comparison.png}
+    \caption{Reference spatial annotations and reference-matched clustering results obtained from MAGE, PRAGA, and SpatialGlue on the HLN dataset. Shared colors indicate maximum-overlap label matching rather than independently validated biological identities.}
+    \label{fig:spatial_domains}
+\end{figure*}
+
+Overall, the comparative analysis indicates that MAGE retains several molecular expression patterns also identified by other spatial multi-modal integration methods.
+
+However, because RNA expression is included in the original model inputs and the selected marker panel has not been independently validated, the results should be interpreted as exploratory biological evidence rather than an independent evaluation of biological accuracy.
+
+
+
+\subsection*{Spatial Consistency Analysis}
+
+In addition to reference-based clustering metrics, we investigate the spatial organization of inferred domains using the internal spatial consistency measure defined in Equation~\ref{eq:spatial_consistency}.
+
+The measure evaluates the proportion of neighboring observations assigned to the same predicted spatial domain.
+
+For each spatial observation, the eight nearest neighboring observations are identified from the original spatial coordinates, excluding the observation itself.
+
+For the synthetic dataset, the predicted cluster assignments are aligned with their corresponding spatial observation identifiers before calculating spatial consistency.
+
+The results are summarized in Table~\ref{tab:spatial_consistency}.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Comparison of spatial consistency across different fusion architectures using ten random seeds.}
+\label{tab:spatial_consistency}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+Method & HLN & MB & SIM \\
+\midrule
+
+MAGE
+& $\mathbf{0.5125\pm0.0339}$
+& $\mathbf{0.5103\pm0.0837}$
+& $\mathbf{0.8277\pm0.0157}$ \\
+
+Single MLP
+& $0.4947\pm0.0297$
+& $0.4995\pm0.0729$
+& $0.8139\pm0.0558$ \\
+
+Matched MLP
+& $0.4665\pm0.0432$
+& $0.4783\pm0.0649$
+& $0.7340\pm0.0492$ \\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+As shown in Table~\ref{tab:spatial_consistency}, MAGE achieves higher mean spatial consistency than the two alternative fusion architectures across all three datasets.
+
+On the HLN dataset, MAGE achieves a spatial consistency score of $0.5125\pm0.0339$, indicating greater local agreement among neighboring observations compared with the evaluated fusion controls.
+
+Similar improvements are observed on the MB dataset.
+
+On the synthetic dataset, MAGE achieves a spatial consistency score of $0.8277\pm0.0157$, reflecting a high degree of local spatial agreement within the inferred clusters.
+
+Nevertheless, higher spatial consistency does not necessarily indicate more accurate biological domain identification.
+
+Spatial consistency may also increase when clustering results become excessively smooth or contain imbalanced domain sizes.
+
+Therefore, the spatial consistency results are interpreted together with reference-based clustering metrics and spatial visualization rather than as an independent measure of biological accuracy.
+
+
+
+
+\section*{Discussion}
+
+Spatial multi-modal omics integration remains challenging because different molecular modalities provide heterogeneous and complementary information about biological systems.
+
+In this study, we propose MAGE, a spatial multi-modal omics integration framework that combines attention-driven neighborhood aggregation with expert-guided multi-modal fusion.
+
+By introducing feature-dependent attention and temperature-scaled expert routing into the PRAGA framework, MAGE provides additional flexibility for modeling spatial and molecular relationships.
+
+The experimental results demonstrate that the effectiveness of the proposed architecture varies across different datasets.
+
+On the Mouse Brain dataset, MAGE achieves higher mean clustering agreement than the available PRAGA results.
+The results suggest that the proposed integration mechanism may be useful for modeling relationships between transcriptomic and chromatin accessibility measurements.
+
+On the Human Lymph Node dataset, MAGE achieves performance comparable to PRAGA, while the conventional fusion network remains competitive.
+
+These observations indicate that increasing the flexibility of the fusion architecture does not necessarily lead to improved clustering performance when simpler integration functions are sufficient to capture the underlying molecular relationships.
+
+The architecture-specific ablation experiments provide additional insights into the contribution of expert-guided fusion.
+
+Compared with approximately capacity-matched fusion networks, MAGE achieves higher mean ARI across all three datasets.
+This observation suggests that the structure of the fusion network influences integration performance in addition to its parameter capacity.
+
+However, the advantages over a conventional single fusion network are less consistent.
+
+Furthermore, the principal synthetic configuration contains only one expert, and the explicit expert diversity penalty is disabled in the principal experiments.
+
+Consequently, the reported results do not establish a universal advantage of multiple experts or the explicit diversity regularization component.
+
+The attention and modality perturbation analyses reveal differences in neighborhood weighting and expert sensitivity across molecular modalities.
+
+These findings provide additional information about the computational behavior of the model.
+
+The marker gene analysis further demonstrates that the inferred spatial domains retain several biologically meaningful molecular expression patterns also observed in PRAGA and SpatialGlue.
+
+Nevertheless, these analyses remain descriptive and do not establish causal molecular interactions or independently validated biological specialization.
+
+Several limitations of the current framework should be considered.
+
+First, the available Mouse Brain reference partition is derived from ATAC clustering results rather than independent anatomical annotations.
+Because ATAC measurements are also included in the model inputs, reference-based evaluation does not directly establish anatomical identification accuracy.
+
+Second, the target number of spatial domains is predefined according to the benchmark configurations.
+The complete historical hyperparameter selection process cannot be independently reconstructed, and the evaluation does not include independent held-out tissue specimens.
+
+Third, the current framework employs dense graph and attention operations, resulting in substantial GPU memory consumption for larger spatial datasets.
+The dense expert fusion architecture also evaluates all available expert networks during integration.
+
+Fourth, the baseline methods employ different preprocessing or clustering procedures, and some baseline experiments do not complete all predefined random seeds.
+These differences limit the strength of direct cross-method performance comparisons.
+
+Finally, although the repeated experiments characterize the stability of model performance under different random initializations, they do not replace evaluation across independent biological samples.
+
+Future work will investigate more efficient sparse graph representations, adaptive selection of the number of experts, and improved integration mechanisms for heterogeneous molecular modalities.
+
+Additional evaluation on independent tissue specimens and externally validated biological annotations will also be important for further investigating the generalizability and biological relevance of the proposed framework.
+
+
+
+
+
+Future image-inclusive studies may also consider the joint representation of radiomics and gene expression exemplified by improved DeepInsight~\cite{kawahara2025deepinsight}. The present experiments do not evaluate radiomics or clinical outcome prediction.
+\section*{Conclusions}
+
+In this study, we presented MAGE, an expert-guided graph attention framework for spatial multi-modal omics integration.
+
+MAGE combines attention-driven intra-modality aggregation with temperature-scaled expert-guided fusion to integrate heterogeneous molecular measurements and spatial relationships within a unified latent representation.
+
+Experiments on two real-world spatial multi-omics datasets and one synthetic benchmark demonstrate that the effectiveness of the proposed architecture depends on the characteristics of the corresponding dataset.
+
+The architecture-specific ablation experiments indicate that MAGE provides advantages over approximately capacity-matched fusion controls, although conventional fusion networks remain competitive in certain scenarios.
+
+Furthermore, attention analysis, expert routing analysis, modality perturbation, and marker gene analysis provide additional insights into the computational and molecular characteristics of the learned representations.
+
+Overall, MAGE provides a flexible framework for investigating adaptive neighborhood aggregation and expert-guided integration in spatial multi-modal omics analysis.
+
+Future research will focus on improving computational efficiency, adaptive expert selection, and independent biological validation.
+
+
+
+\section*{Data and Code Availability}
+Public benchmark inputs are available at \url{https://doi.org/10.5281/zenodo.14591305}. The seven local AnnData inputs were byte-identical to the public archive, verified by checksums. Readable input matrices, experiment records and source code are supplied in accompanying supplementary archives. This statement does not claim a new repository accession or remote upload.
+\section*{Funding}
+The authors received no specific funding for this work.
+\section*{Competing Interests}
+The authors declare that they have no competing interests.
+
+\section*{Acknowledgements}
+
+The authors used OpenAI ChatGPT (\url{https://chatgpt.com/}) and DeepSeek Chat (\url{https://chat.deepseek.com/}) to assist with English language editing, grammar refinement, code documentation, README preparation, and manuscript revision.
+
+All AI-assisted outputs were reviewed and revised by the authors, who take full responsibility for the final content of the manuscript.
+
+\bibliography{sample}
+
+\end{document}
