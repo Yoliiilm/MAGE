@@ -1,6 +1,6 @@
 # MAGE: Expert-Guided Attention for Spatial Multi-modal Omics
 
-This package contains the attention-repaired v1 implementation, fixed experiment launcher, archived experiment records and the local single-article manuscript selected on 29 November 2026. Historical implementations are kept under `legacy/`. The paper source and its existing compiled PDF are preserved without changing scientific content.
+MAGE integrates spatial multi-modal omics measurements using expert-guided attention. This repository provides the implementation, fixed experiment launcher, experiment records, manuscript and complete manuscript figure collection. Historical implementations are retained under `legacy/`.
 
 ## Reproduce the fixed experiments
 
@@ -42,12 +42,12 @@ The MB reference is an ATAC-derived computational partition. RNA/ADT are used fo
 | `peerj_exact_reproduction/attention_repair_v1/final_audit/` | Recomputed summaries and interpretation records |
 | `peerj_exact_reproduction/revision_source/` | Earlier source and baseline records, with their historical scope |
 | `peerj_exact_reproduction/recent_baselines/` | MISO implementation, environment, license and run records |
-| `MAGE_fig1_fig14_updated/` | Statistical figure scripts, panel data and aggregation protocol |
-| `paper/current_20261129/` | Selected 20-page single-article PDF, LaTeX source, bibliography, class and figures |
+| `figures/` | Complete manuscript image collection, indexed by manuscript figure number |
+| `paper/` | Manuscript PDF, LaTeX source, bibliography and document class |
 | `legacy/` | Historical GitHub/local implementations |
-| `UPLOAD_MANIFEST.csv` | Source mapping, byte sizes and SHA-256 checksums |
+| `MANIFEST.csv` | File sizes and SHA-256 checksums |
 
-Compile `paper/current_20261129/main.tex` with XeLaTeX and BibTeX, or Tectonic. Use its actual image references: older statistical filenames do not represent current paper figure numbers. Older 41-page manuscript copies and reviewer correspondence are excluded from this package. The existing response letter requires its locations to be checked against the selected 20-page manuscript before journal submission.
+Compile `paper/main.tex` with XeLaTeX and BibTeX, or Tectonic, from the `paper/` directory. The source loads all manuscript images from `figures/`; [the figure index](figures/README.md) lists every image, including multi-panel components. Additional statistical panels and their data are in `figures/analysis/`. The manuscript PDF is available at [paper/main.pdf](paper/main.pdf).
 
 Fusion comparisons retain dataset-specific Holm families and the recorded valid-run counts. Historical GCN/PRAGA records retain their original scope. Perturbation and marker analyses are interpreted within their recorded evaluation settings. The supplied metadata retain scientific provenance; absolute paths in archived records are historical rather than portable launch instructions.
 
@@ -55,4 +55,4 @@ Fusion comparisons retain dataset-specific Holm families and the recorded valid-
 
 The existing AGPL-3.0 license is retained. PRAGA-derived and vendored third-party components retain their attribution and licenses. Raw matrices, environments, compiler files, temporary previews and email exports are excluded.
 
-Target repository: https://github.com/Yoliiilm/MAGE. The repository is public, verified on 30 November 2026. This update provides the organized source, archived records and selected manuscript. Use the Git commit identifier when citing a specific version.
+Repository: https://github.com/Yoliiilm/MAGE. Use the Git commit identifier when citing a specific version.

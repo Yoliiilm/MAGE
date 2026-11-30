@@ -1,7 +1,7 @@
 # PRAGA
 A novel spatial multi-modal omics framework, named PRototype-Aware Graph Adaptative aggregation (PRAGA) for spatial multi-modal omics analysis.
 
-![Local Image](./Pic/framework.jpg)
+![Local Image](../Pic/framework.jpg)
 
 ## License
 Part of the code is derived from SpatialGlue (Long et al. 2024).
