@@ -1,0 +1,27 @@
+使用设备: cuda:0
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+C:\Users\lagom\Desktop\MAGE（1）\revision_multiseed_20261105\vendor\SpatialGlue\preprocess.py:132: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_new.cpp:643.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+  0%|          | 0/200 [00:00<?, ?it/s]C:\Users\lagom\Desktop\MAGE（1）\revision_multiseed_20261105\vendor\SpatialGlue\model.py:212: UserWarning: Implicit dimension choice for softmax has been deprecated. Change the call to include dim=X as an argument.
+  self.alpha = F.softmax(torch.squeeze(self.vu) + 1e-6)
+  0%|          | 1/200 [00:00<00:29,  6.85it/s]  5%|▌         | 10/200 [00:00<00:04, 45.38it/s] 10%|▉         | 19/200 [00:00<00:02, 61.17it/s] 14%|█▍        | 28/200 [00:00<00:02, 70.06it/s] 18%|█▊        | 37/200 [00:00<00:02, 75.57it/s] 23%|██▎       | 46/200 [00:00<00:01, 78.29it/s] 27%|██▋       | 54/200 [00:00<00:01, 78.69it/s] 31%|███       | 62/200 [00:00<00:01, 78.49it/s] 35%|███▌      | 70/200 [00:01<00:01, 75.67it/s] 39%|███▉      | 78/200 [00:01<00:01, 75.50it/s] 44%|████▎     | 87/200 [00:01<00:01, 78.23it/s] 48%|████▊     | 96/200 [00:01<00:01, 79.00it/s] 52%|█████▎    | 105/200 [00:01<00:01, 80.53it/s] 57%|█████▋    | 114/200 [00:01<00:01, 80.81it/s] 62%|██████▏   | 123/200 [00:01<00:00, 81.90it/s] 66%|██████▌   | 132/200 [00:01<00:00, 82.91it/s] 70%|███████   | 141/200 [00:01<00:00, 83.85it/s] 75%|███████▌  | 150/200 [00:01<00:00, 83.34it/s] 80%|███████▉  | 159/200 [00:02<00:00, 84.39it/s] 84%|████████▍ | 168/200 [00:02<00:00, 83.71it/s] 88%|████████▊ | 177/200 [00:02<00:00, 84.66it/s] 93%|█████████▎| 186/200 [00:02<00:00, 84.13it/s] 98%|█████████▊| 195/200 [00:02<00:00, 83.77it/s]100%|██████████| 200/200 [00:02<00:00, 78.12it/s]
+Model training finished!
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R[write to console]:                    __           __ 
+   ____ ___  _____/ /_  _______/ /_
+  / __ `__ \/ ___/ / / / / ___/ __/
+ / / / / / / /__/ / /_/ (__  ) /_  
+/_/ /_/ /_/\___/_/\__,_/____/\__/   version 6.1.2
+Type 'citation("mclust")' for citing this R package in publications.
+
+fitting ...
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+SPATIALGLUE MARKER RUN COMPLETED {'status': 'completed', 'seed': 2024, 'dataset': 'HLN', 'preprocessing': 'exact formal entry AST before model creation', 'epochs': 200, 'metrics': {'ari': 0.25870797216587166, 'nmi': 0.3887277920820631, 'ami': 0.38473268745470046, 'fmi': 0.40301158486890726, 'v_measure': 0.38872779208206304, 'homogeneity': 0.43105348364238877, 'completeness': 0.3539709343864407, 'jaccard': 0.2466574917844074, 'f1': 0.3957101183122132}, 'vendor_sha256': 'ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472'}

@@ -1,0 +1,389 @@
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\preprocess.py:140: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_new.cpp:643.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+  0%|          | 0/300 [00:00<?, ?it/s]C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:109: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:110: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+tensor(14.3133, device='cuda:0', grad_fn=<AddBackward0>) tensor(46.7788, device='cuda:0', grad_fn=<DivBackward0>) 0
+  0%|          | 1/300 [00:01<05:49,  1.17s/it]tensor(13.1122, device='cuda:0', grad_fn=<AddBackward0>) tensor(42.1016, device='cuda:0', grad_fn=<DivBackward0>) 0
+  1%|          | 2/300 [00:02<07:08,  1.44s/it]tensor(13.0834, device='cuda:0', grad_fn=<AddBackward0>) tensor(37.8925, device='cuda:0', grad_fn=<DivBackward0>) 0
+  1%|          | 3/300 [00:04<07:26,  1.50s/it]tensor(13.0304, device='cuda:0', grad_fn=<AddBackward0>) tensor(34.1049, device='cuda:0', grad_fn=<DivBackward0>) 0
+  1%|▏         | 4/300 [00:05<07:35,  1.54s/it]tensor(13.4284, device='cuda:0', grad_fn=<AddBackward0>) tensor(30.6965, device='cuda:0', grad_fn=<DivBackward0>) 0
+  2%|▏         | 5/300 [00:07<07:39,  1.56s/it]tensor(13.1481, device='cuda:0', grad_fn=<AddBackward0>) tensor(27.6292, device='cuda:0', grad_fn=<DivBackward0>) 0
+  2%|▏         | 6/300 [00:09<07:42,  1.57s/it]tensor(12.9537, device='cuda:0', grad_fn=<AddBackward0>) tensor(24.8692, device='cuda:0', grad_fn=<DivBackward0>) 0
+  2%|▏         | 7/300 [00:10<07:43,  1.58s/it]tensor(13.2084, device='cuda:0', grad_fn=<AddBackward0>) tensor(22.3853, device='cuda:0', grad_fn=<DivBackward0>) 0
+  3%|▎         | 8/300 [00:12<07:44,  1.59s/it]tensor(12.9592, device='cuda:0', grad_fn=<AddBackward0>) tensor(20.1497, device='cuda:0', grad_fn=<DivBackward0>) 0
+  3%|▎         | 9/300 [00:13<07:45,  1.60s/it]tensor(12.8207, device='cuda:0', grad_fn=<AddBackward0>) tensor(18.1385, device='cuda:0', grad_fn=<DivBackward0>) 0
+  3%|▎         | 10/300 [00:15<07:44,  1.60s/it]tensor(12.8746, device='cuda:0', grad_fn=<AddBackward0>) tensor(16.3282, device='cuda:0', grad_fn=<DivBackward0>) 0
+  4%|▎         | 11/300 [00:17<07:42,  1.60s/it]tensor(12.8955, device='cuda:0', grad_fn=<AddBackward0>) tensor(14.6996, device='cuda:0', grad_fn=<DivBackward0>) 0
+  4%|▍         | 12/300 [00:18<07:41,  1.60s/it]tensor(12.8480, device='cuda:0', grad_fn=<AddBackward0>) tensor(13.2335, device='cuda:0', grad_fn=<DivBackward0>) 0
+  4%|▍         | 13/300 [00:20<07:40,  1.60s/it]tensor(12.7922, device='cuda:0', grad_fn=<AddBackward0>) tensor(11.9150, device='cuda:0', grad_fn=<DivBackward0>) 0
+  5%|▍         | 14/300 [00:22<07:39,  1.61s/it]tensor(12.7557, device='cuda:0', grad_fn=<AddBackward0>) tensor(10.7280, device='cuda:0', grad_fn=<DivBackward0>) 0
+  5%|▌         | 15/300 [00:23<07:38,  1.61s/it]tensor(12.7367, device='cuda:0', grad_fn=<AddBackward0>) tensor(9.6599, device='cuda:0', grad_fn=<DivBackward0>) 0
+  5%|▌         | 16/300 [00:25<07:37,  1.61s/it]tensor(12.7271, device='cuda:0', grad_fn=<AddBackward0>) tensor(8.6987, device='cuda:0', grad_fn=<DivBackward0>) 0
+  6%|▌         | 17/300 [00:26<07:36,  1.61s/it]tensor(12.7216, device='cuda:0', grad_fn=<AddBackward0>) tensor(7.8343, device='cuda:0', grad_fn=<DivBackward0>) 0
+  6%|▌         | 18/300 [00:28<07:34,  1.61s/it]tensor(12.7160, device='cuda:0', grad_fn=<AddBackward0>) tensor(7.0561, device='cuda:0', grad_fn=<DivBackward0>) 0
+  6%|▋         | 19/300 [00:30<07:36,  1.63s/it]tensor(12.7075, device='cuda:0', grad_fn=<AddBackward0>) tensor(6.3560, device='cuda:0', grad_fn=<DivBackward0>) 0
+  7%|▋         | 20/300 [00:31<07:34,  1.62s/it]tensor(12.6940, device='cuda:0', grad_fn=<AddBackward0>) tensor(5.7264, device='cuda:0', grad_fn=<DivBackward0>) 0
+  7%|▋         | 21/300 [00:33<07:32,  1.62s/it]tensor(12.6763, device='cuda:0', grad_fn=<AddBackward0>) tensor(5.1596, device='cuda:0', grad_fn=<DivBackward0>) 0
+  7%|▋         | 22/300 [00:35<07:31,  1.62s/it]tensor(12.6560, device='cuda:0', grad_fn=<AddBackward0>) tensor(4.6500, device='cuda:0', grad_fn=<DivBackward0>) 0
+  8%|▊         | 23/300 [00:36<07:29,  1.62s/it]tensor(12.6363, device='cuda:0', grad_fn=<AddBackward0>) tensor(4.1907, device='cuda:0', grad_fn=<DivBackward0>) 0
+  8%|▊         | 24/300 [00:38<07:27,  1.62s/it]tensor(12.6185, device='cuda:0', grad_fn=<AddBackward0>) tensor(3.7782, device='cuda:0', grad_fn=<DivBackward0>) 0
+  8%|▊         | 25/300 [00:39<07:27,  1.63s/it]tensor(12.6029, device='cuda:0', grad_fn=<AddBackward0>) tensor(3.4073, device='cuda:0', grad_fn=<DivBackward0>) 0
+  9%|▊         | 26/300 [00:41<07:26,  1.63s/it]tensor(12.5885, device='cuda:0', grad_fn=<AddBackward0>) tensor(3.0733, device='cuda:0', grad_fn=<DivBackward0>) 0
+  9%|▉         | 27/300 [00:43<07:26,  1.64s/it]tensor(12.5743, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.7731, device='cuda:0', grad_fn=<DivBackward0>) 0
+  9%|▉         | 28/300 [00:44<07:25,  1.64s/it]tensor(12.5593, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.5030, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 10%|▉         | 29/300 [00:46<07:22,  1.63s/it]tensor(12.5431, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.2605, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 10%|█         | 30/300 [00:48<07:20,  1.63s/it]tensor(12.5260, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.0420, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 10%|█         | 31/300 [00:49<07:18,  1.63s/it]tensor(12.5082, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.8457, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 11%|█         | 32/300 [00:51<07:16,  1.63s/it]tensor(12.4905, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.6699, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 11%|█         | 33/300 [00:52<07:14,  1.63s/it]tensor(12.4729, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.5114, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 11%|█▏        | 34/300 [00:54<07:13,  1.63s/it]tensor(12.4556, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.3696, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 12%|█▏        | 35/300 [00:56<07:11,  1.63s/it]tensor(12.4386, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.2418, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 12%|█▏        | 36/300 [00:57<07:11,  1.63s/it]tensor(12.4217, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.1269, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 12%|█▏        | 37/300 [00:59<07:10,  1.64s/it]tensor(12.4047, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.0244, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 13%|█▎        | 38/300 [01:01<07:10,  1.64s/it]tensor(12.3875, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.9317, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 13%|█▎        | 39/300 [01:02<07:08,  1.64s/it]tensor(12.3701, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.8490, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 13%|█▎        | 40/300 [01:04<07:05,  1.64s/it]tensor(12.3526, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.7744, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 14%|█▎        | 41/300 [01:06<07:03,  1.64s/it]tensor(12.3352, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.7078, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 14%|█▍        | 42/300 [01:07<07:01,  1.63s/it]tensor(12.3179, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.6478, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 14%|█▍        | 43/300 [01:09<06:59,  1.63s/it]tensor(12.3005, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.5945, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 15%|█▍        | 44/300 [01:10<06:59,  1.64s/it]tensor(12.2835, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.5463, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 15%|█▌        | 45/300 [01:12<06:57,  1.64s/it]tensor(12.2667, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.5030, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 15%|█▌        | 46/300 [01:14<06:57,  1.64s/it]tensor(12.2501, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.4646, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 16%|█▌        | 47/300 [01:15<06:54,  1.64s/it]tensor(12.2337, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.4299, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 16%|█▌        | 48/300 [01:17<06:53,  1.64s/it]tensor(12.2175, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.3988, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 16%|█▋        | 49/300 [01:19<06:50,  1.63s/it]tensor(12.2014, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.3710, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 17%|█▋        | 50/300 [01:20<06:48,  1.64s/it]tensor(12.1856, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.3464, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 17%|█▋        | 51/300 [01:22<06:47,  1.63s/it]tensor(12.1701, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.3242, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 17%|█▋        | 52/300 [01:24<06:45,  1.64s/it]tensor(12.1548, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.3047, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 18%|█▊        | 53/300 [01:25<06:43,  1.63s/it]tensor(12.1397, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2865, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 18%|█▊        | 54/300 [01:27<06:42,  1.64s/it]tensor(12.1249, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2705, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 18%|█▊        | 55/300 [01:28<06:40,  1.64s/it]tensor(12.1102, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2566, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 19%|█▊        | 56/300 [01:30<06:40,  1.64s/it]tensor(12.0960, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2438, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 19%|█▉        | 57/300 [01:32<06:37,  1.64s/it]tensor(12.0819, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2331, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 19%|█▉        | 58/300 [01:33<06:36,  1.64s/it]tensor(12.0680, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2226, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 20%|█▉        | 59/300 [01:35<06:34,  1.64s/it]tensor(12.0543, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2137, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 20%|██        | 60/300 [01:37<06:32,  1.64s/it]tensor(12.0408, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.2060, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 20%|██        | 61/300 [01:38<06:31,  1.64s/it]tensor(12.0276, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1982, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 21%|██        | 62/300 [01:40<06:29,  1.64s/it]tensor(12.0146, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1919, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 21%|██        | 63/300 [01:42<06:28,  1.64s/it]tensor(12.0017, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1863, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 21%|██▏       | 64/300 [01:43<06:27,  1.64s/it]tensor(11.9891, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1809, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 22%|██▏       | 65/300 [01:45<06:25,  1.64s/it]tensor(11.9766, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1759, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 22%|██▏       | 66/300 [01:47<06:24,  1.64s/it]tensor(11.9643, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1720, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 22%|██▏       | 67/300 [01:48<06:22,  1.64s/it]tensor(11.9522, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1682, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 23%|██▎       | 68/300 [01:50<06:20,  1.64s/it]tensor(11.9402, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1648, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 23%|██▎       | 69/300 [01:51<06:20,  1.65s/it]tensor(11.9284, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1618, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 23%|██▎       | 70/300 [01:53<06:18,  1.64s/it]tensor(11.9167, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1589, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 24%|██▎       | 71/300 [01:55<06:16,  1.64s/it]tensor(11.9052, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1570, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 24%|██▍       | 72/300 [01:56<06:13,  1.64s/it]tensor(11.8939, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1540, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 24%|██▍       | 73/300 [01:58<06:12,  1.64s/it]tensor(11.8827, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1523, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 25%|██▍       | 74/300 [02:00<06:11,  1.64s/it]tensor(11.8717, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1508, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 25%|██▌       | 75/300 [02:02<06:34,  1.75s/it]tensor(11.8611, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1488, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 25%|██▌       | 76/300 [02:04<06:58,  1.87s/it]tensor(11.8505, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1474, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 26%|██▌       | 77/300 [02:05<06:41,  1.80s/it]tensor(11.8402, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1461, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 26%|██▌       | 78/300 [02:07<06:28,  1.75s/it]tensor(11.8301, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1447, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 26%|██▋       | 79/300 [02:09<06:19,  1.72s/it]tensor(11.8202, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1435, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 27%|██▋       | 80/300 [02:10<06:12,  1.69s/it]tensor(11.8105, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1424, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 27%|██▋       | 81/300 [02:12<06:07,  1.68s/it]tensor(11.8011, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1412, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 27%|██▋       | 82/300 [02:14<06:03,  1.67s/it]tensor(11.7918, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1399, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 28%|██▊       | 83/300 [02:15<06:00,  1.66s/it]tensor(11.7829, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1389, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 28%|██▊       | 84/300 [02:17<05:57,  1.65s/it]tensor(11.7740, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1382, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 28%|██▊       | 85/300 [02:19<05:55,  1.65s/it]tensor(11.7654, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1366, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 29%|██▊       | 86/300 [02:20<05:52,  1.65s/it]tensor(11.7570, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1359, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 29%|██▉       | 87/300 [02:22<05:50,  1.65s/it]tensor(11.7487, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1348, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 29%|██▉       | 88/300 [02:23<05:48,  1.65s/it]tensor(11.7407, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1340, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 30%|██▉       | 89/300 [02:25<05:46,  1.64s/it]tensor(11.7328, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1332, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 30%|███       | 90/300 [02:27<05:45,  1.64s/it]tensor(11.7250, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1318, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 30%|███       | 91/300 [02:28<05:43,  1.64s/it]tensor(11.7173, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1314, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 31%|███       | 92/300 [02:30<05:41,  1.64s/it]tensor(11.7097, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1302, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 31%|███       | 93/300 [02:32<05:39,  1.64s/it]tensor(11.7022, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1294, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 31%|███▏      | 94/300 [02:33<05:38,  1.64s/it]tensor(11.6949, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1289, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 32%|███▏      | 95/300 [02:35<05:36,  1.64s/it]tensor(11.6876, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1273, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 32%|███▏      | 96/300 [02:37<05:34,  1.64s/it]tensor(11.6804, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1270, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 32%|███▏      | 97/300 [02:38<05:33,  1.64s/it]tensor(11.6733, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1262, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 33%|███▎      | 98/300 [02:40<05:31,  1.64s/it]tensor(11.6662, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1252, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 33%|███▎      | 99/300 [02:42<05:30,  1.64s/it]tensor(11.6593, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1242, device='cuda:0', grad_fn=<DivBackward0>) 0
+ 33%|███▎      | 100/300 [02:43<05:29,  1.65s/it]updating clustring...
+tensor([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13])
+tensor([ 789,  364,  175,   66, 1909,  746,  600,  825,  706,  395,  391, 1937,
+         198,   95])
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\clustering_utils.py:179: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return log_Hastings_ratio_split(1.0, torch.tensor(N_k_1), torch.tensor(N_k_2), log_ll_k1, log_ll_k2, log_ll_k, split_prob=0.1)
+[[0, False], [1, False], [2, False], [3, False], [4, False], [5, False], [6, False], [7, False], [8, False], [9, False], [10, False], [11, False], [12, False], [13, False]]
+
+0it [00:00, ?it/s][A14it [00:00, 250.00it/s]
+[[0, False, 6], [1, False, 11], [2, False, 6], [3, False, 13], [4, False, 9], [5, False, 11], [7, False, 9], [8, False, 9], [10, False, 5], [12, False, 7]]
+not_updated_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+after merge torch.Size([14, 64])
+after delete torch.Size([14, 64])
+tensor(11.6525, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1235, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.4920, device='cuda:0', grad_fn=<MulBackward0>)
+ 34%|███▎      | 101/300 [02:55<15:07,  4.56s/it]C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:109: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:110: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+tensor(11.6453, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1224, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.5976, device='cuda:0', grad_fn=<MulBackward0>)
+ 34%|███▍      | 102/300 [02:56<12:09,  3.69s/it]tensor(11.6425, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1218, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.7330, device='cuda:0', grad_fn=<MulBackward0>)
+ 34%|███▍      | 103/300 [02:58<10:06,  3.08s/it]tensor(11.6465, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1206, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.8529, device='cuda:0', grad_fn=<MulBackward0>)
+ 35%|███▍      | 104/300 [03:00<08:39,  2.65s/it]tensor(11.6560, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1198, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.9504, device='cuda:0', grad_fn=<MulBackward0>)
+ 35%|███▌      | 105/300 [03:01<07:38,  2.35s/it]tensor(11.6704, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1192, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.9904, device='cuda:0', grad_fn=<MulBackward0>)
+ 35%|███▌      | 106/300 [03:03<06:55,  2.14s/it]tensor(11.6914, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1183, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.0812, device='cuda:0', grad_fn=<MulBackward0>)
+ 36%|███▌      | 107/300 [03:04<06:25,  2.00s/it]tensor(11.7197, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1178, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.1267, device='cuda:0', grad_fn=<MulBackward0>)
+ 36%|███▌      | 108/300 [03:06<06:03,  1.89s/it]tensor(11.7514, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1172, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.2474, device='cuda:0', grad_fn=<MulBackward0>)
+ 36%|███▋      | 109/300 [03:08<05:47,  1.82s/it]tensor(11.7747, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1164, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.3156, device='cuda:0', grad_fn=<MulBackward0>)
+ 37%|███▋      | 110/300 [03:09<05:36,  1.77s/it]tensor(11.7803, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1159, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.4184, device='cuda:0', grad_fn=<MulBackward0>)
+ 37%|███▋      | 111/300 [03:11<05:28,  1.74s/it]tensor(11.7655, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1153, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.5248, device='cuda:0', grad_fn=<MulBackward0>)
+ 37%|███▋      | 112/300 [03:13<05:22,  1.72s/it]tensor(11.7399, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1148, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.6384, device='cuda:0', grad_fn=<MulBackward0>)
+ 38%|███▊      | 113/300 [03:14<05:17,  1.70s/it]tensor(11.7133, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1150, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.7336, device='cuda:0', grad_fn=<MulBackward0>)
+ 38%|███▊      | 114/300 [03:16<05:13,  1.69s/it]tensor(11.6933, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1144, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.5805, device='cuda:0', grad_fn=<MulBackward0>)
+ 38%|███▊      | 115/300 [03:18<05:11,  1.68s/it]tensor(11.6773, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1143, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.6370, device='cuda:0', grad_fn=<MulBackward0>)
+ 39%|███▊      | 116/300 [03:19<05:08,  1.68s/it]tensor(11.6655, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1138, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.7114, device='cuda:0', grad_fn=<MulBackward0>)
+ 39%|███▉      | 117/300 [03:21<05:06,  1.68s/it]tensor(11.6552, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1133, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.7860, device='cuda:0', grad_fn=<MulBackward0>)
+ 39%|███▉      | 118/300 [03:23<05:04,  1.67s/it]tensor(11.6447, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1131, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.8548, device='cuda:0', grad_fn=<MulBackward0>)
+ 40%|███▉      | 119/300 [03:24<05:02,  1.67s/it]tensor(11.6340, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1123, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.7829, device='cuda:0', grad_fn=<MulBackward0>)
+ 40%|████      | 120/300 [03:26<05:01,  1.67s/it]tensor(11.6254, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1122, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.8711, device='cuda:0', grad_fn=<MulBackward0>)
+ 40%|████      | 121/300 [03:28<05:00,  1.68s/it]tensor(11.6189, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1124, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.9203, device='cuda:0', grad_fn=<MulBackward0>)
+ 41%|████      | 122/300 [03:29<04:58,  1.68s/it]tensor(11.6137, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1122, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.9569, device='cuda:0', grad_fn=<MulBackward0>)
+ 41%|████      | 123/300 [03:31<04:56,  1.67s/it]tensor(11.6068, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1125, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.9928, device='cuda:0', grad_fn=<MulBackward0>)
+ 41%|████▏     | 124/300 [03:33<04:54,  1.67s/it]tensor(11.5972, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1128, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.0526, device='cuda:0', grad_fn=<MulBackward0>)
+ 42%|████▏     | 125/300 [03:34<04:52,  1.67s/it]tensor(11.5843, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1134, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.1217, device='cuda:0', grad_fn=<MulBackward0>)
+ 42%|████▏     | 126/300 [03:36<04:50,  1.67s/it]tensor(11.5699, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1146, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.2047, device='cuda:0', grad_fn=<MulBackward0>)
+ 42%|████▏     | 127/300 [03:38<04:48,  1.67s/it]tensor(11.5546, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1163, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.2941, device='cuda:0', grad_fn=<MulBackward0>)
+ 43%|████▎     | 128/300 [03:39<04:46,  1.67s/it]tensor(11.5394, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1176, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3747, device='cuda:0', grad_fn=<MulBackward0>)
+ 43%|████▎     | 129/300 [03:41<04:45,  1.67s/it]tensor(11.5236, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1196, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4205, device='cuda:0', grad_fn=<MulBackward0>)
+ 43%|████▎     | 130/300 [03:43<04:43,  1.67s/it]tensor(11.5073, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1210, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4658, device='cuda:0', grad_fn=<MulBackward0>)
+ 44%|████▎     | 131/300 [03:44<04:42,  1.67s/it]tensor(11.4902, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1215, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4978, device='cuda:0', grad_fn=<MulBackward0>)
+ 44%|████▍     | 132/300 [03:46<04:40,  1.67s/it]tensor(11.4729, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1211, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5276, device='cuda:0', grad_fn=<MulBackward0>)
+ 44%|████▍     | 133/300 [03:48<04:38,  1.67s/it]tensor(11.4556, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1194, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5582, device='cuda:0', grad_fn=<MulBackward0>)
+ 45%|████▍     | 134/300 [03:49<04:37,  1.67s/it]tensor(11.4386, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1181, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6013, device='cuda:0', grad_fn=<MulBackward0>)
+ 45%|████▌     | 135/300 [03:51<04:35,  1.67s/it]tensor(11.4217, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1175, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.1076, device='cuda:0', grad_fn=<MulBackward0>)
+ 45%|████▌     | 136/300 [03:53<04:33,  1.67s/it]tensor(11.4036, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1168, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.1981, device='cuda:0', grad_fn=<MulBackward0>)
+ 46%|████▌     | 137/300 [03:55<04:31,  1.67s/it]tensor(11.3874, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1176, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.2867, device='cuda:0', grad_fn=<MulBackward0>)
+ 46%|████▌     | 138/300 [03:56<04:30,  1.67s/it]tensor(11.3759, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1189, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3605, device='cuda:0', grad_fn=<MulBackward0>)
+ 46%|████▋     | 139/300 [03:58<04:30,  1.68s/it]tensor(11.3682, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1205, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3718, device='cuda:0', grad_fn=<MulBackward0>)
+ 47%|████▋     | 140/300 [04:00<04:28,  1.68s/it]tensor(11.3604, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1215, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3856, device='cuda:0', grad_fn=<MulBackward0>)
+ 47%|████▋     | 141/300 [04:01<04:26,  1.68s/it]tensor(11.3497, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1215, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3997, device='cuda:0', grad_fn=<MulBackward0>)
+ 47%|████▋     | 142/300 [04:03<04:24,  1.68s/it]tensor(11.3367, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1210, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4353, device='cuda:0', grad_fn=<MulBackward0>)
+ 48%|████▊     | 143/300 [04:05<04:23,  1.68s/it]tensor(11.3243, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1204, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4966, device='cuda:0', grad_fn=<MulBackward0>)
+ 48%|████▊     | 144/300 [04:06<04:21,  1.68s/it]tensor(11.3146, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1197, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5520, device='cuda:0', grad_fn=<MulBackward0>)
+ 48%|████▊     | 145/300 [04:08<04:20,  1.68s/it]tensor(11.3062, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1186, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5943, device='cuda:0', grad_fn=<MulBackward0>)
+ 49%|████▊     | 146/300 [04:10<04:17,  1.67s/it]tensor(11.2944, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1176, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5984, device='cuda:0', grad_fn=<MulBackward0>)
+ 49%|████▉     | 147/300 [04:11<04:16,  1.67s/it]tensor(11.2783, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1169, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6381, device='cuda:0', grad_fn=<MulBackward0>)
+ 49%|████▉     | 148/300 [04:13<04:14,  1.68s/it]tensor(11.2634, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1159, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6709, device='cuda:0', grad_fn=<MulBackward0>)
+ 50%|████▉     | 149/300 [04:15<04:13,  1.68s/it]tensor(11.2551, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1150, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7191, device='cuda:0', grad_fn=<MulBackward0>)
+ 50%|█████     | 150/300 [04:16<04:12,  1.68s/it]updating clustring...
+tensor([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13])
+tensor([ 582,  996,  249,  627,  455,  149, 1826,  515,  279,  968,  222,  305,
+         483, 1540])
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\clustering_utils.py:179: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return log_Hastings_ratio_split(1.0, torch.tensor(N_k_1), torch.tensor(N_k_2), log_ll_k1, log_ll_k2, log_ll_k, split_prob=0.1)
+[[0, False], [1, False], [2, False], [3, False], [4, False], [5, False], [6, False], [7, False], [8, False], [9, False], [10, False], [11, False], [12, False], [13, False]]
+
+0it [00:00, ?it/s][A14it [00:00, 259.26it/s]
+[[0, False, 2], [1, False, 13], [2, False, 7], [3, False, 11], [4, False, 13], [5, False, 2], [6, False, 7], [8, False, 0], [9, False, 1], [10, False, 12], [11, False, 7]]
+not_updated_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+after merge torch.Size([14, 64])
+after delete torch.Size([14, 64])
+tensor(11.2519, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1138, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3678, device='cuda:0', grad_fn=<MulBackward0>)
+ 50%|█████     | 151/300 [04:25<09:11,  3.70s/it]C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:109: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:110: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+tensor(11.2433, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1123, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4839, device='cuda:0', grad_fn=<MulBackward0>)
+ 51%|█████     | 152/300 [04:26<07:36,  3.09s/it]tensor(11.2276, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1111, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5523, device='cuda:0', grad_fn=<MulBackward0>)
+ 51%|█████     | 153/300 [04:28<06:31,  2.66s/it]tensor(11.2102, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1099, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6217, device='cuda:0', grad_fn=<MulBackward0>)
+ 51%|█████▏    | 154/300 [04:30<05:44,  2.36s/it]tensor(11.1983, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1088, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6696, device='cuda:0', grad_fn=<MulBackward0>)
+ 52%|█████▏    | 155/300 [04:31<05:11,  2.15s/it]tensor(11.1929, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1073, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7105, device='cuda:0', grad_fn=<MulBackward0>)
+ 52%|█████▏    | 156/300 [04:33<04:48,  2.00s/it]tensor(11.1887, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1069, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7356, device='cuda:0', grad_fn=<MulBackward0>)
+ 52%|█████▏    | 157/300 [04:35<04:31,  1.90s/it]tensor(11.1808, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1056, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7856, device='cuda:0', grad_fn=<MulBackward0>)
+ 53%|█████▎    | 158/300 [04:36<04:20,  1.83s/it]tensor(11.1703, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1053, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8202, device='cuda:0', grad_fn=<MulBackward0>)
+ 53%|█████▎    | 159/300 [04:38<04:11,  1.78s/it]tensor(11.1606, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1050, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8482, device='cuda:0', grad_fn=<MulBackward0>)
+ 53%|█████▎    | 160/300 [04:40<04:04,  1.75s/it]tensor(11.1521, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1040, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8671, device='cuda:0', grad_fn=<MulBackward0>)
+ 54%|█████▎    | 161/300 [04:41<03:59,  1.72s/it]tensor(11.1437, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1030, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8810, device='cuda:0', grad_fn=<MulBackward0>)
+ 54%|█████▍    | 162/300 [04:43<03:55,  1.71s/it]tensor(11.1353, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1029, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9051, device='cuda:0', grad_fn=<MulBackward0>)
+ 54%|█████▍    | 163/300 [04:45<03:52,  1.70s/it]tensor(11.1266, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1030, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9120, device='cuda:0', grad_fn=<MulBackward0>)
+ 55%|█████▍    | 164/300 [04:46<03:49,  1.69s/it]tensor(11.1173, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1034, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9466, device='cuda:0', grad_fn=<MulBackward0>)
+ 55%|█████▌    | 165/300 [04:48<03:46,  1.68s/it]tensor(11.1081, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1043, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9438, device='cuda:0', grad_fn=<MulBackward0>)
+ 55%|█████▌    | 166/300 [04:50<03:44,  1.67s/it]tensor(11.0999, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1048, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8668, device='cuda:0', grad_fn=<MulBackward0>)
+ 56%|█████▌    | 167/300 [04:51<03:42,  1.67s/it]tensor(11.0936, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1044, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8681, device='cuda:0', grad_fn=<MulBackward0>)
+ 56%|█████▌    | 168/300 [04:53<03:40,  1.67s/it]tensor(11.0880, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1030, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9097, device='cuda:0', grad_fn=<MulBackward0>)
+ 56%|█████▋    | 169/300 [04:55<03:39,  1.67s/it]tensor(11.0820, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1030, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9636, device='cuda:0', grad_fn=<MulBackward0>)
+ 57%|█████▋    | 170/300 [04:56<03:37,  1.67s/it]tensor(11.0752, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1040, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9945, device='cuda:0', grad_fn=<MulBackward0>)
+ 57%|█████▋    | 171/300 [04:58<03:36,  1.67s/it]tensor(11.0691, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1049, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9754, device='cuda:0', grad_fn=<MulBackward0>)
+ 57%|█████▋    | 172/300 [05:00<03:34,  1.67s/it]tensor(11.0639, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1052, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0528, device='cuda:0', grad_fn=<MulBackward0>)
+ 58%|█████▊    | 173/300 [05:01<03:32,  1.67s/it]tensor(11.0588, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1048, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4983, device='cuda:0', grad_fn=<MulBackward0>)
+ 58%|█████▊    | 174/300 [05:03<03:30,  1.67s/it]tensor(11.0549, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1044, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6868, device='cuda:0', grad_fn=<MulBackward0>)
+ 58%|█████▊    | 175/300 [05:05<03:28,  1.67s/it]tensor(11.0554, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1055, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0415, device='cuda:0', grad_fn=<MulBackward0>)
+ 59%|█████▊    | 176/300 [05:06<03:27,  1.67s/it]tensor(11.0598, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1081, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1791, device='cuda:0', grad_fn=<MulBackward0>)
+ 59%|█████▉    | 177/300 [05:08<03:25,  1.67s/it]tensor(11.0629, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1114, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1290, device='cuda:0', grad_fn=<MulBackward0>)
+ 59%|█████▉    | 178/300 [05:10<03:23,  1.67s/it]tensor(11.0618, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1146, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9945, device='cuda:0', grad_fn=<MulBackward0>)
+ 60%|█████▉    | 179/300 [05:11<03:22,  1.67s/it]tensor(11.0579, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1184, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0792, device='cuda:0', grad_fn=<MulBackward0>)
+ 60%|██████    | 180/300 [05:13<03:20,  1.67s/it]tensor(11.0528, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1219, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9499, device='cuda:0', grad_fn=<MulBackward0>)
+ 60%|██████    | 181/300 [05:15<03:18,  1.67s/it]tensor(11.0497, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1238, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7073, device='cuda:0', grad_fn=<MulBackward0>)
+ 61%|██████    | 182/300 [05:16<03:17,  1.67s/it]tensor(11.0486, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1248, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6891, device='cuda:0', grad_fn=<MulBackward0>)
+ 61%|██████    | 183/300 [05:18<03:15,  1.67s/it]tensor(11.0483, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1283, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7995, device='cuda:0', grad_fn=<MulBackward0>)
+ 61%|██████▏   | 184/300 [05:20<03:13,  1.67s/it]tensor(11.0453, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1350, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8252, device='cuda:0', grad_fn=<MulBackward0>)
+ 62%|██████▏   | 185/300 [05:21<03:11,  1.67s/it]tensor(11.0423, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1406, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9077, device='cuda:0', grad_fn=<MulBackward0>)
+ 62%|██████▏   | 186/300 [05:23<03:10,  1.67s/it]tensor(11.0392, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1437, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9035, device='cuda:0', grad_fn=<MulBackward0>)
+ 62%|██████▏   | 187/300 [05:25<03:08,  1.67s/it]tensor(11.0349, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1458, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9831, device='cuda:0', grad_fn=<MulBackward0>)
+ 63%|██████▎   | 188/300 [05:26<03:06,  1.67s/it]tensor(11.0317, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1466, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8880, device='cuda:0', grad_fn=<MulBackward0>)
+ 63%|██████▎   | 189/300 [05:28<03:05,  1.67s/it]tensor(11.0296, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1472, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.1879, device='cuda:0', grad_fn=<MulBackward0>)
+ 63%|██████▎   | 190/300 [05:30<03:03,  1.67s/it]tensor(11.0285, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1460, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6208, device='cuda:0', grad_fn=<MulBackward0>)
+ 64%|██████▎   | 191/300 [05:31<03:02,  1.68s/it]tensor(11.0278, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1457, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.7028, device='cuda:0', grad_fn=<MulBackward0>)
+ 64%|██████▍   | 192/300 [05:33<03:00,  1.67s/it]tensor(11.0278, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1460, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8026, device='cuda:0', grad_fn=<MulBackward0>)
+ 64%|██████▍   | 193/300 [05:35<02:58,  1.67s/it]tensor(11.0295, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1476, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9099, device='cuda:0', grad_fn=<MulBackward0>)
+ 65%|██████▍   | 194/300 [05:36<02:57,  1.67s/it]tensor(11.0304, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1495, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0009, device='cuda:0', grad_fn=<MulBackward0>)
+ 65%|██████▌   | 195/300 [05:38<02:55,  1.67s/it]tensor(11.0273, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1515, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0311, device='cuda:0', grad_fn=<MulBackward0>)
+ 65%|██████▌   | 196/300 [05:40<02:53,  1.67s/it]tensor(11.0213, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1523, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0338, device='cuda:0', grad_fn=<MulBackward0>)
+ 66%|██████▌   | 197/300 [05:42<02:51,  1.67s/it]tensor(11.0138, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1504, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0029, device='cuda:0', grad_fn=<MulBackward0>)
+ 66%|██████▌   | 198/300 [05:43<02:50,  1.67s/it]tensor(11.0045, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1485, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9723, device='cuda:0', grad_fn=<MulBackward0>)
+ 66%|██████▋   | 199/300 [05:45<02:49,  1.68s/it]tensor(10.9953, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1450, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.9749, device='cuda:0', grad_fn=<MulBackward0>)
+ 67%|██████▋   | 200/300 [05:47<02:47,  1.68s/it]updating clustring...
+tensor([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13])
+tensor([ 710, 1162, 1319, 1085,  177,  285,  689,  453,  577,  452,  181,  325,
+        1627,  154])
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\clustering_utils.py:179: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return log_Hastings_ratio_split(1.0, torch.tensor(N_k_1), torch.tensor(N_k_2), log_ll_k1, log_ll_k2, log_ll_k, split_prob=0.1)
+[[0, False], [1, False], [2, False], [3, False], [4, False], [5, False], [6, False], [7, False], [8, False], [9, False], [10, False], [11, False], [12, False], [13, False]]
+
+0it [00:00, ?it/s][A14it [00:00, 250.00it/s]
+[[0, False, 11], [1, False, 9], [2, False, 8], [3, False, 12], [4, False, 0], [5, False, 9], [6, False, 11], [7, False, 2], [10, False, 9], [11, False, 3], [13, False, 9]]
+not_updated_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+after merge torch.Size([14, 64])
+after delete torch.Size([14, 64])
+tensor(10.9886, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1416, device='cuda:0', grad_fn=<DivBackward0>) tensor(-1.2858, device='cuda:0', grad_fn=<MulBackward0>)
+ 67%|██████▋   | 201/300 [05:57<07:15,  4.40s/it]C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:109: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:110: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+tensor(10.9939, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1387, device='cuda:0', grad_fn=<DivBackward0>) tensor(-2.7477, device='cuda:0', grad_fn=<MulBackward0>)
+ 67%|██████▋   | 202/300 [05:59<05:51,  3.58s/it]tensor(11.0181, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1369, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.2031, device='cuda:0', grad_fn=<MulBackward0>)
+ 68%|██████▊   | 203/300 [06:01<04:52,  3.01s/it]tensor(11.0460, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1366, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5997, device='cuda:0', grad_fn=<MulBackward0>)
+ 68%|██████▊   | 204/300 [06:02<04:10,  2.61s/it]tensor(11.0635, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1387, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.2136, device='cuda:0', grad_fn=<MulBackward0>)
+ 68%|██████▊   | 205/300 [06:04<03:41,  2.33s/it]tensor(11.0702, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1423, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.8886, device='cuda:0', grad_fn=<MulBackward0>)
+ 69%|██████▊   | 206/300 [06:06<03:19,  2.13s/it]tensor(11.0708, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1457, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.1396, device='cuda:0', grad_fn=<MulBackward0>)
+ 69%|██████▉   | 207/300 [06:07<03:04,  1.99s/it]tensor(11.0680, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1485, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.2007, device='cuda:0', grad_fn=<MulBackward0>)
+ 69%|██████▉   | 208/300 [06:09<02:53,  1.89s/it]tensor(11.0680, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1497, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4371, device='cuda:0', grad_fn=<MulBackward0>)
+ 70%|██████▉   | 209/300 [06:11<02:45,  1.82s/it]tensor(11.0771, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1501, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5962, device='cuda:0', grad_fn=<MulBackward0>)
+ 70%|███████   | 210/300 [06:12<02:39,  1.77s/it]tensor(11.0890, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1498, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5560, device='cuda:0', grad_fn=<MulBackward0>)
+ 70%|███████   | 211/300 [06:14<02:35,  1.75s/it]tensor(11.0898, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1491, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.4338, device='cuda:0', grad_fn=<MulBackward0>)
+ 71%|███████   | 212/300 [06:16<02:32,  1.73s/it]tensor(11.0793, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1472, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3455, device='cuda:0', grad_fn=<MulBackward0>)
+ 71%|███████   | 213/300 [06:17<02:28,  1.71s/it]tensor(11.0696, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1454, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.0782, device='cuda:0', grad_fn=<MulBackward0>)
+ 71%|███████▏  | 214/300 [06:19<02:25,  1.70s/it]tensor(11.0707, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1435, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.3279, device='cuda:0', grad_fn=<MulBackward0>)
+ 72%|███████▏  | 215/300 [06:21<02:23,  1.69s/it]tensor(11.0815, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1424, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5736, device='cuda:0', grad_fn=<MulBackward0>)
+ 72%|███████▏  | 216/300 [06:22<02:22,  1.69s/it]tensor(11.0960, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1417, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6792, device='cuda:0', grad_fn=<MulBackward0>)
+ 72%|███████▏  | 217/300 [06:24<02:19,  1.68s/it]tensor(11.1045, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1403, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6622, device='cuda:0', grad_fn=<MulBackward0>)
+ 73%|███████▎  | 218/300 [06:26<02:17,  1.68s/it]tensor(11.0966, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1384, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.5034, device='cuda:0', grad_fn=<MulBackward0>)
+ 73%|███████▎  | 219/300 [06:27<02:15,  1.67s/it]tensor(11.0738, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1365, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6422, device='cuda:0', grad_fn=<MulBackward0>)
+ 73%|███████▎  | 220/300 [06:29<02:13,  1.67s/it]tensor(11.0465, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1344, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8813, device='cuda:0', grad_fn=<MulBackward0>)
+ 74%|███████▎  | 221/300 [06:31<02:12,  1.68s/it]tensor(11.0286, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1317, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8811, device='cuda:0', grad_fn=<MulBackward0>)
+ 74%|███████▍  | 222/300 [06:32<02:10,  1.67s/it]tensor(11.0223, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1284, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8472, device='cuda:0', grad_fn=<MulBackward0>)
+ 74%|███████▍  | 223/300 [06:34<02:08,  1.67s/it]tensor(11.0229, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1242, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8937, device='cuda:0', grad_fn=<MulBackward0>)
+ 75%|███████▍  | 224/300 [06:36<02:07,  1.67s/it]tensor(11.0265, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1204, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0889, device='cuda:0', grad_fn=<MulBackward0>)
+ 75%|███████▌  | 225/300 [06:37<02:05,  1.68s/it]tensor(11.0271, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1177, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1644, device='cuda:0', grad_fn=<MulBackward0>)
+ 75%|███████▌  | 226/300 [06:39<02:03,  1.68s/it]tensor(11.0216, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1152, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1742, device='cuda:0', grad_fn=<MulBackward0>)
+ 76%|███████▌  | 227/300 [06:41<02:02,  1.67s/it]tensor(11.0224, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1129, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1771, device='cuda:0', grad_fn=<MulBackward0>)
+ 76%|███████▌  | 228/300 [06:42<02:00,  1.67s/it]tensor(11.0325, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1102, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1751, device='cuda:0', grad_fn=<MulBackward0>)
+ 76%|███████▋  | 229/300 [06:44<01:58,  1.67s/it]tensor(11.0370, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1069, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1136, device='cuda:0', grad_fn=<MulBackward0>)
+ 77%|███████▋  | 230/300 [06:46<01:57,  1.68s/it]tensor(11.0320, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1033, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1137, device='cuda:0', grad_fn=<MulBackward0>)
+ 77%|███████▋  | 231/300 [06:47<01:55,  1.67s/it]tensor(11.0290, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1006, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1975, device='cuda:0', grad_fn=<MulBackward0>)
+ 77%|███████▋  | 232/300 [06:49<01:53,  1.67s/it]tensor(11.0213, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0978, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.2861, device='cuda:0', grad_fn=<MulBackward0>)
+ 78%|███████▊  | 233/300 [06:51<01:52,  1.67s/it]tensor(11.0005, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0957, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.3359, device='cuda:0', grad_fn=<MulBackward0>)
+ 78%|███████▊  | 234/300 [06:52<01:50,  1.67s/it]tensor(10.9836, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0938, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.3689, device='cuda:0', grad_fn=<MulBackward0>)
+ 78%|███████▊  | 235/300 [06:54<01:48,  1.67s/it]tensor(10.9806, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0919, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.3738, device='cuda:0', grad_fn=<MulBackward0>)
+ 79%|███████▊  | 236/300 [06:56<01:46,  1.67s/it]tensor(10.9783, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0900, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4149, device='cuda:0', grad_fn=<MulBackward0>)
+ 79%|███████▉  | 237/300 [06:57<01:45,  1.68s/it]tensor(10.9709, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0886, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4556, device='cuda:0', grad_fn=<MulBackward0>)
+ 79%|███████▉  | 238/300 [06:59<01:43,  1.68s/it]tensor(10.9656, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0873, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.5066, device='cuda:0', grad_fn=<MulBackward0>)
+ 80%|███████▉  | 239/300 [07:01<01:42,  1.68s/it]tensor(10.9580, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0863, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.5787, device='cuda:0', grad_fn=<MulBackward0>)
+ 80%|████████  | 240/300 [07:03<01:41,  1.68s/it]tensor(10.9443, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0851, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6448, device='cuda:0', grad_fn=<MulBackward0>)
+ 80%|████████  | 241/300 [07:04<01:39,  1.68s/it]tensor(10.9355, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0847, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6917, device='cuda:0', grad_fn=<MulBackward0>)
+ 81%|████████  | 242/300 [07:06<01:37,  1.68s/it]tensor(10.9307, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0842, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7255, device='cuda:0', grad_fn=<MulBackward0>)
+ 81%|████████  | 243/300 [07:08<01:35,  1.68s/it]tensor(10.9208, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0840, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7704, device='cuda:0', grad_fn=<MulBackward0>)
+ 81%|████████▏ | 244/300 [07:09<01:34,  1.68s/it]tensor(10.9157, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0836, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.8034, device='cuda:0', grad_fn=<MulBackward0>)
+ 82%|████████▏ | 245/300 [07:11<01:32,  1.68s/it]tensor(10.9146, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0835, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.8177, device='cuda:0', grad_fn=<MulBackward0>)
+ 82%|████████▏ | 246/300 [07:13<01:30,  1.68s/it]tensor(10.9080, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0831, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.8395, device='cuda:0', grad_fn=<MulBackward0>)
+ 82%|████████▏ | 247/300 [07:14<01:28,  1.68s/it]tensor(10.9069, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0829, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.8593, device='cuda:0', grad_fn=<MulBackward0>)
+ 83%|████████▎ | 248/300 [07:16<01:27,  1.68s/it]tensor(10.9054, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0824, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.8796, device='cuda:0', grad_fn=<MulBackward0>)
+ 83%|████████▎ | 249/300 [07:18<01:25,  1.68s/it]tensor(10.9001, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0819, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.9043, device='cuda:0', grad_fn=<MulBackward0>)
+ 83%|████████▎ | 250/300 [07:19<01:24,  1.68s/it]updating clustring...
+tensor([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13])
+tensor([ 792,  533,  876,  143,  150, 1527,  474, 1929, 1072,  242,  636,  232,
+         157,  433])
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\clustering_utils.py:179: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  return log_Hastings_ratio_split(1.0, torch.tensor(N_k_1), torch.tensor(N_k_2), log_ll_k1, log_ll_k2, log_ll_k, split_prob=0.1)
+[[0, False], [1, False], [2, False], [3, False], [4, False], [5, False], [6, False], [7, False], [8, False], [9, False], [10, False], [11, False], [12, False], [13, False]]
+
+0it [00:00, ?it/s][A14it [00:00, 215.39it/s]
+[[0, False, 4], [1, False, 7], [2, False, 5], [3, False, 6], [6, False, 13], [8, False, 2], [9, False, 1], [10, False, 1], [11, False, 1], [12, False, 9]]
+not_updated_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+after merge torch.Size([14, 64])
+after delete torch.Size([14, 64])
+tensor(10.8980, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0814, device='cuda:0', grad_fn=<DivBackward0>) tensor(-3.8870, device='cuda:0', grad_fn=<MulBackward0>)
+ 84%|████████▎ | 251/300 [07:28<03:06,  3.80s/it]C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:109: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:110: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+tensor(10.8926, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0845, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.6266, device='cuda:0', grad_fn=<MulBackward0>)
+ 84%|████████▍ | 252/300 [07:30<02:31,  3.15s/it]tensor(10.8898, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0946, device='cuda:0', grad_fn=<DivBackward0>) tensor(-4.8595, device='cuda:0', grad_fn=<MulBackward0>)
+ 84%|████████▍ | 253/300 [07:31<02:07,  2.70s/it]tensor(10.8855, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1041, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.0176, device='cuda:0', grad_fn=<MulBackward0>)
+ 85%|████████▍ | 254/300 [07:33<01:49,  2.39s/it]tensor(10.8833, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1101, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.1710, device='cuda:0', grad_fn=<MulBackward0>)
+ 85%|████████▌ | 255/300 [07:35<01:37,  2.17s/it]tensor(10.8804, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1171, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.2451, device='cuda:0', grad_fn=<MulBackward0>)
+ 85%|████████▌ | 256/300 [07:36<01:28,  2.02s/it]tensor(10.8785, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1243, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.3018, device='cuda:0', grad_fn=<MulBackward0>)
+ 86%|████████▌ | 257/300 [07:38<01:22,  1.91s/it]tensor(10.8763, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1298, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.3368, device='cuda:0', grad_fn=<MulBackward0>)
+ 86%|████████▌ | 258/300 [07:40<01:17,  1.84s/it]tensor(10.8716, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1321, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.3383, device='cuda:0', grad_fn=<MulBackward0>)
+ 86%|████████▋ | 259/300 [07:41<01:13,  1.79s/it]tensor(10.8703, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1314, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4057, device='cuda:0', grad_fn=<MulBackward0>)
+ 87%|████████▋ | 260/300 [07:43<01:10,  1.75s/it]tensor(10.8705, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1325, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4434, device='cuda:0', grad_fn=<MulBackward0>)
+ 87%|████████▋ | 261/300 [07:45<01:07,  1.73s/it]tensor(10.8727, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1346, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4285, device='cuda:0', grad_fn=<MulBackward0>)
+ 87%|████████▋ | 262/300 [07:46<01:05,  1.71s/it]tensor(10.8737, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1357, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4074, device='cuda:0', grad_fn=<MulBackward0>)
+ 88%|████████▊ | 263/300 [07:48<01:03,  1.70s/it]tensor(10.8735, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1354, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4341, device='cuda:0', grad_fn=<MulBackward0>)
+ 88%|████████▊ | 264/300 [07:50<01:01,  1.70s/it]tensor(10.8726, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1342, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.4797, device='cuda:0', grad_fn=<MulBackward0>)
+ 88%|████████▊ | 265/300 [07:51<00:59,  1.70s/it]tensor(10.8699, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1322, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.5270, device='cuda:0', grad_fn=<MulBackward0>)
+ 89%|████████▊ | 266/300 [07:53<00:57,  1.69s/it]tensor(10.8670, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1303, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.5551, device='cuda:0', grad_fn=<MulBackward0>)
+ 89%|████████▉ | 267/300 [07:55<00:55,  1.69s/it]tensor(10.8644, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1283, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.5700, device='cuda:0', grad_fn=<MulBackward0>)
+ 89%|████████▉ | 268/300 [07:57<00:54,  1.69s/it]tensor(10.8624, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1257, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.5829, device='cuda:0', grad_fn=<MulBackward0>)
+ 90%|████████▉ | 269/300 [07:58<00:52,  1.68s/it]tensor(10.8605, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1226, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6006, device='cuda:0', grad_fn=<MulBackward0>)
+ 90%|█████████ | 270/300 [08:00<00:50,  1.68s/it]tensor(10.8590, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1192, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6163, device='cuda:0', grad_fn=<MulBackward0>)
+ 90%|█████████ | 271/300 [08:02<00:48,  1.68s/it]tensor(10.8575, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1159, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6424, device='cuda:0', grad_fn=<MulBackward0>)
+ 91%|█████████ | 272/300 [08:03<00:47,  1.68s/it]tensor(10.8558, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1130, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6677, device='cuda:0', grad_fn=<MulBackward0>)
+ 91%|█████████ | 273/300 [08:05<00:45,  1.68s/it]tensor(10.8546, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1098, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6746, device='cuda:0', grad_fn=<MulBackward0>)
+ 91%|█████████▏| 274/300 [08:07<00:43,  1.67s/it]tensor(10.8535, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1070, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6945, device='cuda:0', grad_fn=<MulBackward0>)
+ 92%|█████████▏| 275/300 [08:08<00:41,  1.67s/it]tensor(10.8520, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1045, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.6962, device='cuda:0', grad_fn=<MulBackward0>)
+ 92%|█████████▏| 276/300 [08:10<00:40,  1.67s/it]tensor(10.8505, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1022, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7045, device='cuda:0', grad_fn=<MulBackward0>)
+ 92%|█████████▏| 277/300 [08:12<00:38,  1.67s/it]tensor(10.8489, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.1000, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7046, device='cuda:0', grad_fn=<MulBackward0>)
+ 93%|█████████▎| 278/300 [08:13<00:36,  1.68s/it]tensor(10.8473, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0967, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7128, device='cuda:0', grad_fn=<MulBackward0>)
+ 93%|█████████▎| 279/300 [08:15<00:35,  1.68s/it]tensor(10.8460, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0941, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7218, device='cuda:0', grad_fn=<MulBackward0>)
+ 93%|█████████▎| 280/300 [08:17<00:33,  1.68s/it]tensor(10.8447, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0910, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7268, device='cuda:0', grad_fn=<MulBackward0>)
+ 94%|█████████▎| 281/300 [08:18<00:31,  1.68s/it]tensor(10.8435, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0887, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7332, device='cuda:0', grad_fn=<MulBackward0>)
+ 94%|█████████▍| 282/300 [08:20<00:30,  1.69s/it]tensor(10.8422, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0867, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7358, device='cuda:0', grad_fn=<MulBackward0>)
+ 94%|█████████▍| 283/300 [08:22<00:28,  1.69s/it]tensor(10.8411, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0850, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7361, device='cuda:0', grad_fn=<MulBackward0>)
+ 95%|█████████▍| 284/300 [08:23<00:26,  1.69s/it]tensor(10.8401, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0834, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7232, device='cuda:0', grad_fn=<MulBackward0>)
+ 95%|█████████▌| 285/300 [08:25<00:25,  1.68s/it]tensor(10.8388, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0817, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7170, device='cuda:0', grad_fn=<MulBackward0>)
+ 95%|█████████▌| 286/300 [08:27<00:23,  1.69s/it]tensor(10.8375, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0799, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7131, device='cuda:0', grad_fn=<MulBackward0>)
+ 96%|█████████▌| 287/300 [08:28<00:21,  1.69s/it]tensor(10.8362, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0782, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7076, device='cuda:0', grad_fn=<MulBackward0>)
+ 96%|█████████▌| 288/300 [08:30<00:20,  1.69s/it]tensor(10.8349, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0768, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7101, device='cuda:0', grad_fn=<MulBackward0>)
+ 96%|█████████▋| 289/300 [08:32<00:18,  1.69s/it]tensor(10.8336, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0753, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7137, device='cuda:0', grad_fn=<MulBackward0>)
+ 97%|█████████▋| 290/300 [08:34<00:16,  1.69s/it]tensor(10.8324, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0739, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7139, device='cuda:0', grad_fn=<MulBackward0>)
+ 97%|█████████▋| 291/300 [08:35<00:15,  1.69s/it]tensor(10.8312, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0725, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7166, device='cuda:0', grad_fn=<MulBackward0>)
+ 97%|█████████▋| 292/300 [08:37<00:13,  1.69s/it]tensor(10.8301, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0717, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7135, device='cuda:0', grad_fn=<MulBackward0>)
+ 98%|█████████▊| 293/300 [08:39<00:11,  1.69s/it]tensor(10.8290, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0707, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7182, device='cuda:0', grad_fn=<MulBackward0>)
+ 98%|█████████▊| 294/300 [08:40<00:10,  1.69s/it]tensor(10.8280, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0696, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7158, device='cuda:0', grad_fn=<MulBackward0>)
+ 98%|█████████▊| 295/300 [08:42<00:08,  1.69s/it]tensor(10.8269, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0690, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7173, device='cuda:0', grad_fn=<MulBackward0>)
+ 99%|█████████▊| 296/300 [08:44<00:06,  1.69s/it]tensor(10.8258, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0682, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7158, device='cuda:0', grad_fn=<MulBackward0>)
+ 99%|█████████▉| 297/300 [08:45<00:05,  1.69s/it]tensor(10.8247, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0676, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7124, device='cuda:0', grad_fn=<MulBackward0>)
+ 99%|█████████▉| 298/300 [08:47<00:03,  1.69s/it]tensor(10.8237, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0671, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7116, device='cuda:0', grad_fn=<MulBackward0>)
+100%|█████████▉| 299/300 [08:49<00:01,  1.69s/it]tensor(10.8226, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.0666, device='cuda:0', grad_fn=<DivBackward0>) tensor(-5.7104, device='cuda:0', grad_fn=<MulBackward0>)
+100%|██████████| 300/300 [08:50<00:00,  1.69s/it]100%|██████████| 300/300 [08:50<00:00,  1.77s/it]
+Model training finished!
+
+Infer time:  0.18199968338012695
+Training time:  532.7721734046936
+R[write to console]:                    __           __ 
+   ____ ___  _____/ /_  _______/ /_
+  / __ `__ \/ ___/ / / / / ___/ __/
+ / / / / / / /__/ / /_/ (__  ) /_  
+/_/ /_/ /_/\___/_/\__,_/____/\__/   version 6.1.2
+Type 'citation("mclust")' for citing this R package in publications.
+
+fitting ...
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+METRICS C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\revision_results\json\MB_praga_gcn_mlp_E0_c0.000_d0.000_s2030.json ARI=0.3056 NMI=0.3886 purity=0.7122

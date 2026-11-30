@@ -1,0 +1,51 @@
+使用设备: cuda:0
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+🚀 使用增强版多专家PRAGA模型
+✨ 新技术: 图注意力 + 对比学习 + 温度缩放
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\attention_repair_v1\source\PRAGA\preprocess.py:156: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_new.cpp:643.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+✅ 使用完整图注意力模式
+融合模块: moe
+开始训练增强版多专家PRAGA模型，专家数量：3
+新技术：图注意力 + 对比学习 + 温度缩放
+  0%|          | 0/30 [00:00<?, ?it/s]Epoch 0: recon=40.2482, cluster=0.0000, fro=27.6554, contrastive=0.4709, diversity=0.9590
+门控: E0: 0.325, E1: 0.339, E2: 0.336, 温度: 5.00
+  3%|▎         | 1/30 [00:00<00:15,  1.91it/s]  7%|▋         | 2/30 [00:00<00:10,  2.60it/s] 10%|█         | 3/30 [00:01<00:09,  2.91it/s] 13%|█▎        | 4/30 [00:01<00:08,  3.17it/s] 17%|█▋        | 5/30 [00:01<00:07,  3.29it/s] 20%|██        | 6/30 [00:01<00:06,  3.43it/s] 23%|██▎       | 7/30 [00:02<00:06,  3.54it/s] 27%|██▋       | 8/30 [00:02<00:06,  3.57it/s] 30%|███       | 9/30 [00:02<00:05,  3.65it/s] 33%|███▎      | 10/30 [00:02<00:05,  3.69it/s]Epoch 10: recon=24.3483, cluster=0.0000, fro=1.0562, contrastive=1.9038, diversity=0.8630
+门控: E0: 0.323, E1: 0.337, E2: 0.340, 温度: 5.01
+ 37%|███▋      | 11/30 [00:03<00:05,  3.77it/s] 40%|████      | 12/30 [00:03<00:04,  3.84it/s] 43%|████▎     | 13/30 [00:03<00:04,  3.86it/s] 47%|████▋     | 14/30 [00:03<00:04,  3.92it/s] 50%|█████     | 15/30 [00:04<00:03,  3.88it/s] 53%|█████▎    | 16/30 [00:04<00:03,  3.89it/s] 57%|█████▋    | 17/30 [00:04<00:03,  3.89it/s] 60%|██████    | 18/30 [00:05<00:03,  3.91it/s] 63%|██████▎   | 19/30 [00:05<00:02,  3.83it/s] 67%|██████▋   | 20/30 [00:05<00:02,  3.86it/s]Epoch 20: recon=20.8982, cluster=0.0000, fro=0.6368, contrastive=3.2982, diversity=0.8303
+门控: E0: 0.301, E1: 0.384, E2: 0.316, 温度: 5.01
+ 70%|███████   | 21/30 [00:05<00:02,  3.93it/s] 73%|███████▎  | 22/30 [00:06<00:02,  3.88it/s] 77%|███████▋  | 23/30 [00:06<00:01,  3.92it/s] 80%|████████  | 24/30 [00:06<00:01,  3.92it/s] 83%|████████▎ | 25/30 [00:06<00:01,  3.95it/s] 87%|████████▋ | 26/30 [00:07<00:01,  3.90it/s] 90%|█████████ | 27/30 [00:07<00:00,  3.93it/s] 93%|█████████▎| 28/30 [00:07<00:00,  3.96it/s] 97%|█████████▋| 29/30 [00:07<00:00,  3.96it/s]100%|██████████| 30/30 [00:08<00:00,  3.93it/s]100%|██████████| 30/30 [00:08<00:00,  3.71it/s]
+增强版多专家模型训练完成!
+
+推理时间:  0.05286860466003418
+训练时间:  8.862874507904053
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R[write to console]:                    __           __ 
+   ____ ___  _____/ /_  _______/ /_
+  / __ `__ \/ ___/ / / / / ___/ __/
+ / / / / / / /__/ / /_/ (__  ) /_  
+/_/ /_/ /_/\___/_/\__,_/____/\__/   version 6.1.2
+Type 'citation("mclust")' for citing this R package in publications.
+
+fitting ...
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+=== 增强版专家分析结果 ===
+专家多样性分数: 0.4112
+温度参数: 5.0060
+有效多样性: 0.1998
+专家使用频率 (均值±标准差):
+  Expert 0: 0.2846±0.0119
+  Expert 1: 0.4162±0.0224
+  Expert 2: 0.2992±0.0105
+专家间相似度:
+  Expert0-Expert1: 0.7702
+  Expert0-Expert2: 0.5167
+  Expert1-Expert2: 0.4796
+METRICS C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\attention_repair_v1\results\json\HLN_mage_gat_moe_E3_c0.500_d0.000_s2033.json ARI=0.2402 NMI=0.3442 purity=0.4588

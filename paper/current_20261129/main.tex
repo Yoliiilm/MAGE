@@ -1,0 +1,845 @@
+%% Submissions for peer-review must enable line-numbering 
+%% using the lineno option in the \documentclass command.
+%%
+%% Camera-ready submissions do not need line numbers, and
+%% should have this option removed.
+%%
+%% Please note that the line numbering option requires
+%% version 1.1 or newer of the wlpeerj.cls file, and
+%% the corresponding author info requires v1.2
+
+\documentclass[fleqn,10pt,lineno]{wlpeerj}
+
+\title{MAGE: Expert-Guided Attention Framework for Spatial Multi-modal Omics Integration}
+
+\author[1]{Youlimei Wang}
+\author[1]{Omar Dib}
+\author[1]{Yuxuan Wang}
+\author[1]{Tao Liu}
+
+\corrauthor[1]{Omar Dib}{odib@kean.edu}
+
+\affil[1]{Wenzhou-Kean University, Wenzhou, China}
+
+\begin{abstract}
+Spatial multi-modal omics integration requires representations that preserve complementary molecular information and spatial organization despite heterogeneous neighborhood relationships.
+We propose MAGE, a PRAGA-derived framework combining feature-dependent graph attention with temperature-scaled expert fusion.
+The framework retains adaptive graph learning, reconstruction and prototype-based objectives, and incorporates cross-modal contrastive learning.
+Across ten random seeds, MAGE achieved mean adjusted Rand indices of $0.2528\pm0.0149$, $0.3398\pm0.0480$, and $0.8849\pm0.0278$ on human lymph node, mouse brain, and simulated datasets, respectively.
+The mouse brain scores quantify agreement with an ATAC-derived computational partition, rather than anatomical accuracy.
+MAGE achieved higher mean ARI than its approximately capacity-matched fusion controls, although comparisons with a conventional fusion network and other baselines were dataset-dependent.
+The synthetic configuration used one expert and therefore does not establish a benefit of multi-expert routing.
+Attention, perturbation and marker-expression analyses provide descriptive evidence of model behavior while revealing limitations in the stability and biological interpretation of the learned representations.
+These findings characterize the potential and limitations of adaptive graph aggregation and expert-guided fusion for spatial multi-modal omics integration.
+\end{abstract}
+
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{bm}  
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{algorithm}  
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+
+\setlength{\emergencystretch}{3em}
+
+% Preserve the journal template's font and margins; control float spacing only.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.80}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\captionsetup{skip=5pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\begin{document}
+\raggedbottom
+\maketitle
+\noindent\textbf{Keywords:} Spatial Multi-Omics, Graph Attention, Mixture-of-Experts, Spatial Domain Identification
+
+\section*{Introduction}
+Spatial multi-omics measures molecular layers such as RNA, proteins and chromatin accessibility while retaining their tissue coordinates. These complementary measurements can resolve tissue organization, but their different distributions, noise levels and spatial relationships complicate integration~\cite{marx2021method,vandereyken2023methods,long2024deciphering}. Integrating molecular layers is also relevant to characterizing heterogeneous oncogenic pathways~\cite{ubaid2025oncogenic}. An integration model must accommodate both heterogeneous neighborhoods within each modality and variation in the relationships between modalities.
+
+Graph-based methods address these problems in different ways. STAGATE uses graph attention for spatial transcriptomics~\cite{dong2022deciphering}; SpatialGlue combines spatial and feature graphs through attention-based integration~\cite{long2024deciphering}; and PRAGA learns adaptive graphs with reconstruction and dynamic prototype-based objectives~\cite{huang2025praga}. Thus, attention and adaptive multimodal fusion are established approaches. The question addressed here is whether combining feature-dependent neighborhood aggregation with input-dependent expert fusion improves the representations learned by a PRAGA-derived model.
+
+We introduce MAGE, a Mixture-of-Experts Attention Graph framework. MAGE replaces the PRAGA neighborhood encoder with a graph attention encoder and its fusion network with temperature-scaled dense expert fusion. Adaptive feature graphs, spatial--feature graph mixing, reconstruction and prototype learning remain inherited components. All experts receive the same concatenated multimodal embedding; they are not assigned to individual modalities or biological cell types. The gate learns a continuous combination of their outputs for each spot.
+
+We evaluate MAGE on two experimental tissue datasets and one synthetic benchmark using ten fixed seeds, genuine fusion replacements, a graph-convolution control and approximately capacity-matched networks. We also examine attention, routing, modality perturbations and marker expression. The evaluation separates reference agreement from spatial smoothness and distinguishes descriptive model behavior from independently validated biological interpretation. Benefits are dataset-dependent: the conventional fusion network remains competitive, and the single-expert synthetic setting cannot demonstrate an advantage of multi-expert routing.
+
+\section*{Related Work}
+\paragraph{Spatial and multimodal integration.}
+MOFA+ uses latent factor models, whereas totalVI and MultiVI use probabilistic neural models for complementary molecular measurements~\cite{argelaguet2020mofa+,gayoso2021joint,ashuach2023multivi}. CiteFuse provides an alternative RNA--protein integration framework~\cite{kim2020citefuse}. These approaches were not originally designed around spatial tissue graphs. STAGATE and PAST address spatial transcriptomics~\cite{dong2022deciphering,li2023latent}, while SpatialGlue and PRAGA explicitly integrate spatial multi-omics. MAGE changes the aggregation and fusion stages of PRAGA rather than introducing its graph-learning or prototype objectives.
+
+Recent methods broaden this setting. COSMOS combines modality-specific graph encoders with weighted-neighbor integration and spatial regularization~\cite{zhou2025cosmos}. SpaMosaic addresses partially overlapping modalities and batch effects in mosaic spatial datasets~\cite{yan2026spamosaic}. PRESENT learns cross-modality and multi-sample spatial representations~\cite{li2026present}. MISO incorporates multimodal interactions~\cite{coleman2025miso}, whereas MultiGATE jointly learns spatial representations and cross-modality regulatory relationships~\cite{miao2025multigate}. These goals overlap with, but are not identical to, MAGE's spot-dependent fusion of paired modality embeddings. Our new quantitative baseline is MISO under a disclosed shared-feature protocol; discussing the other methods does not imply that we reproduced their benchmarks.
+
+\paragraph{Expert-based integration.}
+Mixture-of-experts models combine several transformations through an input-dependent gate~\cite{jacobs1991adaptive,jordan1994hierarchical,yuksel2012twenty}. Dense routing evaluates every expert; sparse routing activates only selected experts to control cost~\cite{eigen2013learning,lepikhingshard,riquelme2021scaling}. Spatial expert models such as GASTON-Mix model spatial expression structure~\cite{chitra2025gaston}. MAGE instead applies dense routing to a concatenated multimodal representation. This design provides additional fusion flexibility, but routing weights alone cannot establish biological specialization or computational acceleration.
+
+\section*{Methods}
+\subsection*{Framework and graph attention}
+For $K$ spots with coordinates $\boldsymbol P$, modality $l$ provides a preprocessed feature matrix $\boldsymbol X^l\in\mathbb R^{K\times d_l}$. MAGE learns a shared embedding $\boldsymbol H$ for downstream clustering (Figure~\ref{fig:framework}). Reference labels are not training targets. Each modality combines the spatial KNN adjacency $\boldsymbol A^P$ and adaptive feature adjacency $\boldsymbol A^{X_l}$ through the inherited trainable mixing operation
+\begin{equation}
+\widehat{\boldsymbol A}_l=w_l^P\boldsymbol A^P+w_l^X\boldsymbol A^{X_l}+b_l\boldsymbol1\boldsymbol1^\top.
+\label{eq:hybrid}
+\end{equation}
+The coefficients and bias are learned by a $1\times1$ convolution over the two adjacency channels. Graph construction and graph attention therefore perform distinct operations.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{Figure01.png}
+\caption{Original overview of MAGE, retained unchanged. Modality-specific encoders feed dense expert fusion and spatial clustering. Every expert receives the same concatenated embeddings; the gate supplies mixing weights rather than selecting a modality-specific input. Output thumbnails are schematic illustrations, not the revised benchmark results.}
+\label{fig:framework}\end{figure}
+
+The positive entries of $\widehat{\boldsymbol A}_l$ define the attention neighborhood. During implementation verification, rows without positive connections were identified as a cause of degenerate masking. The revised implementation uses the original spatial neighbors for these rows and a self-connection only when no spatial neighbors exist:
+\begin{equation}
+\mathcal N_k^l=\begin{cases}
+\{j:\widehat A_{l,kj}>0\},&\text{if this set is nonempty},\\
+\{j:A^P_{kj}>0\},&\text{otherwise, if nonempty},\\
+\{k\},&\text{otherwise}.
+\end{cases}\label{eq:support}
+\end{equation}
+All revised GAT results use this support repair. This is an implementation change with newly trained models, not a cosmetic change to the original figures.
+
+Writing $\boldsymbol z_k^l=\boldsymbol x_k^l\boldsymbol W^l$, attention and aggregation are
+\begin{align}
+e_{kj}^l&=\operatorname{LeakyReLU}\!\left[(\boldsymbol a^l)^\top(\boldsymbol z_k^l\Vert\boldsymbol z_j^l)\right],\\
+\alpha_{kj}^l&=\frac{\exp(e_{kj}^l)}{\sum_{i\in\mathcal N_k^l}\exp(e_{ki}^l)},\quad j\in\mathcal N_k^l,\qquad
+\widetilde{\boldsymbol z}_k^l=\sum_{j\in\mathcal N_k^l}\alpha_{kj}^l\boldsymbol z_j^l.
+\label{eq:attention}
+\end{align}
+Weights outside the support are zero. The single-head encoder uses LeakyReLU slope 0.2, attention dropout 0.1, and ELU followed by feature dropout, a residual projection and layer normalization. Hidden and output widths are 64 for HLN/MB and 128 for SIM. Attention is recorded in evaluation mode before dropout. Although logits are processed in blocks, the implementation retains dense matrices and quadratic memory requirements.
+
+\subsection*{Expert fusion and training objective}
+The modality embeddings are concatenated as $\boldsymbol u_k=\boldsymbol h_k^1\Vert\cdots\Vert\boldsymbol h_k^L$, with dimension $D=Lh$. Every expert independently transforms this same vector into an $h$-dimensional output. Expert 1 has affine layers $D\rightarrow h\rightarrow h$ without an intermediate activation. Expert 2 uses the same widths, an intermediate ReLU and an independent residual projection. Experts 3 and above use $D\rightarrow h\rightarrow\lfloor h/2\rfloor\rightarrow h$ with ReLU after the first two layers. Parameters are not shared.
+
+The gate has layers $D\rightarrow64\rightarrow32\rightarrow E$, ReLU after the first two layers, and dropout 0.1 after the first activation. Learned expert-importance multipliers, initialized to one, scale its logits $q_{ke}$. Routing and fusion are
+\begin{equation}
+g_{ke}=\frac{\exp(q_{ke}/\tau)}{\sum_{r=1}^{E}\exp(q_{kr}/\tau)},\qquad
+\boldsymbol h_k=\sum_{e=1}^{E}g_{ke}f_e(\boldsymbol u_k).
+\label{eq:fusion}
+\end{equation}
+The learnable temperature starts at 5 and is clamped to $[0.1,10]$. All experts are evaluated. At $E=1$, routing is identically one and the module is a single transformation. Expert indices across independently trained runs are not assumed to represent the same function.
+
+The composite objective is
+\begin{equation}
+\mathcal L=\mathcal L_{\rm rec}+\mathcal R_{\rm base}
++\beta_{\rm cm}\mathcal L_{\rm cm}+\lambda_{\rm div}\mathcal L_{\rm div}
++\lambda_{\rm ec}\mathcal L_{\rm ec}.
+\label{eq:objective}
+\end{equation}
+Here $\mathcal L_{\rm rec}$ is modality-weighted mean squared reconstruction error, and $\mathcal R_{\rm base}$ retains the PRAGA graph and dynamic prototype objectives. Cross-modal contrastive learning uses same-spot positive pairs, other-spot negatives and temperature 0.7. The two-modality trainer ramps its coefficient as $\beta_{\rm cm}(0.1+0.9t/T)$ for zero-based epoch $t$; the three-modality trainer uses a fixed coefficient. The optional diversity penalty thresholds mean cosine similarity to expert 1 at 0.85. It is distinct from expert-level contrastive learning, which uses temperature 0.5 and weight 0.1 in the two-modality multi-expert implementation. Thus, setting $\lambda_{\rm div}=0$ does not remove all expert-related objectives. 
+The reconstruction and optional explicit diversity terms are
+\begin{align}
+\mathcal L_{\rm rec}&=\sum_l\lambda_l\operatorname{MSE}(\boldsymbol X^l,\widehat{\boldsymbol X}^l),\\
+\mathcal L_{\rm div}&=\sum_{e=2}^{E}\max\!\left(0,\frac1K\sum_k\cos(\boldsymbol o_{k1},\boldsymbol o_{ke})-0.85\right).
+\end{align}
+Prototype assignments are internally generated; the graph and prototype objectives follow PRAGA. The two-modality expert contrastive term compares the two experts, or averages the three pairs among the first three experts when $E\geq3$. Pairwise expert terms are inapplicable at $E=1$.
+
+
+\section*{Experimental Design}
+\subsection*{Datasets and implementation}
+The benchmark contains human lymph node (HLN), mouse brain (MB) and synthetic (SIM) paired spatial measurements (Table~\ref{tab:datasets}). HLN provides manual spatial annotations. MB originates from spatial epigenome--transcriptome co-profiling~\cite{zhang2023spatial}; its \texttt{MB\_cluster.txt} labels match the processed object's ATAC clusters. These are a computational reference partition, not anatomical ground truth. Because ATAC also enters the model, agreement with these labels is not independent anatomical validation. SIM has five simulation-defined classes and is not a third experimental tissue dataset.
+
+\begin{table}[!htbp]\centering
+\caption{Datasets and fixed principal configurations. Contrastive weight is 0.5, explicit diversity weight is 0, and seeds are 2024--2033 throughout.}
+\label{tab:datasets}\small
+\begin{tabular}{llrrrrl}\toprule
+Dataset & Modalities & Spots & $Q$ & $E$ & Epochs & Reference\\\midrule
+HLN & RNA, ADT & 3,484 & 10 & 3 & 30 & Manual\\
+MB & RNA, ATAC & 9,196 & 14 & 2 & 300 & ATAC partition\\
+SIM & RNA, ADT, ATAC & 1,296 & 5 & 1 & 200 & Simulated\\\bottomrule
+\end{tabular}\end{table}
+
+We retain the benchmark's modality-specific preprocessing and align predictions and coordinates by spot identifiers. The seven local AnnData inputs were checksum-identical to the archived benchmark inputs. Fusion controls use the same features, training budget and downstream clustering as their MAGE counterpart. RNA/ADT reconstruction weights are 5/5 for HLN and RNA/ATAC weights are 1/10 for MB; the latter second weight retains the shared code's \texttt{ADT\_weight} name. The implementation, preprocessing settings and per-run records accompany the code archive.
+
+The experiments use an NVIDIA RTX A5000 with 24 GB memory, PyTorch 2.4.0/CUDA 11.8, R 4.6.0 and \texttt{mclust} 6.1.2. After training, Gaussian finite mixture clustering uses fixed target counts $Q=10/14/5$. The final embedding reloads the model submodule with the lowest training objective, while retaining the final learned graph state; this is not a fully synchronized model--graph checkpoint. The evaluation is transductive and does not include held-out tissue specimens.
+
+\subsection*{Controls, configuration selection and statistics}
+The genuine w/o MoE control, called Single MLP in the tables, replaces only fusion and retains the repaired GAT encoder. Matched MLP uses an approximately capacity-matched single nonlinear fusion network. GCN+MoE changes the encoder while retaining the specified expert count and settings. The GCN records are reused because the repaired GAT code is not executed by that encoder; they are not described as newly trained GCN runs. Fusion-module parameter counts are listed in Table~\ref{tab:capacity}. Network structure and applicable expert objectives also differ, so these comparisons do not isolate gating alone.
+
+\begin{table}[!htbp]\centering
+\caption{Fusion-module parameter counts. Matched MLP is an approximate capacity control, not an exactly identical parameter count.}
+\label{tab:capacity}\small
+\begin{tabular}{lrrr}\toprule Dataset & MAGE & Single MLP & Matched MLP\\\midrule
+HLN & 55,975 & 12,416 & 61,328\\
+MB & 43,493 & 12,416 & 43,976\\
+SIM & 92,547 & 65,792 & 94,728\\\bottomrule\end{tabular}
+\end{table}
+
+PRAGA is the direct architectural baseline, with archived reproduction runs. SpatialGlue is included in the HLN expression/spatial comparison. We additionally run MISO on shared preprocessed features using sparse 100-neighbor affinities, 1,000 training epochs per modality and its native K-means clustering with random state 100. This is a shared-feature evaluation, not an exact reproduction of MISO's raw-input protocol. Original single-run comparisons with other methods are not relabeled as new ten-seed evidence.
+
+The documented sensitivity grids use $E\in\{1,2,3,4,6\}$, $\beta_{\rm cm}\in\{0,0.1,0.5\}$ and $\lambda_{\rm div}\in\{0,0.005,0.05\}$. Historical configuration ranking used predicted-domain consistency, with silhouette score as a secondary criterion. A neighbor-indexing error was subsequently corrected. We therefore retain the supplied settings $E=3/2/1$, $\beta_{\rm cm}=0.5$ and $\lambda_{\rm div}=0$ without reselection and do not claim they optimize the corrected criterion. The complete historical tuning process cannot be independently reconstructed; fixed cluster counts and tuning asymmetry remain limitations.
+
+Each principal MAGE, fusion-control and GCN configuration is evaluated over seeds 2024--2033. We report sample mean $\pm$ SD and retain missing runs without substitute seeds. PRAGA completed 9, 7 and 10 runs on HLN, MB and SIM, respectively. Paired comparisons use matching valid seeds. Two-sided Wilcoxon tests use six-test Holm families per dataset for the two fusion controls over ARI/NMI/AMI, separate two-test families for the GAT--GCN ARI/NMI question, and separate four-test families for PRAGA/MISO over ARI/NMI. These final-reporting analyses were not preregistered and measure initialization variability on fixed datasets, not biological replication.
+
+We report ARI, NMI, AMI, FMI, pairwise F1 and pairwise Jaccard without averaging incompatible metrics. Unnormalized MI is neither labeled as a percentage nor included in a composite score. Corrected spatial purity is the mean fraction of the eight nearest \emph{other} spots sharing a predicted label:
+\begin{equation}
+S=\frac1K\sum_{k=1}^K\frac1{8}\sum_{j\in\mathcal N_k^{\rm eval}}\mathbb I(\widehat y_j=\widehat y_k),\qquad k\notin\mathcal N_k^{\rm eval}.
+\label{eq:spatial}
+\end{equation}
+This internal measure can favor oversmoothing and is not biological accuracy. Figures~\ref{fig:s1}--\ref{fig:s2} show seed-level ARI and majority-cluster recall. UMAP settings are fixed for display, not used to judge embedding quality.
+
+For predicted partition $X$ and reference $Y$, let $n_{ij}$ be their contingency table, $a_i=\sum_jn_{ij}$, $b_j=\sum_in_{ij}$ and $N=\sum_{ij}n_{ij}$. The adjusted Rand index is
+\begin{equation}
+\begin{aligned}
+B&=\frac{\sum_i\binom{a_i}2\sum_j\binom{b_j}2}{\binom N2},\\
+\operatorname{ARI}&=\frac{\sum_{ij}\binom{n_{ij}}2-B}{\tfrac12[\sum_i\binom{a_i}2+\sum_j\binom{b_j}2]-B}.
+\end{aligned}
+\end{equation}
+Writing $I(X;Y)$ for mutual information and $H(X),H(Y)$ for marginal entropies, arithmetic-mean-normalized and chance-adjusted mutual information are
+\begin{equation}
+\operatorname{NMI}=\frac{2I(X;Y)}{H(X)+H(Y)},\qquad
+\operatorname{AMI}=\frac{I(X;Y)-\mathbb E[I(X;Y)]}{[H(X)+H(Y)]/2-\mathbb E[I(X;Y)]}.
+\end{equation}
+For co-clustered spot pairs, let $TP$ denote pairs in the same cluster in both partitions, $FP$ those together only in $X$, and $FN$ those together only in $Y$. The other reported metrics are
+\begin{equation}
+\operatorname{FMI}=\sqrt{\frac{TP}{TP+FP}\frac{TP}{TP+FN}},\quad
+F_1=\frac{2TP}{2TP+FP+FN},\quad J=\frac{TP}{TP+FP+FN}.
+\end{equation}
+
+Pairwise F1 and Jaccard do not require numerical label matching. Majority-cluster recall assigns each reference class to its largest predicted cluster; it is not one-to-one classification accuracy. The historical secondary silhouette criterion is $[b(k)-a(k)]/\max[a(k),b(k)]$, with within-cluster distance $a(k)$ and nearest-other-cluster mean distance $b(k)$.
+
+\section*{Results}
+\subsection*{Reference agreement and spatial organization}
+Table~\ref{tab:performance} and Figure~\ref{fig:metrics} summarize the verified results. MAGE reaches mean ARI 0.2528, 0.3398 and 0.8849 on HLN, MB and SIM. It exceeds the evaluated shared-feature MISO configuration but does not consistently outperform PRAGA: PRAGA has higher mean ARI/NMI on HLN and SIM, whereas MAGE has higher means on MB. This replaces the original single-run universal-superiority interpretation. The repaired attention implementation and repeated-run protocol define a different experimental cohort from the original submitted results.
+
+\begin{table}[!htbp]\centering
+\caption{ARI and NMI over fixed seeds, mean $\pm$ sample SD. PRAGA has incomplete runs; MISO uses a shared-feature/native-clustering protocol. Controls use the repaired GAT except GCN+MoE. Full six-metric baseline results appear in Table~\ref{tab:comparison}.}
+\label{tab:performance}\small
+\begin{tabular}{llrcc}\toprule Dataset & Method & $n$ & ARI & NMI\\\midrule
+HLN & MAGE & 10 & $0.2528\pm0.0149$ & $0.3659\pm0.0152$ \\
+HLN & Single MLP & 10 & $0.2607\pm0.0137$ & $0.3676\pm0.0101$ \\
+HLN & Matched MLP & 10 & $0.2244\pm0.0118$ & $0.3503\pm0.0121$ \\
+HLN & GCN+MoE & 10 & $0.2723\pm0.0070$ & $0.3828\pm0.0079$ \\
+HLN & PRAGA & 9 & $0.2575\pm0.0143$ & $0.3711\pm0.0099$ \\
+HLN & MISO & 10 & $0.1319\pm0.0262$ & $0.2275\pm0.0393$ \\
+\midrule
+MB & MAGE & 10 & $0.3398\pm0.0480$ & $0.4186\pm0.0353$ \\
+MB & Single MLP & 10 & $0.3310\pm0.0483$ & $0.4223\pm0.0280$ \\
+MB & Matched MLP & 10 & $0.2909\pm0.0306$ & $0.3919\pm0.0210$ \\
+MB & GCN+MoE & 10 & $0.2644\pm0.0344$ & $0.3504\pm0.0104$ \\
+MB & PRAGA & 7 & $0.3173\pm0.0128$ & $0.4025\pm0.0075$ \\
+MB & MISO & 10 & $0.1229\pm0.0583$ & $0.2216\pm0.0766$ \\
+\midrule
+SIM & MAGE & 10 & $0.8849\pm0.0278$ & $0.8811\pm0.0226$ \\
+SIM & Single MLP & 10 & $0.8606\pm0.1002$ & $0.8686\pm0.0613$ \\
+SIM & Matched MLP & 10 & $0.6514\pm0.1224$ & $0.7442\pm0.0526$ \\
+SIM & GCN+MoE & 10 & $0.8419\pm0.0273$ & $0.8453\pm0.0195$ \\
+SIM & PRAGA & 10 & $0.9417\pm0.0900$ & $0.9520\pm0.0460$ \\
+SIM & MISO & 10 & $0.0707\pm0.0798$ & $0.1030\pm0.0937$ \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative comparison of spatial multi-modal omics integration methods across three benchmark datasets. Results are reported as mean $\pm$ standard deviation, and $n$ denotes the number of successfully completed experiments.}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllcccccc}
+\toprule
+Dataset & Method & $n$ & ARI & NMI & AMI & FMI & F1 & Jaccard \\
+\midrule
+
+\multirow{3}{*}{HLN}
+& MAGE & 10
+& $0.2528\pm0.0149$
+& $0.3659\pm0.0152$
+& $0.3618\pm0.0154$
+& $0.3980\pm0.0159$
+& $0.3900\pm0.0189$
+& $0.2424\pm0.0146$ \\
+
+& PRAGA & 9
+& $\mathbf{0.2575\pm0.0143}$
+& $\mathbf{0.3711\pm0.0099}$
+& $\mathbf{0.3670\pm0.0099}$
+& $\mathbf{0.4016\pm0.0142}$
+& $\mathbf{0.3938\pm0.0161}$
+& $\mathbf{0.2453\pm0.0124}$ \\
+
+& MISO & 10
+& $0.1319\pm0.0262$
+& $0.2275\pm0.0393$
+& $0.2228\pm0.0396$
+& $0.3020\pm0.0237$
+& $0.2980\pm0.0243$
+& $0.1753\pm0.0166$ \\
+
+\midrule
+
+\multirow{3}{*}{MB}
+& MAGE & 10
+& $\mathbf{0.3398\pm0.0480}$
+& $\mathbf{0.4186\pm0.0353}$
+& $\mathbf{0.4162\pm0.0355}$
+& $\mathbf{0.4153\pm0.0442}$
+& $\mathbf{0.4149\pm0.0444}$
+& $\mathbf{0.2626\pm0.0353}$ \\
+
+& PRAGA & 7
+& $0.3173\pm0.0128$
+& $0.4025\pm0.0075$
+& $0.4001\pm0.0076$
+& $0.3946\pm0.0116$
+& $0.3938\pm0.0119$
+& $0.2452\pm0.0092$ \\
+
+& MISO & 10
+& $0.1229\pm0.0583$
+& $0.2216\pm0.0766$
+& $0.2185\pm0.0769$
+& $0.2225\pm0.0544$
+& $0.2220\pm0.0544$
+& $0.1258\pm0.0345$ \\
+
+\midrule
+
+\multirow{3}{*}{SIM}
+& MAGE & 10
+& $0.8849\pm0.0278$
+& $0.8811\pm0.0226$
+& $0.8806\pm0.0227$
+& $0.9118\pm0.0210$
+& $0.9115\pm0.0211$
+& $0.8381\pm0.0358$ \\
+
+& PRAGA & 10
+& $\mathbf{0.9417\pm0.0900}$
+& $\mathbf{0.9520\pm0.0460}$
+& $\mathbf{0.9518\pm0.0462}$
+& $\mathbf{0.9548\pm0.0700}$
+& $\mathbf{0.9547\pm0.0700}$
+& $\mathbf{0.9201\pm0.1122}$ \\
+
+& MISO & 10
+& $0.0707\pm0.0798$
+& $0.1030\pm0.0937$
+& $0.0995\pm0.0941$
+& $0.2704\pm0.0631$
+& $0.2701\pm0.0630$
+& $0.1576\pm0.0459$ \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{Figure02.png}
+\caption{Reference agreement and corrected spatial purity, mean $\pm$ sample SD over fixed seeds. PRAGA has 9/7/10 valid runs; the other plotted groups have ten. Colors, method order and panel arrangement follow the supplied reference style. MISO is reported in Table~\ref{tab:performance}; its protocol differs.}
+\label{fig:metrics}\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.73\textheight,keepaspectratio]{Figure03.png}
+\caption{ARI for each finite run among seeds 2024--2033. Horizontal black bars show means. Missing PRAGA results are not replaced. All panels use the same 0--1.05 scale.}
+\label{fig:s1}\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.73\textheight,keepaspectratio]{Figure04.png}
+\caption{Reference-class majority-predicted-cluster recall at seed 2024, MAGE versus PRAGA. Labels include reference-class sizes. This is a many-to-one descriptive recall, not one-to-one accuracy.}
+\label{fig:s2}\end{figure}
+
+
+MAGE's MB reference agreement does not imply a smoother or more anatomical map. Its mean corrected spatial purity is 0.5103, compared with 0.7383 for PRAGA. The paired MB ARI/NMI differences from PRAGA are not significant after correction; SIM NMI favors PRAGA ($p=0.01953$). Differences from the evaluated MISO configuration are significant, but its protocol differs (Table~\ref{tab:baseline_tests}). The noisier MAGE map is consistent with lower local label coherence despite higher mean agreement with the ATAC reference. We withdraw claims of uniformly clearer MB boundaries or superior UMAP separation. This trade-off is shown directly in Figure~\ref{fig:s8} using the same seed and coordinates.
+
+Figure~\ref{fig:spatial} shows reference partitions, repaired MAGE predictions and UMAPs for seed 2024, fixed in advance rather than selected for appearance. Spatial colors use maximum-overlap matching to reference IDs without changing predictions or scores. UMAP uses 15 neighbors, minimum distance 0.5, Euclidean distance and random state 2024. Spatial y axes are downward. The SIM classes and spot ordering are verified independently of the MB labels.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.235\textheight,keepaspectratio]{Figure05a.png}\par\smallskip
+\includegraphics[width=.98\linewidth,height=.235\textheight,keepaspectratio]{Figure05b.png}\par\smallskip
+\includegraphics[width=.98\linewidth,height=.235\textheight,keepaspectratio]{Figure05c.png}
+\caption{Spatial partitions and UMAP for HLN (top), MB (middle) and SIM (bottom), seed 2024. Within each row: reference, MAGE spatial prediction and MAGE UMAP. MB's reference is an ATAC-derived computational partition. Matched colors serve display only; visual compactness is not quantitative evidence.}
+\label{fig:spatial}\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.73\textheight,keepaspectratio]{Figure06.png}
+\caption{MB reference, repaired MAGE and unchanged PRAGA spatial partitions at seed 2024 on identical retained spots. Display colors use maximum-overlap matching. The noisier MAGE map is retained; higher ATAC-reference agreement does not imply higher spatial coherence.}
+\label{fig:s8}\end{figure}
+\begin{table}[!htbp]\centering
+\caption{Corrected spatial purity, mean $\pm$ sample SD. All five plotted methods are included to retain the reference-agreement versus smoothness trade-off. PRAGA has 9/7/10 valid runs; other groups have ten.}
+\label{tab:all_spatial}\small
+\begin{tabular}{lccc}\toprule Method & HLN & MB & SIM\\\midrule
+MAGE & $0.5125\pm0.0339$ & $0.5103\pm0.0837$ & $0.8277\pm0.0157$ \\
+w/o MoE & $0.4947\pm0.0297$ & $0.4995\pm0.0729$ & $0.8139\pm0.0558$ \\
+GCN+MoE & $0.5079\pm0.0134$ & $0.4906\pm0.0557$ & $0.8033\pm0.0147$ \\
+Matched MLP & $0.4665\pm0.0432$ & $0.4783\pm0.0649$ & $0.7340\pm0.0492$ \\
+PRAGA & $0.5302\pm0.0362$ & $0.7383\pm0.0248$ & $0.8772\pm0.0411$ \\
+\bottomrule\end{tabular}\end{table}
+
+
+\subsection*{Architecture controls and paired effects}
+MAGE improves mean ARI over Matched MLP by 0.0284 on HLN, 0.0489 on MB and 0.2335 on SIM. After six-test Holm correction within each dataset, significant differences are HLN ARI ($p=0.02344$), MB NMI/AMI ($p=0.03516$), and all three SIM metrics ($p=0.01172$). The MB ARI difference is not significant after correction ($p=0.14844$). None of the differences against Single MLP is significant after correction. In particular, Single MLP has slightly higher ARI/NMI on HLN and slightly higher NMI on MB. The evidence therefore supports benefits over these capacity controls, not a universal MoE advantage.
+
+Against the unchanged GCN+MoE control, repaired GAT has lower mean ARI on HLN ($-0.0196$) and higher means on MB ($+0.0754$) and SIM ($+0.0430$). The corresponding two-test-Holm ARI probabilities are 0.01953, 0.01367 and 0.00391. NMI follows the same direction. These comparisons support dataset-dependent effects of aggregation; they do not validate attention coefficients as biological interactions. The one-expert SIM experiment characterizes its fusion transformation rather than multi-expert routing.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{Figure07.png}
+\caption{MAGE minus each comparator over matching valid seeds. Points show mean differences; bars are standard errors, not SD. Positive values favor MAGE. PRAGA comparisons use 9/7/10 pairs and the others ten. The full fusion and encoder test families are reported separately in Tables~\ref{tab:paired}--\ref{tab:encoder_tests}.}
+\label{fig:paired}\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Paired statistical comparisons between MAGE and alternative fusion architectures. Mean differences are calculated as MAGE minus the corresponding control.}
+\label{tab:paired}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Control & Metric & Mean Difference & Raw $p$ & Adjusted $p$ \\
+\midrule
+
+HLN & Single MLP & ARI
+& -0.0079 & 0.27539 & 0.82617 \\
+
+HLN & Single MLP & NMI
+& -0.0017 & 0.84570 & 1.00000 \\
+
+HLN & Single MLP & AMI
+& -0.0018 & 0.84570 & 1.00000 \\
+
+HLN & Matched MLP & ARI
+& +0.0284 & 0.00391 & \textbf{0.02344} \\
+
+HLN & Matched MLP & NMI
+& +0.0156 & 0.08398 & 0.41992 \\
+
+HLN & Matched MLP & AMI
+& +0.0156 & 0.08398 & 0.41992 \\
+
+\midrule
+
+MB & Single MLP & ARI
+& +0.0088 & 0.62500 & 1.00000 \\
+
+MB & Single MLP & NMI
+& -0.0037 & 0.55664 & 1.00000 \\
+
+MB & Single MLP & AMI
+& -0.0037 & 0.55664 & 1.00000 \\
+
+MB & Matched MLP & ARI
+& +0.0489 & 0.03711 & 0.14844 \\
+
+MB & Matched MLP & NMI
+& +0.0266 & 0.00586 & \textbf{0.03516} \\
+
+MB & Matched MLP & AMI
+& +0.0267 & 0.00586 & \textbf{0.03516} \\
+
+\midrule
+
+SIM & Single MLP & ARI
+& +0.0243 & 0.76953 & 1.00000 \\
+
+SIM & Single MLP & NMI
+& +0.0125 & 0.84570 & 1.00000 \\
+
+SIM & Single MLP & AMI
+& +0.0126 & 0.84570 & 1.00000 \\
+
+SIM & Matched MLP & ARI
+& +0.2335 & 0.00195 & \textbf{0.01172} \\
+
+SIM & Matched MLP & NMI
+& +0.1369 & 0.00195 & \textbf{0.01172} \\
+
+SIM & Matched MLP & AMI
+& +0.1375 & 0.00195 & \textbf{0.01172} \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[!htbp]\centering
+\caption{Repaired GAT minus unchanged GCN+MoE. Two-test Holm families per dataset, separate from the six-test fusion families in Table~\ref{tab:paired}. Each comparison uses ten matching seeds.}
+\label{tab:encoder_tests}\small
+\begin{tabular}{llrrr}\toprule Dataset & Metric & Mean difference & Raw $p$ & Holm $p$\\\midrule
+HLN & ARI & -0.0196 & 0.00977 & 0.01953 \\
+HLN & NMI & -0.0169 & 0.01953 & 0.01953 \\
+MB & ARI & +0.0754 & 0.01367 & 0.01367 \\
+MB & NMI & +0.0682 & 0.00195 & 0.00391 \\
+SIM & ARI & +0.0430 & 0.00391 & 0.00391 \\
+SIM & NMI & +0.0358 & 0.00195 & 0.00391 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!htbp]\centering
+\caption{Additional main-baseline paired tests, MAGE minus comparator. The separate four-test Holm family within each dataset comprises PRAGA/MISO and ARI/NMI. PRAGA uses matching valid runs only; no failed runs are replaced. These tests describe the evaluated configurations, not biological replication or identical baseline protocols.}
+\label{tab:baseline_tests}\small
+\begin{tabular}{lllrrrr}\toprule Dataset & Control & Metric & $n$ & Difference & Raw $p$ & Holm $p$\\\midrule
+HLN & PRAGA & ARI & 9 & -0.0065 & 0.42578 & 0.71875 \\
+HLN & PRAGA & NMI & 9 & -0.0066 & 0.35938 & 0.71875 \\
+HLN & MISO & ARI & 10 & +0.1209 & 0.00195 & 0.00781 \\
+HLN & MISO & NMI & 10 & +0.1384 & 0.00195 & 0.00781 \\
+MB & PRAGA & ARI & 7 & +0.0231 & 0.57812 & 1.00000 \\
+MB & PRAGA & NMI & 7 & +0.0154 & 0.81250 & 1.00000 \\
+MB & MISO & ARI & 10 & +0.2169 & 0.00195 & 0.00781 \\
+MB & MISO & NMI & 10 & +0.1970 & 0.00195 & 0.00781 \\
+SIM & PRAGA & ARI & 10 & -0.0568 & 0.08398 & 0.08398 \\
+SIM & PRAGA & NMI & 10 & -0.0709 & 0.00977 & 0.01953 \\
+SIM & MISO & ARI & 10 & +0.8142 & 0.00195 & 0.00781 \\
+SIM & MISO & NMI & 10 & +0.7781 & 0.00195 & 0.00781 \\
+\bottomrule\end{tabular}\end{table}
+
+
+\subsection*{Sensitivity and computational cost}
+Expert-count sensitivity at seed 2024 is shown in Figure~\ref{fig:experts}. The retained expert counts are marked; they are not claimed to maximize the corrected spatial purity or reference agreement. The HLN weight grid (Figure~\ref{fig:s3}) contains identical saved embeddings across the three diversity weights within each contrastive setting at this seed. The highest displayed corrected spatial purity is at contrastive weight 0.1, rather than the retained value 0.5; no parameter reselection is performed. This does not establish insensitivity at other seeds or support an independent benefit of explicit diversity regularization, which is disabled in the principal runs.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth]{Figure08.png}
+\caption{Expert-count sensitivity at seed 2024, contrastive weight 0.5 and explicit diversity weight 0. Open circles mark the fixed retained expert counts, rather than reference-selected optima.}
+\label{fig:experts}\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity analysis of different expert numbers on three benchmark datasets using random seed 2024.}
+\label{tab:sensitivity}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{ccccccc}
+\toprule
+& \multicolumn{2}{c}{HLN}
+& \multicolumn{2}{c}{MB}
+& \multicolumn{2}{c}{SIM} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+
+Experts & ARI & NMI & ARI & NMI & ARI & NMI \\
+\midrule
+
+1
+& 0.2595 & 0.3756
+& \textbf{0.3695} & \textbf{0.4209}
+& \textbf{0.8731} & \textbf{0.8722} \\
+
+2
+& \textbf{0.2711} & 0.3804
+& 0.3452 & 0.3997
+& 0.8427 & 0.8494 \\
+
+3
+& 0.2241 & 0.3438
+& 0.2597 & 0.4027
+& 0.8398 & 0.8462 \\
+
+4
+& 0.2612 & \textbf{0.3933}
+& 0.3048 & 0.4100
+& 0.7955 & 0.8159 \\
+
+6
+& 0.2497 & 0.3662
+& 0.2920 & 0.3994
+& 0.7533 & 0.7934 \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.73\textheight,keepaspectratio]{Figure09.png}
+\caption{HLN contrastive/diversity grid at seed 2024, three experts. Purity uses the corrected eight-other-neighbor calculation. Within each contrastive setting, the three diversity weights produced identical stored embeddings. This single-seed observation does not establish general robustness. Contrastive weight 0.5 is retained as a fixed setting, not a claimed optimum of this revised grid.}
+\label{fig:s3}\end{figure}
+
+
+Figure~\ref{fig:cost} reports training-call time and peak allocated GPU memory. MAGE averages 8.65 s on HLN, 1,138.89 s on MB and 25.38 s on SIM; peak memory is approximately 2.54, 14.27 and 0.55 GiB. MB costs are substantially larger and more variable than HLN/SIM. Dense attention and dense routing do not provide sparse-computation speedups. These finite-size observations characterize the evaluated workstation, not asymptotic scalability; full mean/SD values are in Table~\ref{tab:runtime}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{Figure10.png}
+\caption{Mean training-call time and peak allocated GPU memory, with logarithmic axes. Memory is in GiB. Means use valid runs, including PRAGA's 9/7/10 completed runs. These measurements exclude preprocessing and do not establish asymptotic scalability.}
+\label{fig:cost}\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of training time and peak allocated GPU memory across ten random seeds.}
+\label{tab:runtime}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcc}
+\toprule
+Dataset & Method & Training Time (s) & Peak GPU Memory (MiB) \\
+\midrule
+
+\multirow{3}{*}{HLN}
+& MAGE
+& $8.6519\pm0.1469$
+& $2605.9131\pm0.0000$ \\
+
+& Single MLP
+& $9.8724\pm1.9585$
+& $1993.6650\pm0.0000$ \\
+
+& Matched MLP
+& $11.6799\pm0.1289$
+& $1994.5977\pm0.0000$ \\
+
+\midrule
+
+\multirow{3}{*}{MB}
+& MAGE
+& $1138.8868\pm310.1244$
+& $14614.3006\pm180.1411$ \\
+
+& Single MLP
+& $1186.3886\pm289.6075$
+& $13206.1492\pm180.1411$ \\
+
+& Matched MLP
+& $1209.6734\pm286.1649$
+& $13208.6902\pm180.1411$ \\
+
+\midrule
+
+\multirow{3}{*}{SIM}
+& MAGE
+& $25.3827\pm4.5986$
+& $564.5898\pm0.0650$ \\
+
+& Single MLP
+& $25.4360\pm0.2275$
+& $564.2976\pm0.6850$ \\
+
+& Matched MLP
+& $26.3376\pm0.3283$
+& $565.4133\pm0.6850$ \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\subsection*{Attention and expert behavior}
+Entropy is $-\sum_j\alpha_{kj}^l\log\alpha_{kj}^l$, divided by $\log|\mathcal N_k^l|$ for support sizes above one. Routing entropy is $-K^{-1}\sum_k\sum_eg_{ke}\log g_{ke}$; dominant routing uses $\arg\max_e g_{ke}$. We analyze evaluation-mode attention using entropy normalized by the logarithm of each spot's effective support size, and compare mean weights on within-reference-domain and across-domain spatial neighbors, excluding self-connections. Normalized entropy near one indicates approximately uniform weighting. Figure~\ref{fig:attention} shows substantial modality and seed dependence; SIM modalities 2/3 are close to uniform. On HLN, within-domain weights exceed across-domain weights in nine of ten runs for each modality. On MB this occurs in seven runs for modality 1 and three for modality 2. The support and fallback mechanism affect these patterns. Attention is therefore descriptive, not validated cell--cell communication.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.96\linewidth]{Figure11a.png}\par\smallskip
+\includegraphics[width=.96\linewidth]{Figure11b.png}
+\caption{Attention entropy (top) and within/across-domain neighbor weights (bottom). Error bars are sample SD over ten seeds; individual points denote runs where shown. An SD endpoint above one or below zero is not an individual entropy or negative attention probability.}
+\label{fig:attention}\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of normalized attention entropy and spatial neighbor attention weights across ten random seeds.}
+\label{tab:attention}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccc}
+\toprule
+Dataset & Modality & Normalized Entropy & Within-domain & Across-domain & Within $>$ Across \\
+\midrule
+
+HLN & Modality 1
+& $0.1523\pm0.2610$
+& 0.0211 & 0.0184 & 9/10 \\
+
+HLN & Modality 2
+& $0.6320\pm0.4371$
+& 0.0623 & 0.0541 & 9/10 \\
+
+\midrule
+
+MB & Modality 1
+& $0.2497\pm0.4217$
+& 0.0220 & 0.0218 & 7/10 \\
+
+MB & Modality 2
+& $0.5994\pm0.5159$
+& 0.0654 & 0.0655 & 3/10 \\
+
+\midrule
+
+SIM & Modality 1
+& $0.6451\pm0.2625$
+& 0.0141 & 0.0074 & 4/10 \\
+
+SIM & Modality 2
+& $0.9427\pm0.0227$
+& 0.0620 & 0.0322 & 7/10 \\
+
+SIM & Modality 3
+& $0.9703\pm0.0079$
+& 0.0519 & 0.0269 & 8/10 \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+Dominant-expert assignments have limited agreement with reference labels (Table~\ref{tab:routing_main}). The MB routing ARI is only 0.0086, and HLN varies across seeds. SIM has one expert and hence zero routing entropy. Spatial routing maps and domain summaries are retained in Figures~\ref{fig:s6}--\ref{fig:s7}. These results do not identify stable biological expert identities.
+
+\begin{table}[!htbp]
+\centering
+\caption{Expert routing statistics across ten random seeds.}
+\label{tab:routing_main}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lccc}
+\toprule
+Dataset & Routing ARI & Routing NMI & Gate Entropy \\
+\midrule
+
+HLN
+& $0.0896\pm0.0801$
+& $0.1278\pm0.0992$
+& $1.0337\pm0.0635$ \\
+
+MB
+& $0.0086\pm0.0039$
+& $0.0492\pm0.0147$
+& $0.3134\pm0.1028$ \\
+
+SIM
+& 0
+& 0
+& 0 \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{.48\linewidth}\centering
+
+\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{Figure12.png}
+\caption{HLN dominant-expert map, seed 2024. Experts 0/1/2 dominate 0.0/25.4/74.6\% of spots; their mean soft weights are 28.6/28.9/42.4\%. All experts remain evaluated in dense fusion. The map does not identify biological expert types.}
+\label{fig:s6}\end{minipage}
+\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+
+\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{Figure13.png}
+\caption{MB dominant-expert map, seed 2024. Experts 0/1 dominate 95.5/4.5\% of spots; mean soft weights are 88.8/11.2\%. This is concentrated routing, not evidence of anatomical specialization. Two experts are used.}
+\label{fig:s7}\end{minipage}
+\end{figure}
+
+
+For modality perturbation, we zero one modality's latent embedding, retain the others, and measure the relative Frobenius-norm change in each expert's output. We average across experts within a run before summarizing seeds. HLN expert outputs are more sensitive on average to modality 1, whereas MB outputs are more sensitive to modality 2 (Figure~\ref{fig:expert_behavior}). After normalizing each expert's modality-response profile, the mean within-run pairwise distance is $0.0854\pm0.0467$ on HLN and $0.1548\pm0.0894$ on MB. No cross-run matching of expert indices is assumed. 
+Specifically, $R_{e,l}=\|\boldsymbol O_e-\boldsymbol O_e^{(-l)}\|_F/(\|\boldsymbol O_e\|_F+\epsilon)$; its normalized profile is $\widetilde R_{e,l}=R_{e,l}/(\sum_mR_{e,m}+\epsilon)$. Distances average the $\ell_2$ distances over distinct expert pairs within a run.
+These are embedding-level sensitivity measurements, not interventions on raw molecular measurements or causal modality-contribution estimates.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[c]{.64\linewidth}\centering\includegraphics[width=\linewidth]{Figure14a.png}\end{minipage}\hfill
+\begin{minipage}[c]{.34\linewidth}\centering\includegraphics[width=\linewidth]{Figure14b.png}\end{minipage}
+\caption{Expert-output response to modality-embedding masking (left) and distances between normalized expert response profiles (right). Bars show mean $\pm$ sample SD; distances are undefined for the single-expert SIM configuration. Responses do not establish predefined modality-specialized experts.}
+\label{fig:expert_behavior}\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Relative expert-output changes following individual modality perturbations.}
+\label{tab:modality_sensitivity}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lccc}
+\toprule
+Dataset & Modality 1 & Modality 2 & Modality 3 \\
+\midrule
+
+HLN
+& $0.7705\pm0.1759$
+& $0.5793\pm0.1655$
+& -- \\
+
+MB
+& $0.5500\pm0.0577$
+& $0.7334\pm0.0332$
+& -- \\
+
+SIM
+& $0.6867\pm0.0699$
+& $0.5388\pm0.0825$
+& $0.5628\pm0.1328$ \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection*{Exploratory marker comparison}
+HLN marker analysis uses the repaired seed-2024 partition, spot-ID alignment, genes detected in at least three spots, total-count normalization to 10,000 and log transformation. Wilcoxon rank-sum tests with tie correction and Benjamini--Hochberg adjustment identify candidate records at adjusted $p<0.05$ and log fold change $>0.5$. The complete top-five-per-cluster dot plot is in Figure~\ref{fig:s4}; all 25,825 significant gene--cluster records are supplied separately in \texttt{HLN\_significant\_markers.csv}. The benchmark input's processing history limits any claim that these values represent independently verified raw counts.
+
+We compare the reference annotation, MAGE, PRAGA and SpatialGlue using the same cells, normalization and 20 genes covering B-cell-associated, immune-associated, endothelial-associated, adipocyte-associated and smooth-muscle-associated expression. Figure~\ref{fig:biology} shows the matched spatial partitions, and Figure~\ref{fig:s5} shows expression on a common gene-wise scale across all four partitions. Matching uses maximum overlap only for display. Native marker-cluster IDs are 1--10, whereas matched spatial IDs are 0--9.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{Figure15.png}
+\caption{HLN reference and reference-matched spatial predictions for MAGE, PRAGA and SpatialGlue at seed 2024. Shared colors indicate maximum-overlap matching, not independently validated cell identities. The corresponding shared-scale 20-gene expression comparison appears in Figure~\ref{fig:s5}.}
+\label{fig:biology}\end{figure}
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Marker gene groups used for comparative biological interpretation on the HLN dataset.}
+    \label{tab:marker_panel}
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{ll}
+        \toprule
+        Expression Group & Representative Genes \\
+        \midrule
+
+        B-cell-associated
+        & CXCL13, CR2, CD22, CLU \\
+
+        T-cell/immune-associated
+        & CCL21, TRBC1, TRBC2, TRAC \\
+
+        Endothelial-associated
+        & CLEC4G, CCL14, STAB2, CLEC4M \\
+
+        Adipocyte-associated
+        & ADIPOQ, PLIN1, FABP4, LPL \\
+
+        Smooth-muscle-associated
+        & CNN1, MYH11, DES, MYL9 \\
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.73\textheight,keepaspectratio]{Figure16.png}
+\caption{All 43 unique genes from the top five markers per native MAGE cluster, HLN seed 2024. Dot area is expressing fraction; color is gene-wise-scaled mean log-normalized expression. Native cluster IDs 1--10 differ from matched display IDs 0--9.}
+\label{fig:s4}\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=.73\textheight,keepaspectratio]{Figure17.png}
+\caption{HLN reference and MAGE/PRAGA/SpatialGlue marker comparison using the same cells and 20 genes. Each gene is scaled across the combined four-panel range. Shared expression and label matching do not establish independent biological superiority.}
+\label{fig:s5}\end{figure}
+
+
+The partitions retain overlapping molecular patterns, including CXCL13/CR2/CD22, ADIPOQ/PLIN1/FABP4 and CNN1/MYH11/DES-associated expression. Differences between partitions are exploratory. Because RNA is both a model input and the basis for marker testing, differential expression is circular as independent validation. These analyses do not establish that MAGE domains are biologically superior to the reference or baselines.
+
+\section*{Discussion}
+MAGE investigates the combination of adaptive graph attention and dense expert fusion within a PRAGA-derived framework. The ten-seed results support improved agreement over the evaluated approximate capacity controls, but conventional fusion remains competitive and PRAGA has higher mean scores on two benchmarks. MB illustrates why reference agreement and spatial coherence must be reported separately: higher agreement with an ATAC-derived partition coexists with lower local purity and a noisier spatial map. Neither metric alone establishes anatomical correctness.
+
+The repaired attention support ensures valid normalization for otherwise empty neighborhoods, but changes the actual computation. Its retrained results should not be presented as numerically identical to the original implementation. Similarly, correcting the spatial-neighbor calculation changes the evaluation definition. The original submission used six-neighbor spatial consistency; the revised figures use eight other neighbors and verified spot ordering. Absolute changes across these protocols cannot be attributed solely to model improvement.
+
+Routing and perturbation show input-dependent computation without demonstrating stable biological specialization. Explicit diversity regularization is disabled in the main configurations, and SIM uses one expert. Improvements over matched MLPs can reflect architecture and applicable objective terms as well as gating. The model remains memory intensive because its graph operations are dense; blockwise logits do not remove quadratic storage.
+
+Further limitations concern evaluation scope. Cluster counts are predefined, historical tuning cannot be fully reconstructed, and baseline preprocessing or clustering protocols differ. Failed PRAGA runs are retained as missing rather than replaced. Ten seeds quantify optimization variability on the same datasets and cannot substitute for independent tissue replication. The marker comparison uses expression already involved in clustering and supplies descriptive evidence only. These restrictions require narrower claims than universal biological or computational superiority.
+
+Future work should test sparse implementations, synchronized model--graph checkpoints, adaptive expert counts and independent biological annotations. Image-inclusive extensions could examine joint representations of imaging and molecular expression, such as improved DeepInsight~\cite{kawahara2025deepinsight}; no imaging or clinical prediction experiment is claimed here.
+
+\section*{Conclusions}
+MAGE combines feature-dependent graph aggregation with temperature-scaled dense fusion for paired spatial multi-omics. Controlled repeated experiments show dataset-dependent effects, including benefits over approximate capacity controls but no significant advantage over the conventional fusion control after correction. The revised evaluation retains unfavorable comparisons and distinguishes reference agreement, spatial smoothness and descriptive interpretation. Independent tissue validation and more efficient graph computation remain necessary next steps.
+
+\section*{Data and Code Availability}
+Benchmark inputs originate from Zenodo record \url{https://doi.org/10.5281/zenodo.14591305}. The MAGE dataset deposit, containing the AnnData archive and a human- and machine-readable data archive, is available at \url{https://doi.org/10.5281/zenodo.21549109} (\texttt{Data.zip} and \texttt{DATA\_readable.zip}). The seven local AnnData inputs were byte-identical to the benchmark archive, verified by checksums. MAGE source code was supplied as the PeerJ code archive \texttt{MAGE.zip}; the revised source and machine-readable experiment records accompany the code archive. The data deposit is distinct from the revised code archive.
+\section*{Funding}
+The authors received no specific funding for this work.
+\section*{Competing Interests}
+The authors declare that they have no competing interests.
+
+\section*{Acknowledgements}
+
+The authors used OpenAI ChatGPT (\url{https://chatgpt.com/}) and DeepSeek Chat (\url{https://chat.deepseek.com/}) to assist with English language editing, grammar refinement, code documentation, README preparation, and manuscript revision.
+
+All AI-assisted outputs were reviewed and revised by the authors, who take full responsibility for the final content of the manuscript.
+
+
+
+\FloatBarrier
+\bibliography{sample}
+
+\end{document}

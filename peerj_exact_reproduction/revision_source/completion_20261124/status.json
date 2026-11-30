@@ -1,0 +1,53 @@
+[
+  {
+    "tag": "HLN_mage_gat_moe_E3_c0.500_d0.000_s2024",
+    "status": "completed",
+    "formal_metric_difference": {
+      "ari": 0.0,
+      "nmi": 0.0
+    },
+    "time": "2026-11-24T15:14:28.777273"
+  },
+  {
+    "tag": "MB_mage_gat_moe_E2_c0.500_d0.000_s2024",
+    "status": "completed",
+    "formal_metric_difference": {
+      "ari": 0.0,
+      "nmi": 0.0
+    },
+    "time": "2026-11-24T15:30:20.033043"
+  },
+  {
+    "tag": "SIM_mage_gat_moe_E1_c0.500_d0.000_s2024",
+    "status": "completed",
+    "formal_metric_difference": {
+      "ari": 0.0,
+      "nmi": 0.0
+    },
+    "time": "2026-11-24T15:30:36.494904"
+  },
+  {
+    "tag": "HLN_praga_gcn_mlp_E0_c0.000_d0.000_s2025",
+    "status": "failed",
+    "formal_metric_difference": {},
+    "time": "2026-11-24T15:30:48.180375"
+  },
+  {
+    "tag": "MB_praga_gcn_mlp_E0_c0.000_d0.000_s2025",
+    "status": "failed",
+    "formal_metric_difference": {},
+    "time": "2026-11-24T15:33:39.988677"
+  },
+  {
+    "tag": "MB_praga_gcn_mlp_E0_c0.000_d0.000_s2027",
+    "status": "failed",
+    "formal_metric_difference": {},
+    "time": "2026-11-24T15:36:33.311513"
+  },
+  {
+    "tag": "MB_praga_gcn_mlp_E0_c0.000_d0.000_s2033",
+    "status": "failed",
+    "formal_metric_difference": {},
+    "time": "2026-11-24T15:39:25.366604"
+  }
+]

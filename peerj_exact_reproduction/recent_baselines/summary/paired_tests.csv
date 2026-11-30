@@ -1,0 +1,7 @@
+dataset,metric,n_pairs,mean_difference_mage_minus_miso,p_raw,holm_p,family
+HLN,ari,10,0.13109698078200105,0.001953125,0.00390625,2 supplemental MISO comparisons per dataset; native clustering protocols differ
+HLN,nmi,10,0.1379682104198763,0.001953125,0.00390625,2 supplemental MISO comparisons per dataset; native clustering protocols differ
+MB,ari,10,0.2219241152936018,0.001953125,0.00390625,2 supplemental MISO comparisons per dataset; native clustering protocols differ
+MB,nmi,10,0.22216298599702927,0.001953125,0.00390625,2 supplemental MISO comparisons per dataset; native clustering protocols differ
+SIM,ari,10,0.769325923978774,0.001953125,0.00390625,2 supplemental MISO comparisons per dataset; native clustering protocols differ
+SIM,nmi,10,0.7507927784695195,0.001953125,0.00390625,2 supplemental MISO comparisons per dataset; native clustering protocols differ

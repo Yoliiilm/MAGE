@@ -1,0 +1,60 @@
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+C:\Users\lagom\Miniconda3\envs\praga\lib\site-packages\anndata\_core\anndata.py:1830: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\preprocess.py:140: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\torch\csrc\utils\tensor_new.cpp:643.)
+  return torch.sparse.FloatTensor(indices, values, shape)
+  0%|          | 0/30 [00:00<?, ?it/s]C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:109: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler()
+C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\PRAGA\Train_model.py:110: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+tensor(41.8312, device='cuda:0', grad_fn=<AddBackward0>) tensor(27.6490, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+  3%|▎         | 1/30 [00:00<00:08,  3.24it/s]tensor(37.0191, device='cuda:0', grad_fn=<AddBackward0>) tensor(24.8741, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+  7%|▋         | 2/30 [00:00<00:05,  4.97it/s]tensor(33.8516, device='cuda:0', grad_fn=<AddBackward0>) tensor(22.3677, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 10%|█         | 3/30 [00:00<00:04,  6.31it/s]tensor(31.0108, device='cuda:0', grad_fn=<AddBackward0>) tensor(20.1038, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 13%|█▎        | 4/30 [00:00<00:03,  7.07it/s]tensor(28.2752, device='cuda:0', grad_fn=<AddBackward0>) tensor(18.0592, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 17%|█▋        | 5/30 [00:00<00:03,  7.69it/s]tensor(27.4912, device='cuda:0', grad_fn=<AddBackward0>) tensor(16.2125, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 20%|██        | 6/30 [00:00<00:02,  8.03it/s]tensor(27.1013, device='cuda:0', grad_fn=<AddBackward0>) tensor(14.5451, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 23%|██▎       | 7/30 [00:00<00:02,  8.36it/s]tensor(25.6907, device='cuda:0', grad_fn=<AddBackward0>) tensor(13.0390, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 27%|██▋       | 8/30 [00:01<00:02,  8.50it/s]tensor(25.8866, device='cuda:0', grad_fn=<AddBackward0>) tensor(11.6797, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 30%|███       | 9/30 [00:01<00:02,  8.72it/s]tensor(27.9084, device='cuda:0', grad_fn=<AddBackward0>) tensor(10.4525, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 33%|███▎      | 10/30 [00:01<00:02,  8.80it/s]tensor(28.0835, device='cuda:0', grad_fn=<AddBackward0>) tensor(9.3446, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 37%|███▋      | 11/30 [00:01<00:02,  8.91it/s]tensor(29.2649, device='cuda:0', grad_fn=<AddBackward0>) tensor(8.3445, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 40%|████      | 12/30 [00:01<00:02,  8.90it/s]tensor(26.9109, device='cuda:0', grad_fn=<AddBackward0>) tensor(7.4424, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 43%|████▎     | 13/30 [00:01<00:01,  8.94it/s]tensor(26.5024, device='cuda:0', grad_fn=<AddBackward0>) tensor(6.6282, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 47%|████▋     | 14/30 [00:01<00:01,  8.89it/s]tensor(25.3181, device='cuda:0', grad_fn=<AddBackward0>) tensor(5.8934, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 50%|█████     | 15/30 [00:01<00:01,  8.97it/s]tensor(22.7747, device='cuda:0', grad_fn=<AddBackward0>) tensor(5.2314, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 53%|█████▎    | 16/30 [00:01<00:01,  8.95it/s]tensor(24.2895, device='cuda:0', grad_fn=<AddBackward0>) tensor(4.6343, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 57%|█████▋    | 17/30 [00:02<00:01,  8.99it/s]tensor(23.9138, device='cuda:0', grad_fn=<AddBackward0>) tensor(4.0958, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 60%|██████    | 18/30 [00:02<00:01,  8.96it/s]tensor(23.2398, device='cuda:0', grad_fn=<AddBackward0>) tensor(3.6102, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 63%|██████▎   | 19/30 [00:02<00:01,  9.02it/s]tensor(23.2878, device='cuda:0', grad_fn=<AddBackward0>) tensor(3.1732, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 67%|██████▋   | 20/30 [00:02<00:01,  8.95it/s]tensor(22.6636, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.7798, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 70%|███████   | 21/30 [00:02<00:01,  8.97it/s]tensor(22.4212, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.4258, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 73%|███████▎  | 22/30 [00:02<00:00,  8.99it/s]tensor(21.2909, device='cuda:0', grad_fn=<AddBackward0>) tensor(2.1072, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 77%|███████▋  | 23/30 [00:02<00:00,  9.02it/s]tensor(21.4012, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.8209, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 80%|████████  | 24/30 [00:02<00:00,  8.97it/s]tensor(20.7326, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.5639, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 83%|████████▎ | 25/30 [00:02<00:00,  9.02it/s]tensor(20.7221, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.3333, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 87%|████████▋ | 26/30 [00:03<00:00,  8.99it/s]tensor(20.4976, device='cuda:0', grad_fn=<AddBackward0>) tensor(1.1265, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 90%|█████████ | 27/30 [00:03<00:00,  9.04it/s]tensor(20.3750, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.9420, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 93%|█████████▎| 28/30 [00:03<00:00,  8.92it/s]tensor(19.9416, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.7770, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+ 97%|█████████▋| 29/30 [00:03<00:00,  9.00it/s]tensor(19.7257, device='cuda:0', grad_fn=<AddBackward0>) tensor(0.6307, device='cuda:0', grad_fn=<DivBackward0>) 0.0
+100%|██████████| 30/30 [00:03<00:00,  8.98it/s]100%|██████████| 30/30 [00:03<00:00,  8.45it/s]
+Model training finished!
+
+Infer time:  0.01800060272216797
+Training time:  4.211080074310303
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+R[write to console]:                    __           __ 
+   ____ ___  _____/ /_  _______/ /_
+  / __ `__ \/ ___/ / / / / ___/ __/
+ / / / / / / /__/ / /_/ (__  ) /_  
+/_/ /_/ /_/\___/_/\__,_/____/\__/   version 6.1.2
+Type 'citation("mclust")' for citing this R package in publications.
+
+fitting ...
+  |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+METRICS C:\Users\lagom\Desktop\MAGE（1）\peerj_exact_reproduction\revision_source\revision_results\json\HLN_praga_gcn_mlp_E0_c0.000_d0.000_s2026.json ARI=0.2705 NMI=0.3841 purity=0.5404

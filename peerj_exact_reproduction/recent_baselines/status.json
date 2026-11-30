@@ -1,0 +1,212 @@
+[
+  {
+    "dataset": "HLN",
+    "seed": 2024,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:05:20.675834"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2025,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:05:44.453841"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2026,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:06:07.728838"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2027,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:06:31.651688"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2028,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:06:55.838493"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2029,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:07:19.848398"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2030,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:07:43.808834"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2031,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:08:07.590158"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2032,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:08:33.645344"
+  },
+  {
+    "dataset": "HLN",
+    "seed": 2033,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:08:59.172221"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2024,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:09:41.843824"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2025,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:10:24.261573"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2026,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:11:08.395432"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2027,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:11:52.641759"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2028,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:12:35.672934"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2029,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:13:19.815110"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2030,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:14:04.138155"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2031,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:14:49.047555"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2032,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:15:32.108803"
+  },
+  {
+    "dataset": "MB",
+    "seed": 2033,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:16:15.013076"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2024,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:16:41.778844"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2025,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:17:08.940154"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2026,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:17:35.472375"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2027,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:18:01.904580"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2028,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:18:28.267184"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2029,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:18:55.785677"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2030,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:19:22.730088"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2031,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:19:49.335280"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2032,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:20:15.443663"
+  },
+  {
+    "dataset": "SIM",
+    "seed": 2033,
+    "status": "completed",
+    "exit_code": 0,
+    "time": "2026-11-24T20:20:42.820483"
+  }
+]
